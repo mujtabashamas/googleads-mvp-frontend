@@ -1,0 +1,26 @@
+// components/ui/Button.js
+'use client';
+import React from 'react';
+
+export default function Button({
+  text = 'Button',
+  type = 'button',
+  onClick = () => {},
+  className = '',
+}) {
+  return (
+    <button
+      type={type}
+      onClick={onClick}
+      className={`
+        text-lg w-full bg-blue-600 text-white font-bold py-3 px-4
+        rounded-md hover:bg-blue-700
+        transition-all duration-200
+        mb-4 cursor-pointer
+        ${className}
+      `}
+    >
+      {text}
+    </button>
+  );
+}
