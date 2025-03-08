@@ -22,7 +22,7 @@ export default function EmailVerificationForm() {
     <div
       className='
           flex flex-col items-center justify-center
-          flex-1 py-12 bg-blue-50
+          flex-1 p-6 py-12
         '
     >
       <div

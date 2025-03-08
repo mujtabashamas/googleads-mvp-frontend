@@ -1,27 +1,52 @@
 'use client';
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { resetPassword } from '@/lib/api-clients/auth';
+import Loading from '@/components/Loading';
+import toast from 'react-hot-toast';
 import InputField from '@/components/ui/InputField';
 import Button from '@/components/ui/Button';
+import { Input } from 'postcss';
 
 export default function ResetPasswordPage() {
+  const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
-  const handleSubmit = (e) => {
+  const handleResetPassword = async (e) => {
     e.preventDefault();
 
-    // Basic example: Validate passwords match, then handle password reset logic
     if (password !== confirmPassword) {
-      alert('Passwords do not match!');
+      toast.error('Passwords do not match!');
       return;
     }
 
-    alert(`Password changed successfully! New Password: ${password}`);
-    // Normally, you'd integrate API logic here to finalize the reset.
+    setLoading(true);
+
+    try {
+      const res = await resetPassword(code, password, confirmPassword);
+      console.log('Password reseted');
+      toast.success(res.message);
+      router.push('/login');
+    } catch (error) {
+      console.error('Reset password failed:', error);
+    } finally {
+      setCode('');
+      setPassword('');
+      setConfirmPassword('');
+      setLoading(false);
+    }
   };
 
+  if (loading) {
+    return <Loading />;
+  }
+
   return (
-    <div className='flex min-h-screen flex-col items-center justify-center bg-blue-50 p-4'>
+    <div className='flex min-h-screen flex-col items-center justify-center p-6 py-12'>
       <div className='w-full max-w-lg bg-white rounded-md shadow-lg p-6 border border-gray-200'>
         <h1 className='text-4xl font-bold text-center mb-6 text-blue-600 uppercase'>
           Reset Password
@@ -30,14 +55,24 @@ export default function ResetPasswordPage() {
           Enter and confirm your new password below.
         </p>
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleResetPassword}>
+          <InputField
+            label='Code'
+            id='code'
+            type='text'
+            placeholder='Enter your code'
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            required
+          />
+
           <InputField
             label='New Password'
             id='password'
             type='password'
             placeholder='••••••••'
             value={password}
-            onChange={setPassword}
+            onChange={(e) => setPassword(e.target.value)}
             required
           />
 
@@ -47,12 +82,23 @@ export default function ResetPasswordPage() {
             type='password'
             placeholder='••••••••'
             value={confirmPassword}
-            onChange={setConfirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
             required
           />
 
           <Button text='Change Password' type='submit' />
         </form>
+        <div className='text-center mt-6'>
+          <p className='text-sm md:text-md text-gray-700'>
+            Remember your password?{' '}
+            <Link
+              href='/login'
+              className='text-blue-500 hover:text-blue-700 underline'
+            >
+              Log in
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );

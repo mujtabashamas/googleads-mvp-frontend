@@ -21,11 +21,11 @@ export default function InputField({
           w-full px-3 py-2 border border-gray-300
           rounded-md focus:outline-none focus:ring-2
           focus:ring-blue-500 placeholder-gray-400
-          transition-all duration-200
+          transition-all duration-200 text-gray-700
         '
         placeholder={`Enter your ${label.toLowerCase()}`}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={onChange}
         required={required}
       />
     </div>
