@@ -1,34 +1,34 @@
-// import { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
-// export async function POST(req) {
-//   try {
-//     // Create response object
-//     const response = NextResponse.json(
-//       { success: true, message: "Logged out successfully" },
-//       { status: 200 }
-//     );
+export async function POST(req) {
+  try {
+    // Create response object
+    const response = NextResponse.json(
+      { success: true, message: "Logged out successfully" },
+      { status: 200 }
+    );
 
-//     // Delete cookie with matching parameters
-//     response.cookies.delete("auth_token", {
-//       domain: "localhost:3000",
-//       path: "/",
-//       secure: true,
-//       sameSite: "lax",
-//     });
+    // Delete cookie with matching parameters
+    response.cookies.delete("auth_token", {
+      // domain: "localhost:3000",
+      path: "/",
+      secure: true,
+      sameSite: "lax",
+    });
 
-//     response.cookies.set("auth_token", "", {
-//       domain: "localhost:3000",
-//       path: "/",
-//       secure: true,
-//       sameSite: "lax",
-//     });
+    response.cookies.set("auth_token", "", {
+      // domain: "localhost:3000",
+      path: "/",
+      secure: true,
+      sameSite: "lax",
+    });
 
-//     return response;
-//   } catch (error) {
-//     console.error("Logout error:", error);
-//     return NextResponse.json(
-//       { success: false, message: "Failed to logout" },
-//       { status: 500 }
-//     );
-//   }
-// }
+    return response;
+  } catch (error) {
+    console.error("Logout error:", error);
+    return NextResponse.json(
+      { success: false, message: "Failed to logout" },
+      { status: 500 }
+    );
+  }
+}

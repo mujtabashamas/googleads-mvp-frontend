@@ -7,6 +7,7 @@ export default function Button({
   type = 'button',
   onClick = () => {},
   className = '',
+  children,
 }) {
   return (
     <button
@@ -20,7 +21,7 @@ export default function Button({
         ${className}
       `}
     >
-      {text}
+      {children}
     </button>
   );
 }

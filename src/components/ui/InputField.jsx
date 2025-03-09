@@ -23,7 +23,7 @@ export default function InputField({
           focus:ring-blue-500 placeholder-gray-400
           transition-all duration-200 text-gray-700
         '
-        placeholder={`Enter your ${label.toLowerCase()}`}
+        placeholder={`Enter your ${label?.toLowerCase()}`}
         value={value}
         onChange={onChange}
         required={required}

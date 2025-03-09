@@ -44,7 +44,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
 
       {/* Sidebar */}
       <div
-        className={`fixed md:relative z-40 w-64 bg-gradient-to-b from-blue-400 via-blue-600 to-blue-800  p-5 transition-transform duration-300 ease-in-out min-h-[90vh] shadow-2xl
+        className={`fixed md:relative z-40 w-64 bg-gradient-to-b from-blue-200 via-blue-400 to-blue-800  p-5 transition-transform duration-300 ease-in-out min-h-[90vh] shadow-2xl
           ${
             isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
           } md:translate-x-0 md:flex md:flex-col rounded-lg`}

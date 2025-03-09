@@ -15,12 +15,21 @@ import { useAuth } from '@/context/AuthContext';
 import { useState, useEffect } from 'react';
 import Button from '@/components/ui/Button';
 // import { updateUserProfile, updateUserPassword } from '@/lib/api-clients/auth';
-import { changePassword } from '@/lib/api-clients/auth';
+import { changePassword, updateProfile } from '@/lib/api-clients/auth';
 import toast from 'react-hot-toast';
 import Loading from '@/components/Loading';
 
 export default function UserProfile() {
-  const { user, setUser } = useAuth();
+  // const { user, setUser } = useAuth();
+  const user = {
+    username: 'developer',
+    firstName: 'developer',
+    lastName: 'developer',
+    email: 'user@example.com',
+    phone: '1234567890',
+    image:
+      'https://example.com/avatar.png',
+  };
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isPasswordLoading, setIsPasswordLoading] = useState(false);
@@ -35,7 +44,6 @@ export default function UserProfile() {
     phone: user?.phone || '',
     image: user?.image || '',
   });
-  console.log('user', user);
 
   // Update formData when user data changes
   useEffect(() => {
@@ -55,7 +63,7 @@ export default function UserProfile() {
     if (isEditing) {
       setIsLoading(true);
       try {
-        const response = await updateUserProfile(formData);
+        const response = await updateProfile(formData);
         setUser({ ...user, ...formData });
         toast.success("User's profile updated successfully");
         setIsEditing(false);
@@ -133,16 +141,17 @@ export default function UserProfile() {
           {isEditing ? (
             <>
               <Button
+                text='Cancel'
                 onClick={handleCancel}
                 className='flex items-center gap-2 px-4 py-2 rounded-md transition-colors bg-gray-100 text-gray-600 hover:bg-gray-200'
               >
                 <FaTimes className='text-sm' />
-                {t.UserProfile.cancel}
+                Cancel
               </Button>
               <Button
                 onClick={handleEdit}
                 disabled={isLoading}
-                className='flex items-center gap-2 px-4 py-2 rounded-md transition-colors bg-blue-600 text-white hover:bg-blue-700'
+                className='flex items-center gap-2 px-4 py-2 rounded-md transition-colors bg-blue-500 text-white hover:bg-blue-700'
               >
                 {isLoading ? (
                   <Loading size='sm' />
@@ -157,7 +166,7 @@ export default function UserProfile() {
           ) : (
             <Button
               onClick={() => setIsEditing(true)}
-              className='flex items-center gap-2 px-4 py-2 rounded-md transition-colors bg-blue-600 text-white hover:bg-blue-700'
+              className='flex items-center gap-2 px-4 py-2 rounded-md transition-colors bg-blue-500 text-white hover:bg-blue-700'
             >
               <FaEdit className='text-sm' />
               Edit Profile
@@ -171,7 +180,11 @@ export default function UserProfile() {
         <div className='flex items-start gap-6'>
           <div className='relative'>
             <img
-              src='https://example.com/avatar.png'
+              src={
+                user?.image
+                  ? user.image
+                  : 'https://example.com/avatar.png'
+              }
               alt='Profile'
               className='w-24 h-24 rounded-full'
             />
@@ -184,10 +197,18 @@ export default function UserProfile() {
               <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                 <input
                   type='text'
+                  name='username'
+                  value={formData.username}
+                  onChange={handleInputChange}
+                  className='px-3 py-2 border border-gray-300 rounded-md text-gray-600'
+                  placeholder='Enter username'
+                />
+                <input
+                  type='text'
                   name='firstName'
                   value={formData.firstName}
                   onChange={handleInputChange}
-                  className='px-3 py-2 border border-gray-300 rounded-md'
+                  className='px-3 py-2 border border-gray-300 rounded-md text-gray-600'
                   placeholder='Enter firstName'
                 />
                 <input
@@ -195,14 +216,19 @@ export default function UserProfile() {
                   name='lastName'
                   value={formData.lastName}
                   onChange={handleInputChange}
-                  className='px-3 py-2 border border-gray-300 rounded-md'
+                  className='px-3 py-2 border border-gray-300 rounded-md text-gray-600'
                   placeholder='Enter lastName'
                 />
               </div>
             ) : (
-              <p className='text-blue-700 text-lg font-medium'>
-                {user?.firstName} {user?.lastName}
-              </p>
+              <div>
+                <p className='text-blue-900 text-lg font-bold'>
+                  {user?.username}
+                </p>
+                <p className='text-blue-700 text-lg font-medium'>
+                  {user?.firstName} {user?.lastName}
+                </p>
+              </div>
             )}
           </div>
         </div>
@@ -212,7 +238,7 @@ export default function UserProfile() {
       <div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-8'>
         <div className='bg-gray-50 p-6 rounded-lg'>
           <div className='flex items-center gap-3 mb-4'>
-            <FaPhone className='text-blue-600 text-xl' />
+            <FaPhone className='text-blue-500 text-xl' />
             <h3 className='text-lg font-semibold text-gray-800'>
               Phone Number
             </h3>
@@ -223,7 +249,7 @@ export default function UserProfile() {
               name='phone'
               value={formData.phone}
               onChange={handleInputChange}
-              className='w-full px-3 py-2 border border-gray-300 rounded-md'
+              className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-600'
               placeholder='Enter Phone'
             />
           ) : (
@@ -235,7 +261,7 @@ export default function UserProfile() {
 
         <div className='bg-gray-50 p-6 rounded-lg'>
           <div className='flex items-center gap-3 mb-4'>
-            <FaEnvelope className='text-blue-600 text-xl' />
+            <FaEnvelope className='text-blue-500 text-xl' />
             <h3 className='text-lg font-semibold text-gray-800'>
               Email Address
             </h3>
@@ -246,7 +272,7 @@ export default function UserProfile() {
               name='email'
               value={formData.email}
               onChange={handleInputChange}
-              className='w-full px-3 py-2 border border-gray-300 rounded-md'
+              className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-600'
               placeholder='Enter email'
             />
           ) : (
@@ -256,7 +282,7 @@ export default function UserProfile() {
       </div>
 
       {/* Company Information */}
-      <div className='mt-8'>
+      {/* <div className='mt-8'>
         <div className='flex justify-between items-center mb-4'>
           <h3 className='text-xl font-semibold text-gray-800'>
             Company Details
@@ -273,7 +299,7 @@ export default function UserProfile() {
                 name='companyName'
                 value={formData.companyName}
                 onChange={handleInputChange}
-                className='w-full px-3 py-2 border border-gray-300 rounded-md'
+                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-600'
                 placeholder='Enter Company Name'
               />
             </div>
@@ -325,7 +351,7 @@ export default function UserProfile() {
             </div>
           </div>
         )}
-      </div>
+      </div> */}
 
       {/* Password Section */}
       <div className='mt-8 border-t border-gray-200 pt-6'>
@@ -345,7 +371,7 @@ export default function UserProfile() {
                 type='password'
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className='w-full px-3 py-2 border border-gray-300 rounded-md'
+                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-700'
               />
             </div>
             <div>
@@ -356,7 +382,7 @@ export default function UserProfile() {
                 type='password'
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className='w-full px-3 py-2 border border-gray-300 rounded-md'
+                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-700'
               />
             </div>
             <div>
@@ -367,15 +393,16 @@ export default function UserProfile() {
                 type='password'
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className='w-full px-3 py-2 border border-gray-300 rounded-md'
+                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-700'
               />
             </div>
           </div>
           <div className='mt-4'>
             <Button
+              text='Update Password'
               type='submit'
               disabled={isPasswordLoading}
-              className='w-full bg-blue-600 text-white hover:bg-blue-700 py-2 rounded-md'
+              className='w-full bg-blue-500 text-white hover:bg-blue-700 py-2 rounded-md'
             >
               {isPasswordLoading ? (
                 <Loading size='sm' />

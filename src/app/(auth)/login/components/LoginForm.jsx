@@ -22,12 +22,24 @@ export default function LoginForm({ setLoading }) {
       const res = await login(email, password);
       console.log('res', res);
       if (res.data) {
-        if (!res.data.data.user.isVerified) {
-          //   setShowVerificationModal(true);
-          return;
+        // if (!res.data.data.user.isVerified) {
+        //   setShowVerificationModal(true);
+        //   return;
+        // }
+
+        if (res.data.data.token) {
+          // set token by calling fetch /api/set-token also await for it
+          const setTokenRes = await fetch('/api/set-token', {
+            method: 'POST',
+            body: JSON.stringify({ token: res.data.data.token }),
+          });
+
+          toast.success(res.data.message);
+          router.push('/dashboard/account');
+          console.log('setTokenRes', setTokenRes);
+        } else {
+          toast.error(res.data.message);
         }
-        toast.success(res.data.message);
-        router.push('/dashboard/account');
       }
     } catch (error) {
       if (error.response?.data?.message === 'Invalid credentials') {

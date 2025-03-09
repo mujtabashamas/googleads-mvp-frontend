@@ -63,7 +63,7 @@ export const updateProfile = async (username, email, password, phone, firstname,
 // }
 export const checkToken = async () => {
   try {
-    const response = await publicAxios.get(`api/auth/me`);
+    const response = await publicAxios.get(`/api/auth/me`);
     return response.data; // handle response as needed
   } catch (error) {
     throw error; // handle error appropriately
@@ -72,7 +72,7 @@ export const checkToken = async () => {
 
 export const changePassword = async (currentPassword, newPassword, confirmPassword) => {
   try {
-    const response = await publicAxios.put('/api/auth/change-password', { currentPassword, newPassword, confirmPassword });
+    const response = await publicAxios.post('/api/auth/change-password', { currentPassword, newPassword, confirmPassword });
     return response.data; // handle response as needed
   } catch (error) {
     throw error; // handle error appropriately
