@@ -5,7 +5,7 @@ import React from 'react';
 export default function Button({
   text = 'Button',
   type = 'button',
-  onClick = () => {},
+  onClick = () => { },
   className = '',
   children,
 }) {
@@ -21,7 +21,7 @@ export default function Button({
         ${className}
       `}
     >
-      {children}
+      {text}
     </button>
   );
 }

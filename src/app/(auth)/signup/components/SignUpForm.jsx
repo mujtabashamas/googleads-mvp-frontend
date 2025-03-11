@@ -45,13 +45,22 @@ export default function SignUpForm({ setLoading }) {
         //   return;
         // }
         toast.success(res.data.message);
+        const response = await fetch('/api/set-token', {
+          method: 'POST',
+          body: JSON.stringify({ token: res.data.data.token }),
+        });
+        const data = await response.json();
 
-        // const check = awaitToken();
-        // const response = await fetch('/api/set-token', {
-        //   method: 'POST',
-        //   body: JSON.stringify({ token: res.data.data.token }),
-        // });
-        // const data = await response.json();
+        console.log(data);
+
+        if (data.error) {
+          toast.error(data.message);
+          return;
+        }
+
+        if (data.data.user) {
+          router.push('/dashboard');
+        }
 
         // if (res.data.data.user.role === 'admin') {
         //   router.push('/admin');

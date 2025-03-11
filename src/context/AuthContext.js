@@ -71,7 +71,9 @@ export const AuthProvider = ({ children }) => {
       }
     };
 
-    validateToken();
+    if (user) {
+      validateToken();
+    }
   }, [clearUserSession]);
 
   // Setup session timeout when user is logged in
