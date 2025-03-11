@@ -5,12 +5,12 @@ import { Roboto } from 'next/font/google'
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from '@/context/AuthContext';
 import { useState } from 'react'
-import Header from '@/components/Header/header'
 const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ['latin'],
   weight: ['400', '500', '700'],
 })
+import Header from '@/components/Header/header';
 
 // const PASSWORD = process.env.NEXT_PUBLIC_SITE_PASSWORD;
 
