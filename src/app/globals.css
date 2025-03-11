@@ -1,5 +1,42 @@
 @import "tailwindcss";
 
+@layer utlities {
+  .bg-blue-50 {
+    background-color: #ececff; /* Custom Light Blue */
+  }
+  .bg-blue-100 {
+    background-color: #d3d3ff; /* Custom Light Blue */
+  }
+  .bg-blue-200 {
+    background-color: #a6a6ff; /* Custom Light Blue */
+  }
+  .bg-blue-300 {
+    background-color: #7979ff; /* Custom Light Blue */
+  }
+  .bg-blue-400 {
+    background-color: #4c4cff; /* Custom Light Blue */
+  }
+  .bg-blue-500 {
+    background-color: #1b1aff; /* Custom Light Blue */
+  }
+  .bg-blue-600 {
+    background-color: #1717e0; /* Custom Light Blue */
+  }
+  .bg-blue-700 {
+    background-color: #1313c2; /* Custom Light Blue */
+  }
+  .bg-blue-800 {
+    background-color: #0e0ea3; /* Custom Light Blue */
+  }
+  .bg-blue-900 {
+    background-color: #0a0a85; /* Custom Light Blue */
+  }
+
+  .max-w-9xl {
+    max-width: 120rem;
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

@@ -86,7 +86,7 @@ export default function ResetPasswordPage() {
             required
           />
 
-          <Button text='Change Password' type='submit' />
+          <Button type='submit'>Change Password</Button>
         </form>
         <div className='text-center mt-6'>
           <p className='text-sm md:text-md text-gray-700'>

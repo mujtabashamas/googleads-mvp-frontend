@@ -57,7 +57,7 @@ export default function ForgotPasswordPage() {
             required
           />
 
-          <Button text='Reset Password' type='submit' />
+          <Button type='submit'>Reset Password</Button>
         </form>
 
         <div className='text-center mt-5'>

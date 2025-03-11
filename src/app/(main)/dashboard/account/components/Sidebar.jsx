@@ -36,7 +36,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
     <>
       {/* Mobile Sidebar Toggle Button */}
       <button
-        className='fixed top-4 left-4 text-blue-700 hover:text-blue-900 transition-colors duration-200 md:hidden z-50'
+        className='fixed top-4 left-4 text-gray-700 hover:text-gray-900 transition-colors duration-200 md:hidden z-50'
         onClick={() => setIsSidebarOpen(!isSidebarOpen)}
       >
         {isSidebarOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
@@ -44,51 +44,47 @@ export default function Sidebar({ activeTab, setActiveTab }) {
 
       {/* Sidebar */}
       <div
-        className={`fixed md:relative z-40 w-64 bg-gradient-to-b from-blue-200 via-blue-400 to-blue-800  p-5 transition-transform duration-300 ease-in-out min-h-[90vh] shadow-2xl
+        className={`fixed md:relative z-40 w-64 bg-white shadow-2xl border-r border-gray-100 p-5 transition-transform duration-300 ease-in-out min-h-[90vh] 
           ${
             isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
-          } md:translate-x-0 md:flex md:flex-col rounded-lg`}
+          } md:translate-x-0 md:flex md:flex-col`}
       >
-        <h2 className='text-2xl font-bold mb-8 text-center text-white tracking-wide'>
+        <h2 className='text-2xl font-semibold mb-8 text-center text-gray-800 tracking-wide'>
           Dashboard
         </h2>
 
         <nav className='flex-1'>
-          <ul className='space-y-6'>
+          <ul className='space-y-4'>
+            {/* Profile */}
             <li
               className={`relative p-3 flex items-center gap-3 cursor-pointer rounded-lg transition-all duration-300
                 ${
                   activeTab === 'profile'
-                    ? 'bg-blue-900 text-white shadow-lg'
-                    : 'bg-blue-200 text-gray-700 hover:bg-blue-100'
+                    ? 'bg-blue-50 text-blue-700 shadow-md border-l-4 border-blue-600'
+                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'
                 }`}
               onClick={() => {
                 setActiveTab('profile');
                 setIsSidebarOpen(false);
               }}
             >
-              {activeTab === 'profile' && (
-                <span className='absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-white rounded-r-full' />
-              )}
               <FaUser className='text-lg' />
               <span>Profile</span>
             </li>
 
+            {/* Billing */}
             <li
               className={`relative p-3 flex items-center gap-3 cursor-pointer rounded-lg transition-all duration-300
                 ${
                   activeTab === 'billing'
-                    ? 'bg-blue-900 text-white shadow-lg'
-                    : 'bg-blue-200 text-gray-700 hover:bg-blue-100'
+                    ? 'bg-blue-00 text-blue-700 shadow-md border-l-4 border-blue-600'
+                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'
                 }`}
               onClick={() => {
                 setActiveTab('billing');
                 setIsSidebarOpen(false);
               }}
             >
-              {activeTab === 'billing' && (
-                <span className='absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-white rounded-r-full' />
-              )}
               <FaRegMoneyBillAlt className='text-lg' />
               <span>Billing</span>
             </li>
@@ -97,7 +93,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
             <li>
               <button
                 onClick={handleLogout}
-                className='w-full p-3 flex items-center gap-3 cursor-pointer rounded-lg transition-all duration-300 bg-red-500/80 hover:bg-red-600 hover:text-white shadow-md'
+                className='w-full p-3 flex items-center gap-3 cursor-pointer rounded-lg transition-all duration-300 bg-blue-400 text-white hover:bg-blue-700 shadow-md'
               >
                 <FaSignOutAlt className='text-lg' />
                 <span>Logout</span>
@@ -107,8 +103,8 @@ export default function Sidebar({ activeTab, setActiveTab }) {
         </nav>
 
         {/* Footer */}
-        <div className='mt-auto pt-6 border-t border-blue-500'>
-          <div className='text-sm text-white/80 text-center'>
+        <div className='mt-auto pt-6 border-t border-gray-200'>
+          <div className='text-sm text-gray-500 text-center'>
             <p>© 2025 GOOGLEADS</p>
           </div>
         </div>

@@ -28,7 +28,9 @@ export async function middleware(req) {
     '/login',
     '/forgot-password',
     '/reset-password',
-    '/email-verification'
+    '/email-verification',
+    '/dashboard',
+    '/dashboard/account'
   ];
 
   // Private paths: accessible to authenticated users (for "user" role)

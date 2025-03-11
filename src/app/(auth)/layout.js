@@ -4,8 +4,8 @@ import '../globals.css'; // Import global styles
 import { Roboto } from 'next/font/google'
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from '@/context/AuthContext';
-import { useState } from 'react';
-
+import { useState } from 'react'
+import Header from '@/components/Header/header'
 const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ['latin'],
@@ -82,11 +82,11 @@ export default function RootLayout({ children }) {
             reverseOrder={false} />
           {/* <QueryProviderWrapper> */}
           {/* Header Component */}
-          {/* <Header /> */}
+          <Header />
 
           {/* Main Content */}
           <main className="flex-1 overflow-auto">
-            <div className='bg-gradient-to-b from-white via-blue-200 to-blue-400 min-h-screen flex items-center justify-center'>
+            <div className='bg-gradient-to-b from-gray-300 via-blue-200 to-blue-400 min-h-screen flex items-center justify-center'>
 
               {children}
             </div>

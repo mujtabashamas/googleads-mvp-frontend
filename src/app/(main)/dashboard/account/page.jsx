@@ -42,7 +42,7 @@ function ProfileContent() {
   };
 
   return (
-    <div className='flex flex-col gap-4 md:flex-row min-h-[80vh] bg-gray-00'>
+    <div className='flex flex-col gap-4 md:flex-row min-h-[80vh] bg-gray-200'>
       <Sidebar activeTab={activeTab} setActiveTab={handleTabChange} />
 
       <div className='flex-1'>

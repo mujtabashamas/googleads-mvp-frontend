@@ -83,7 +83,9 @@ export default function LoginForm({ setLoading }) {
           onChange={(e) => setPassword(e.target.value)} // ✅ Fixed state update
           required
         />
-        <Button type='submit' text='Login' className='mt-4' />
+        <Button type='submit' className='mt-4'>
+          Login
+        </Button>
       </form>
 
       {/* Verification Modal */}

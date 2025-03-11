@@ -20,16 +20,16 @@ import toast from 'react-hot-toast';
 import Loading from '@/components/Loading';
 
 export default function UserProfile() {
-  // const { user, setUser } = useAuth();
-  const user = {
-    username: 'developer',
-    firstName: 'developer',
-    lastName: 'developer',
-    email: 'user@example.com',
-    phone: '1234567890',
-    image:
-      'https://example.com/avatar.png',
-  };
+  const { user, setUser } = useAuth();
+  // const user = {
+  //   username: 'developer',
+  //   firstName: 'developer',
+  //   lastName: 'developer',
+  //   email: 'user@example.com',
+  //   phone: '1234567890',
+  //   image:
+  //     'https://example.com/avatar.png',
+  // };
   const [isEditing, setIsEditing] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isPasswordLoading, setIsPasswordLoading] = useState(false);
@@ -140,18 +140,18 @@ export default function UserProfile() {
         <div className='flex gap-2'>
           {isEditing ? (
             <>
-              <Button
+              <button
                 text='Cancel'
                 onClick={handleCancel}
-                className='flex items-center gap-2 px-4 py-2 rounded-md transition-colors bg-gray-100 text-gray-600 hover:bg-gray-200'
+                className='flex items-center gap-2 px-4 py-3 text- rounded-md transition-colors bg-gray-400 text-gray-600 hover:bg-gray-500 cursor-pointer'
               >
                 <FaTimes className='text-sm' />
                 Cancel
-              </Button>
-              <Button
+              </button>
+              <button
                 onClick={handleEdit}
                 disabled={isLoading}
-                className='flex items-center gap-2 px-4 py-2 rounded-md transition-colors bg-blue-500 text-white hover:bg-blue-700'
+                className='flex items-center gap-2 px-4 py-3 rounded-md transition-colors bg-blue-500 text-white hover:bg-blue-700 cursor-pointer'
               >
                 {isLoading ? (
                   <Loading size='sm' />
@@ -161,7 +161,7 @@ export default function UserProfile() {
                     Save Changes
                   </>
                 )}
-              </Button>
+              </button>
             </>
           ) : (
             <Button
@@ -200,7 +200,7 @@ export default function UserProfile() {
                   name='username'
                   value={formData.username}
                   onChange={handleInputChange}
-                  className='px-3 py-2 border border-gray-300 rounded-md text-gray-600'
+                  className='px-3 py-2 border border-gray-300 rounded-md text-gray-600 focus:outline-none focus:border-blue-600'
                   placeholder='Enter username'
                 />
                 <input
@@ -208,7 +208,7 @@ export default function UserProfile() {
                   name='firstName'
                   value={formData.firstName}
                   onChange={handleInputChange}
-                  className='px-3 py-2 border border-gray-300 rounded-md text-gray-600'
+                  className='px-3 py-2 border border-gray-300 rounded-md text-gray-600 focus:outline-none focus:border-blue-600'
                   placeholder='Enter firstName'
                 />
                 <input
@@ -216,7 +216,7 @@ export default function UserProfile() {
                   name='lastName'
                   value={formData.lastName}
                   onChange={handleInputChange}
-                  className='px-3 py-2 border border-gray-300 rounded-md text-gray-600'
+                  className='px-3 py-2 border border-gray-300 rounded-md text-gray-600 focus:outline-none focus:border-blue-600'
                   placeholder='Enter lastName'
                 />
               </div>
@@ -249,7 +249,7 @@ export default function UserProfile() {
               name='phone'
               value={formData.phone}
               onChange={handleInputChange}
-              className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-600'
+              className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-600 focus:outline-none focus:border-blue-600'
               placeholder='Enter Phone'
             />
           ) : (
@@ -272,7 +272,7 @@ export default function UserProfile() {
               name='email'
               value={formData.email}
               onChange={handleInputChange}
-              className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-600'
+              className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-600 focus:outline-none focus:border-blue-600'
               placeholder='Enter email'
             />
           ) : (
@@ -299,7 +299,7 @@ export default function UserProfile() {
                 name='companyName'
                 value={formData.companyName}
                 onChange={handleInputChange}
-                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-600'
+                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-600 focus:outline-none focus:border-blue-600'
                 placeholder='Enter Company Name'
               />
             </div>
@@ -371,7 +371,7 @@ export default function UserProfile() {
                 type='password'
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-700'
+                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-700 focus:outline-none focus:border-blue-600'
               />
             </div>
             <div>
@@ -382,7 +382,7 @@ export default function UserProfile() {
                 type='password'
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-700'
+                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-700 focus:outline-none focus:border-blue-600'
               />
             </div>
             <div>
@@ -393,13 +393,12 @@ export default function UserProfile() {
                 type='password'
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-700'
+                className='w-full px-3 py-2 border border-gray-300 rounded-md text-gray-700 focus:outline-none focus:border-blue-600'
               />
             </div>
           </div>
           <div className='mt-4'>
             <Button
-              text='Update Password'
               type='submit'
               disabled={isPasswordLoading}
               className='w-full bg-blue-500 text-white hover:bg-blue-700 py-2 rounded-md'

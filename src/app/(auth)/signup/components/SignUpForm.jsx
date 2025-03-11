@@ -176,7 +176,7 @@ export default function SignUpForm({ setLoading }) {
           required
         />
 
-        <Button type='submit' text='Sign Up' />
+        <Button type='submit'>Sign Up</Button>
       </form>
 
       <div className='text-center mb-4 text-gray-500'>or</div>
