@@ -83,8 +83,8 @@ export default function RootLayout({ children }) {
     <AuthProvider>
       {/* <Header /> */}
       <main className="flex-1 overflow-auto">
-        <div className='bg-gray-50 min-h-screen py-12 px-6'>
-          <div className="max-w-9xl mx-auto px-4">{children}</div>
+        <div className='bg-gray-200 min-h-screen py-12'>
+          <div className="">{children}</div>
         </div>
       </main>
       {/* <Footer /> */}

@@ -143,7 +143,7 @@ export default function UserProfile() {
               <button
                 text='Cancel'
                 onClick={handleCancel}
-                className='flex items-center gap-2 px-4 py-3 text- rounded-md transition-colors bg-gray-400 text-gray-600 hover:bg-gray-500 cursor-pointer'
+                className='flex items-center gap-2 px-4 py-3 text- rounded-md transition-colors bg-gray-500 text-gray-600 hover:bg-gray-500 cursor-pointer'
               >
                 <FaTimes className='text-sm' />
                 Cancel
