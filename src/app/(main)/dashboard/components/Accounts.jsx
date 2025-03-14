@@ -10,49 +10,30 @@ import Button from '@/components/ui/Button';
 import toast from 'react-hot-toast';
 import { getAccounts } from '@/lib/api-clients/accounts';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { BASE_URL } from '@/config';
+
+import { useAuth } from '@/context/AuthContext';
 
 export default function Accounts() {
-  const [accounts, setAccounts] = useState([
-    {
-      id: '1',
-      googleId: '123456789',
-      email: 'user@example.com',
-      profilePic: 'https://randomuser.me/api/portraits/men/1.jpg',
-      accessToken: 'REDACTED',
-      refreshToken: 'mnop1234qrst5678uvwx',
-      userId: 'user123',
-    },
-    {
-      id: '2',
-      googleId: '987654321',
-      email: 'user@example.com',
-      profilePic: 'https://randomuser.me/api/portraits/women/2.jpg',
-      accessToken: 'REDACTED',
-      refreshToken: 'qrst5678uvwx1234abcd',
-      userId: 'user456',
-    },
-    {
-      id: '3',
-      googleId: '654321987',
-      email: 'user@example.com',
-      profilePic: 'https://randomuser.me/api/portraits/men/3.jpg',
-      accessToken: 'REDACTED',
-      refreshToken: 'uvwx5678abcd1234ijkl',
-      userId: 'user789',
-    },
-  ]);
+  const { user, checkToken } = useAuth();
+  // refreshUser()
+  const [accounts, setAccounts] = useState([]);
   const router = useRouter();
 
   useEffect(() => {
     const fetchAccounts = async () => {
       try {
         const res = await getAccounts();
-        setAccounts(res);
+        // console.log(res.data.accounts);
+        setAccounts(res.data.accounts);
       } catch (error) {
+        console.log(error);
         toast.error('Failed to fetch accounts');
       }
     };
 
+    checkToken();
     fetchAccounts();
   }, []);
 
@@ -68,13 +49,20 @@ export default function Accounts() {
       },
       {
         header: 'Profile',
-        accessorKey: 'profilePic',
+        accessorKey: 'profilePhoto',
         cell: ({ row }) => (
           <img
-            src={row.original.profilePic}
-            alt='Profile'
+            src={row.original.profile?.photos?.[0]?.value}
+            alt={row.original.profile?.displayName}
             className='h-10 w-10 rounded-full border'
           />
+        ),
+      },
+      {
+        header: 'Name',
+        accessorKey: 'profileName',
+        cell: ({ row }) => (
+          <span>{row.original.profile?.displayName}</span>
         ),
       },
       {
@@ -86,26 +74,22 @@ export default function Accounts() {
           </span>
         ),
       },
-      {
-        header: 'Refresh Token',
-        accessorKey: 'refreshToken',
-        cell: ({ row }) => (
-          <span className='truncate w-32 block overflow-hidden'>
-            {row.original.refreshToken}
-          </span>
-        ),
-      },
-      {
-        header: 'User ID',
-        accessorKey: 'userId',
-      },
+      // {
+      //   header: 'Refresh Token',
+      //   accessorKey: 'refreshToken',
+      //   cell: ({ row }) => (
+      //     <span className='truncate w-32 block overflow-hidden'>
+      //       {row.original.refreshToken}
+      //     </span>
+      //   ),
+      // },
       {
         header: 'Action',
-        accessorKey: 'id',
+        accessorKey: '_id',
         cell: ({ row }) => (
           <button
             className='text-red-500 hover:text-red-700'
-            onClick={() => handleDeleteAccount(row.original.id)}
+            onClick={() => handleDeleteAccount(row.original._id)}
           >
             <FaTrash size={16} />
           </button>
@@ -116,13 +100,14 @@ export default function Accounts() {
   );
 
   const table = useReactTable({
-    data: accounts,
+    data: accounts || [],
     columns,
     getCoreRowModel: getCoreRowModel(),
   });
 
   const handleDeleteAccount = (id) => {
-    setAccounts((prev) => prev.filter((account) => account.id !== id));
+    if (!accounts) return;
+    setAccounts((prev) => prev.filter((account) => account._id !== id));
     toast.success('Account deleted successfully');
   };
 
@@ -131,13 +116,14 @@ export default function Accounts() {
       {/* Accounts Section */}
       <div className='flex justify-between items-center mb-6'>
         <h2 className='text-3xl font-bold text-gray-800'>Google Accounts</h2>
-        <button
-          className='bg-blue-200 max-w-fit text-white text-center px-4 py-2 rounded-md hover:bg-blue-700 flex items-center gap-2'
-          onClick={() => router.push('/google')}
-        >
-          <FaPlus />
-          Add Account
-        </button>
+        <Link href={`${BASE_URL}/auth/google?userId=${user?.id}`}>
+          <div
+            className='bg-blue-200 max-w-fit text-white text-center px-4 py-2 rounded-md hover:bg-blue-700 flex items-center gap-2'
+          >
+            <FaPlus />
+            Add Account
+          </div>
+        </Link>
       </div>
 
       {/* Responsive Table Wrapper */}
@@ -182,7 +168,7 @@ export default function Accounts() {
         </div>
       </div>
 
-      {accounts.length === 0 && (
+      {accounts && accounts.length === 0 && (
         <p className='text-center text-gray-500 mt-4'>No accounts found.</p>
       )}
     </div>

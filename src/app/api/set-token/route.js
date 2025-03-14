@@ -20,8 +20,8 @@ export async function POST(req) {
 
   response.cookies.set("auth_token", token, {
     domain:
-      process.env.NEXT_ENVIROMENT === "dev"
-        ? "localhost:3000"
+      process.env.NEXT_PUBLIC_ENVIROMENT === "dev"
+        ? "localhost"
         : "example.com",
     httpOnly: true,
     secure: true,

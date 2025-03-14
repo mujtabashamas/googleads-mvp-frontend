@@ -83,7 +83,7 @@ export const googleOauthRedirect = async () => {
   try {
     const response = await publicAxios.get('/auth/google');
     return response.data
-    console.log('auth', response.data)
+    // console.log('auth', response.data)
   } catch (error) {
     throw error;
   }

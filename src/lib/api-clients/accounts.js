@@ -3,7 +3,9 @@ import axios from 'axios';
 
 export const getAccounts = async () => {
   try {
-    const response = await privateAxios.get('/accounts');
+    const limit = 100;
+    const page = 1;
+    const response = await privateAxios.get(`/accounts?limit=${limit}&page=${page}`);
 
     return response.data;
     // cookies: response.headers['set-cookie']

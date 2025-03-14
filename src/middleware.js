@@ -28,10 +28,7 @@ export async function middleware(req) {
     '/login',
     '/forgot-password',
     '/reset-password',
-    '/email-verification',
-    '/dashboard',
-    '/dashboard/account',
-    '/google'
+    '/email-verification'
   ];
 
   // Private paths: accessible to authenticated users (for "user" role)
@@ -40,42 +37,46 @@ export async function middleware(req) {
     '/dashboard/account'
   ];
 
+  // Auth pages that should redirect to dashboard if user is already logged in
+  const authPages = ['/login', '/signup', '/forgot-password'];
+
   try {
     const response = NextResponse.next();
     response.headers.set('Access-Control-Allow-Credentials', 'true');
     response.headers.set('Access-Control-Allow-Origin', '*');
 
-    // If currentPath is public, allow access immediately.
-    if (publicPaths.includes(currentPath)) {
-      return NextResponse.next();
-    }
-
-    // if authtoken is not present, redirect to login
+    // If there's an auth token, verify it
     if (authToken) {
-      const res = await fetch(`${BASE_URL}/api/auth/me`, {
-        //add cookie auth_token to the request
-        headers: {
-          'Cookie': `auth_token=${authToken}`,
-        },
-        credentials: 'include'
-      });
+      try {
+        const res = await fetch(`${BASE_URL}/auth/me`, {
+          headers: {
+            'Cookie': `auth_token=${authToken}`,
+          },
+          credentials: 'include'
+        });
 
-      const user = await res.json();
-      console.log(user);
+        const user = await res.json();
 
-      if (!user.data) {
-        return NextResponse.redirect(new URL('/login', req.url));
+        // If token is valid and user is on auth pages, redirect to dashboard
+        if (user.data && authPages.includes(currentPath)) {
+          return NextResponse.redirect(new URL('/dashboard', req.url));
+        }
+      } catch (error) {
+        console.error('Token verification failed:', error);
+        // If token verification fails, clear token and continue
       }
-
-      return NextResponse.next();
+    } else {
+      // only allow public paths
+      if (!publicPaths.includes(currentPath)) {
+        return NextResponse.redirect(new URL('/', req.url));
+      }
     }
 
-    return NextResponse.redirect(new URL('/login', req.url));
+    // For all other routes, proceed with normal flow
+    return NextResponse.next();
+
   } catch (error) {
     console.error('Error during API call:', error);
-    if (currentPath !== '/') {
-      return NextResponse.redirect(new URL('/', req.url));
-    }
     return NextResponse.next();
   }
 }

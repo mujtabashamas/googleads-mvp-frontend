@@ -74,29 +74,27 @@ export default function RootLayout({ children }) {
   }
 
   return (
-    <html lang="en">
-      <body className={`flex flex-col min-h-screen ${roboto.className}`}>
-        <AuthProvider>
-          <Toaster
-            position="top-right"
-            reverseOrder={false} />
-          {/* <QueryProviderWrapper> */}
-          {/* Header Component */}
-          <Header />
+    <div className={`flex flex-col min-h-screen ${roboto.className}`}>
+      <AuthProvider>
+        <Toaster
+          position="top-right"
+          reverseOrder={false} />
+        {/* <QueryProviderWrapper> */}
+        {/* Header Component */}
+        <Header />
 
-          {/* Main Content */}
-          <main className="flex-1 overflow-auto">
-            <div className='bg-gradient-to-b from-gray-300 via-blue-200 to-blue-400 min-h-screen flex items-center justify-center'>
+        {/* Main Content */}
+        <main className="flex-1 overflow-auto">
+          <div className='bg-gradient-to-b from-gray-300 via-blue-200 to-blue-400 min-h-screen flex items-center justify-center'>
 
-              {children}
-            </div>
-          </main>
+            {children}
+          </div>
+        </main>
 
-          {/* Footer Component */}
-          {/* <Footer /> */}
-        </AuthProvider>
-        {/* </QueryProviderWrapper> */}
-      </body>
-    </html>
+        {/* Footer Component */}
+        {/* <Footer /> */}
+      </AuthProvider>
+      {/* </QueryProviderWrapper> */}
+    </div>
   );
 }

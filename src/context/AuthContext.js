@@ -16,14 +16,31 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
+  const checkToken = async () => {
+    try {
+      const response = await fetch(`${BASE_URL}/auth/me`, {
+        method: 'GET',
+        credentials: 'include',
+      });
+      if (response.ok) {
+        const responseData = await response.json();
+        // console.log(responseData);
+        setUser(responseData.data.user);
+      }
+    } catch (error) {
+      console.error('Token validation error:', error);
+      await clearUserSession();
+    }
+  }
+
   const refreshUser = useCallback(async () => {
-    const response = await fetch(`${BASE_URL}/api/auth/me`, {
+    const response = await fetch(`${BASE_URL}/auth/me`, {
       method: 'GET',
       credentials: 'include',
     });
     if (response.ok) {
       const responseData = await response.json();
-      console.log(responseData);
+      // console.log(responseData);
       setUser(responseData.data.user);
     }
   }, []);
@@ -49,14 +66,14 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const validateToken = async () => {
       try {
-        const response = await fetch(`${BASE_URL}/api/auth/me`, {
+        const response = await fetch(`${BASE_URL}/auth/me`, {
           method: 'GET',
           credentials: 'include',
         });
 
         if (response.ok) {
           const responseData = await response.json();
-          console.log(responseData);
+          // console.log(responseData);
           if (responseData.data) {
             setUser(responseData.data.user);
           }
@@ -89,6 +106,7 @@ export const AuthProvider = ({ children }) => {
     user,
     setUser,
     loading,
+    checkToken,
     clearUserSession,
     refreshUser// Export clearUserSession for manual logout
   };

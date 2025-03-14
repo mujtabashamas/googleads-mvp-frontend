@@ -8,7 +8,7 @@ import InputField from '@/components/ui/InputField';
 import Button from '@/components/ui/Button';
 import Checkbox from '@/components/ui/Checkbox';
 import toast from 'react-hot-toast';
-
+import { useAuth } from '@/context/AuthContext';
 export default function SignUpForm({ setLoading }) {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
@@ -19,7 +19,7 @@ export default function SignUpForm({ setLoading }) {
   const [successMessage, setSuccessMessage] = useState('');
   const [showVerificationModal, setShowVerificationModal] = useState(false);
   const router = useRouter();
-
+  const { checkToken } = useAuth();
   const handleSignUp = async (e) => {
     e.preventDefault();
     setError('');
@@ -49,16 +49,15 @@ export default function SignUpForm({ setLoading }) {
           method: 'POST',
           body: JSON.stringify({ token: res.data.data.token }),
         });
-        const data = await response.json();
+        const responseData = await response.json();
 
-        console.log(data);
-
-        if (data.error) {
-          toast.error(data.message);
+        if (!responseData.data) {
+          toast.error("Something went wrong");
           return;
         }
 
-        if (data.data.user) {
+        if (responseData.data.data.user) {
+          await checkToken();
           router.push('/dashboard');
         }
 
@@ -76,6 +75,7 @@ export default function SignUpForm({ setLoading }) {
         router.push('/dashboard');
       }
     } catch (error) {
+      console.log(error);
       toast.error('Sign-up failed:', error);
       // if (error.response?.status === 403) {
       //   if (
