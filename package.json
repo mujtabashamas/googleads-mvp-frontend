@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@svgr/webpack": "^8.1.0",
+    "@tanstack/react-table": "^8.21.2",
     "axios": "^1.8.1",
     "next": "^15.2.2",
     "react": "^19.0.0",

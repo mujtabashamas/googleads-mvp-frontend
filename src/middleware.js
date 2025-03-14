@@ -30,7 +30,8 @@ export async function middleware(req) {
     '/reset-password',
     '/email-verification',
     '/dashboard',
-    '/dashboard/account'
+    '/dashboard/account',
+    '/google'
   ];
 
   // Private paths: accessible to authenticated users (for "user" role)

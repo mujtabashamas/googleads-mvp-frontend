@@ -35,7 +35,7 @@ export default function LoginForm({ setLoading }) {
           });
 
           toast.success(res.data.message);
-          router.push('/dashboard/account');
+          router.push('/dashboard');
           console.log('setTokenRes', setTokenRes);
         } else {
           toast.error(res.data.message);

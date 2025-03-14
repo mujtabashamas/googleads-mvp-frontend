@@ -1,7 +1,7 @@
 "use client";
 // import '../globals.css';
 import { Roboto } from 'next/font/google';
-// import Header from '@/components/Header/header2';
+import Header from '@/components/Header/header2';
 // import Footer from '@/components/Footer';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from '@/context/AuthContext';
@@ -81,9 +81,9 @@ export default function RootLayout({ children }) {
 
   return (
     <AuthProvider>
-      {/* <Header /> */}
+      <Header />
       <main className="flex-1 overflow-auto">
-        <div className='bg-gray-200 min-h-screen py-12'>
+        <div className='bg-gray-200 min-h-screen py-4'>
           <div className="">{children}</div>
         </div>
       </main>

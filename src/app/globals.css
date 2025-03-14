@@ -61,3 +61,8 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+::selection {
+  background-color: #3182ce; /* Light blue background */
+  color: white; /* White text when selected */
+}
