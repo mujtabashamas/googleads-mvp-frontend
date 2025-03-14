@@ -10,14 +10,20 @@ export async function POST(req) {
 
     // Delete cookie with matching parameters
     response.cookies.delete("auth_token", {
-      // domain: "localhost:3000",
+      domain:
+        process.env.NEXT_ENVIROMENT === "dev"
+          ? "localhost:3000"
+          : "example.com",
       path: "/",
       secure: true,
       sameSite: "lax",
     });
 
     response.cookies.set("auth_token", "", {
-      // domain: "localhost:3000",
+      domain:
+        process.env.NEXT_ENVIROMENT === "dev"
+          ? "localhost:3000"
+          : "example.com",
       path: "/",
       secure: true,
       sameSite: "lax",

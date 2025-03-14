@@ -19,7 +19,10 @@ export async function POST(req) {
   });
 
   response.cookies.set("auth_token", token, {
-    // domain: "localhost:3000",
+    domain:
+      process.env.NEXT_ENVIROMENT === "dev"
+        ? "localhost:3000"
+        : "example.com",
     httpOnly: true,
     secure: true,
     sameSite: "lax",
