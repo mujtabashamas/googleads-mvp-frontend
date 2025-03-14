@@ -1,9 +1,9 @@
-import { publicAxios } from '../axios';
+import { privateAxios } from '../axios';
 import axios from 'axios';
 
 export const getAccounts = async () => {
   try {
-    const response = await publicAxios.get('/accounts');
+    const response = await privateAxios.get('/accounts');
 
     return response.data;
     // cookies: response.headers['set-cookie']
@@ -15,7 +15,7 @@ export const getAccounts = async () => {
 
 export const deleteAccount = async (id) => {
   try {
-    const response = await publicAxios.delete(`/accounts/${id}`);
+    const response = await privateAxios.delete(`/accounts/${id}`);
     return response.data;
   } catch (error) {
     throw error;
