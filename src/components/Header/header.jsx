@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { FaSearch, FaBars, FaTimes } from 'react-icons/fa';
 import SearchBar from '../ui/SearchBar';
-
+import Button from '../ui/Button';
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -53,7 +53,7 @@ export default function Header() {
         <div className='lg:hidden flex items-center gap-4'>
           <SearchBar />
           <button
-            className='text-gray-800'
+            className='text-blue-700 px-2 py-2 rounded-full font-medium cursor-pointer'
             onClick={() => setMenuOpen(!menuOpen)}
           >
             {menuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
