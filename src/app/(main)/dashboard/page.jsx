@@ -14,20 +14,20 @@ import MenuSection from './components/MenuSection';
 
 const itemsData = [
   {
+    name: 'Account',
+    icon: <FaUserAltSlash size={20} />,
+    subItems: [
+      'Performance',
+      'Budget',
+      'Notifications',
+      'Sub-account Settings',
+    ],
+  },
+  {
     name: 'Placement Analyzer',
     icon: <FaChartLine size={20} />,
     subItems: ['Overview', 'Insights and Reports'],
   },
-  // {
-  //   name: 'Account',
-  //   icon: <FaUserAltSlash size={20} />,
-  //   subItems: [
-  //     'Performance',
-  //     'Budget',
-  //     'Notifications',
-  //     'Sub-account Settings',
-  //   ],
-  // },
   // {
   //   name: 'Campaigns',
   //   icon: <FaSpeakerDeck size={20} />,
@@ -55,19 +55,19 @@ const itemsData = [
   //     'Budgets and Bidding',
   //   ],
   // },
-  // {
-  //   name: 'Billing',
-  //   icon: <FaWallet size={20} />,
-  //   subItems: [
-  //     'Invoices Overview',
-  //     'Billing Setup',
-  //     'Payment Profiles',
-  //     'Documents',
-  //     'Promotions',
-  //     'Account Budgets',
-  //     'Advertiser Verification',
-  //   ],
-  // },
+  {
+    name: 'Billing',
+    icon: <FaWallet size={20} />,
+    subItems: [
+      'Invoices Overview',
+      'Billing Setup',
+      'Payment Profiles',
+      'Documents',
+      'Promotions',
+      'Account Budgets',
+      'Advertiser Verification',
+    ],
+  },
   // {
   //   name: 'Admin',
   //   icon: <FaUserCog size={20} />,
