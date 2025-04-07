@@ -25,10 +25,10 @@ export default function SignUpForm({ setLoading }) {
     setError('');
     setSuccessMessage('');
 
-    if (!privacyConsent) {
-      setError('Please accept the privacy policy.');
-      return;
-    }
+    // if (!privacyConsent) {
+    //   setError('Please accept the privacy policy.');
+    //   return;
+    // }
 
     if (password !== confirmPassword) {
       setError('Passwords do not match.');
@@ -165,7 +165,7 @@ export default function SignUpForm({ setLoading }) {
           required
         />
 
-        <Checkbox
+        {/* <Checkbox
           label='I agree to the'
           linkHref='/privacy-policy'
           linkText='Privacy Policy'
@@ -174,7 +174,7 @@ export default function SignUpForm({ setLoading }) {
           checked={privacyConsent}
           onChange={(e) => setPrivacyConsent(e.target.checked)}
           required
-        />
+        /> */}
 
         <Button type='submit'>Sign Up</Button>
       </form>

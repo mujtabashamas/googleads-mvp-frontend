@@ -15,6 +15,8 @@ export async function middleware(req) {
   // const intlResponse = await intlMiddleware(req);
   // if (intlResponse) return intlResponse;
 
+  return NextResponse.next();
+
   // console.log("Auth Middleware triggered");
   const authToken = req.cookies.get('auth_token')?.value;
   const currentPath = req.nextUrl.pathname;
