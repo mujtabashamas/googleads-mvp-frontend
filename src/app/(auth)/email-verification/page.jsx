@@ -28,14 +28,15 @@ export default function EmailVerificationForm() {
       <div
         className='
       w-full max-w-md mx-auto bg-white rounded-md shadow-lg p-6
-      border border-gray-200 mt-8 animate-fadeIn
+      border border-gray-200 mt-8 animate-fadeIn mb-30
     '
       >
         <h2 className='text-4xl font-bold text-center mb-4 text-blue-600 uppercase'>
           Verify Your Email
         </h2>
         <p className='text-center mb-6 text-gray-500'>
-          We sent a verification code to your email. Enter it below to verify.
+          {/* We sent a verification code to your email. Enter it below to verify. */}
+          We sent a verification code to your email.
         </p>
 
         <form onSubmit={handleVerify}>
@@ -49,13 +50,15 @@ export default function EmailVerificationForm() {
             required
           />
 
-          <Button text='Verify' type='submit' />
+          <Button text='Verify' type='submit'>
+            Verify
+          </Button>
         </form>
 
         <div className='text-center mt-4'>
           <button
             onClick={handleResendCode}
-            className='text-blue-600 hover:text-blue-800 font-semibold underline'
+            className='text-blue-600 hover:text-blue-800 font-semibold underline text-sm justify-center items-center  '
           >
             Resend Code
           </button>

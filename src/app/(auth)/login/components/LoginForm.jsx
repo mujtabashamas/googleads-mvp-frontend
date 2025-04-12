@@ -57,7 +57,7 @@ export default function LoginForm({ setLoading }) {
   };
 
   return (
-    <div className='w-full max-w-md mx-auto bg-white rounded-md shadow-lg p-6 border border-gray-200 mt-8 animate-fadeIn'>
+    <div className='w-full max-w-md mx-auto bg-white rounded-md shadow-lg p-6 border border-gray-200 mt-8 animate-fadeIn mb-30'>
       <h2 className='text-4xl font-roboto font-bold text-center mb-10 text-blue-600 uppercase'>
         Login
       </h2>
@@ -86,6 +86,23 @@ export default function LoginForm({ setLoading }) {
         <Button type='submit' className='mt-4'>
           Login
         </Button>
+        <div className='mt-4 text-center'>
+          <p className='text-gray-600'>
+            Don't have an account?{' '}
+            <a href='/signup' className='text-blue-600 hover:underline'>
+              Sign up
+            </a>
+          </p>
+          <p className='text-gray-600 mt-2'>
+            Forgot your password?{' '}
+            <a
+              href='/forgot-password'
+              className='text-blue-600 hover:underline'
+            >
+              Reset it
+            </a>
+          </p>
+        </div>
       </form>
 
       {/* Verification Modal */}

@@ -31,7 +31,7 @@ export default function RootLayout({ children }) {
   };
 
   if (!auth) {
-    return (<div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#040404] via-[#4b4b4b] to-purple-500">
+    return (<div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#334155]">
       <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow-lg">
         <div>
           <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
@@ -74,27 +74,18 @@ export default function RootLayout({ children }) {
   }
 
   return (
-    <div className={`flex flex-col min-h-screen ${roboto.className}`}>
+    <div className={`h-screen flex flex-col ${roboto.className}`}>
       <AuthProvider>
         <Toaster
           position="top-right"
           reverseOrder={false} />
-        {/* <QueryProviderWrapper> */}
-        {/* Header Component */}
         <Header />
-
-        {/* Main Content */}
-        <main className="flex-1 overflow-auto">
-          <div className='bg-gradient-to-b from-gray-300 via-blue-200 to-blue-400 min-h-screen flex items-center justify-center'>
-
+        <main className="flex-1">
+          <div className='bg-gradient-to-br from-white via-[#e8f0fe] to-[#4a90e2] h-full w-full flex items-center justify-center'>
             {children}
           </div>
         </main>
-
-        {/* Footer Component */}
-        {/* <Footer /> */}
       </AuthProvider>
-      {/* </QueryProviderWrapper> */}
     </div>
   );
 }

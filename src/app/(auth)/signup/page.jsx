@@ -20,14 +20,6 @@ export default function SignUp() {
         '
     >
       <SignUpForm setLoading={setLoading} />
-      <div>
-        <p className='text-gray-600'>
-          Already have an account?{' '}
-          <a href='/login' className='text-blue-600 hover:underline'>
-            Login
-          </a>
-        </p>
-      </div>
     </div>
   );
 }

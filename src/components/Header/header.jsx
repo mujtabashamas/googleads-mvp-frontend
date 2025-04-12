@@ -8,7 +8,8 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <header className='bg-gray-50 shadow-sm relative'>
+    <header className='bg-gray-50 shadow-sm relative '>
+      {/* bg-blue-600 */}
       <div className='container mx-auto flex items-center justify-between px-6 py-4'>
         {/* Left: Logo */}
         <div className='flex items-center gap-2'>
@@ -24,28 +25,25 @@ export default function Header() {
 
         {/* Center: Navigation (Desktop) */}
         <nav className='hidden lg:flex space-x-6'>
-          {['About', 'Features', 'Pricing', 'Blog', 'Help', 'Contact'].map(
-            (item, index) => (
-              <a
-                key={index}
-                href='#'
-                className='relative text-gray-700 hover:text-blue-700 transition group'
-              >
-                {item}
-                <span className='absolute left-0 bottom-[-2px] h-[2px] w-0 bg-blue-500 transition-all duration-300 ease-in-out group-hover:w-full'></span>
-              </a>
-            )
-          )}
+          {[].map((item, index) => (
+            <a
+              key={index}
+              href='#'
+              className='relative text-gray-700 hover:text-blue-700 transition group'
+            >
+              {item}
+              <span className='absolute left-0 bottom-[-2px] h-[2px] w-0 bg-blue-500 transition-all duration-300 ease-in-out group-hover:w-full'></span>
+            </a>
+          ))}
         </nav>
 
         {/* Right: Desktop Search & CTA */}
         <div className='hidden lg:flex items-center gap-4'>
-          <SearchBar />
           <a
-            href='#'
+            href='/login'
             className='bg-blue-600 text-white px-5 py-2 rounded-full font-medium shadow-md hover:bg-blue-700 transition'
           >
-            Join the Waitlist
+            Login
           </a>
         </div>
 

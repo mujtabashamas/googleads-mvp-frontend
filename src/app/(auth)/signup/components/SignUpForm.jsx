@@ -52,7 +52,7 @@ export default function SignUpForm({ setLoading }) {
         const responseData = await response.json();
 
         if (!responseData.data) {
-          toast.error("Something went wrong");
+          toast.error('Something went wrong');
           return;
         }
 
@@ -180,6 +180,15 @@ export default function SignUpForm({ setLoading }) {
       </form>
 
       <div className='text-center mb-4 text-gray-500'>or</div>
+
+      <div className='mt-4 text-center'>
+        <p className='text-gray-600'>
+          Already have an account?{' '}
+          <a href='/login' className='text-blue-600 hover:underline'>
+            Login
+          </a>
+        </p>
+      </div>
 
       {/* <div className='flex items-center justify-center text-md cursor-pointer'>
         <GoogleButton onClick={handleGoogleSignUp} />
