@@ -14,98 +14,107 @@ export default function Sidebar({
   const [menuOpen, setMenuOpen] = useState(true);
 
   return (
-    // This container is the entire side panel
-    <div
-      className='relative flex bg-gray-200 px-1'
-      onMouseLeave={() => setTempItems(null)} // Hide temp submenu when mouse leaves
-    >
-      {/* Left column: the narrow sidebar with icons */}
-      <div className='w-24 h-screen flex flex-col items-center shadow-xs bg-gray-200'>
-        {/* Menu Button */}
-        <button
-          className='mb-6 hover:bg-gray-300 text-gray-700 p-4 rounded-full cursor-pointer'
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <FaBars size={20} />
-        </button>
-
-        {/* Create Button */}
-        <div className='flex flex-col items-center mb-8'>
-          <button className='bg-white text-blue-500 shadow-xl font-bold p-4 rounded-full flex flex-col items-center mb-1 cursor-pointer'>
-            <FaPlus size={22} />
+    <div className={`flex-shrink-0 transition-all duration-300 ease-in-out ${menuOpen ? 'w-[400px]' : 'w-28'}`}>
+      {/* Sidebar container */}
+      <div className='fixed h-screen flex'>
+        {/* Left column: the narrow sidebar with icons */}
+        <div className='w-20 h-screen flex flex-col items-center bg-white shadow-lg z-20'>
+          {/* Menu Button */}
+          <button
+            className='mt-6 mb-4 hover:bg-blue-50 text-gray-600 p-3 rounded-full cursor-pointer transition-colors duration-200'
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <FaBars size={18} />
           </button>
-          <span className='text-xs text-gray-700'>Create</span>
-        </div>
 
-        {/* Sidebar Items (icons) */}
-        <div className='flex flex-col space-y-8'>
-          {itemsData.map((item, idx) => (
-            <button
-              key={idx}
-              onClick={() => setSelectedItem(item)}
-              onMouseOver={(e) => {
-                setTempItems(item);
-                // Distance from top of the button to container top
-                const offsetTop =
-                  e.currentTarget.offsetTop + e.currentTarget.offsetHeight / 2;
-                setArrowPosition(offsetTop - 6); // Adjust so arrow centers on item
-              }}
-              className={`flex flex-col items-center hover:text-blue-600 cursor-pointer ${
-                selectedItem === item ? 'text-blue-600' : 'text-gray-700'
-              }`}
-            >
-              {item.icon}
-              <span className='text-xs mt-1'>{item.name}</span>
+          {/* Create Button */}
+          <div className='flex flex-col items-center mb-8'>
+            <button className='bg-blue-600 text-white shadow-md hover:bg-blue-700 font-medium p-3 rounded-full flex flex-col items-center mb-1 cursor-pointer transition-colors duration-200'>
+              <FaPlus size={18} />
             </button>
-          ))}
-        </div>
-      </div>
+            <span className='text-xs text-gray-600'>Create</span>
+          </div>
 
-      {/* Right column: Submenu (appears if hovered or selected) */}
-      {menuOpen && (selectedItem || tempItems) && (
-        <div
-          className={`relative transition-all rounded-lg
-            ${tempItems ? 'bg-white' : 'bg-gray-200'}
-            w-80
-          `}
-          onMouseEnter={() => setTempItems(tempItems)} // Keep it open when hovered
-          onMouseLeave={() => setTempItems(null)} // Close when we leave
-        >
-          {/* Arrow pointing to active item */}
-          <div
-            className='absolute left-[-9px] w-5 h-5 rotate-45'
-            style={{
-              top: `${arrowPosition}px`,
-              backgroundColor: tempItems ? 'white' : '#E5E7EB',
-            }}
-          />
-
-          {/* Submenu Content */}
-          <div className='w-full h-screen p-6 overflow-y-auto'>
-            <h2 className='text-xl font-semibold text-black mb-4'>
-              {(tempItems || selectedItem).name}
-            </h2>
-            <ul className='space-y-3 text-black'>
-              {(tempItems || selectedItem).subItems.map((sub, i) => (
-                <li
-                  key={i}
-                  className={`cursor-pointer px-6 py-2 rounded-full hover:bg-gray-100 active:bg-gray-200 transition-colors ${
-                    selectedMenu === sub ? 'bg-blue-200 text-white' : ''
+          {/* Sidebar Items (icons) */}
+          <div className='flex flex-col space-y-6 flex-grow'>
+            {itemsData.map((item, idx) => (
+              <button
+                key={idx}
+                onClick={() => {
+                  if (item.name === 'Logout') {
+                    // Handle logout logic here
+                    console.log('Logout clicked');
+                  } else {
+                    setSelectedItem(item);
+                  }
+                }}
+                onMouseOver={(e) => {
+                  if (item.subItems.length > 0) {
+                    setTempItems(item);
+                    const offsetTop =
+                      e.currentTarget.offsetTop + e.currentTarget.offsetHeight / 2;
+                    setArrowPosition(offsetTop - 6);
+                  }
+                }}
+                className={`flex flex-col items-center hover:text-blue-600 cursor-pointer transition-colors duration-200 ${selectedItem === item ? 'text-blue-600' : 'text-gray-600'
                   }`}
-                  onClick={() => {
-                    // Selecting a submenu item
-                    setSelectedMenu(sub);
-                    // Also treat the hovered item as the new selected item
-                    if (tempItems) setSelectedItem(tempItems);
-                  }}
-                >
-                  {sub}
-                </li>
-              ))}
-            </ul>
+              >
+                {item.icon}
+                <span className='text-xs mt-1 font-medium'>{item.name}</span>
+              </button>
+            ))}
           </div>
         </div>
-      )}
+
+        {/* Right column: Submenu (appears if hovered or selected) */}
+        <div
+          className={`transition-all duration-300 ease-in-out overflow-hidden ${menuOpen ? 'w-[320px] opacity-100' : 'w-0 opacity-0'
+            }`}
+        >
+          {(selectedItem || tempItems) && (selectedItem || tempItems).subItems.length > 0 && (
+            <div
+              className='h-screen bg-white shadow-lg ml-4'
+              onMouseEnter={() => setTempItems(tempItems)}
+              onMouseLeave={() => setTempItems(null)}
+            >
+              {/* Submenu Content */}
+              <div className='w-full h-full p-5 overflow-y-auto'>
+                <h2 className='text-lg font-medium text-gray-900 mb-4 pb-2 border-b border-gray-100'>
+                  {(tempItems || selectedItem).name}
+                </h2>
+                <ul className='space-y-3'>
+                  {(tempItems || selectedItem).subItems.map((sub, i) => (
+                    <li
+                      key={i}
+                      onClick={() => {
+                        setSelectedMenu(sub);
+                        if (tempItems) setSelectedItem(tempItems);
+                      }}
+                      className='px-2'
+                    >
+                      <div
+                        className={`
+                          px-4 py-2.5 rounded-full flex items-center cursor-pointer
+                          transition-all duration-200 hover:bg-gray-50
+                          ${selectedMenu === sub
+                            ? 'bg-blue-50 text-blue-700 font-medium shadow-sm'
+                            : 'text-gray-600'
+                          }
+                        `}
+                      >
+                        <span className='flex-grow'>{sub}</span>
+                        {selectedMenu === sub && (
+                          <div className='h-2 w-2 rounded-full bg-blue-600 ml-2'></div>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
