@@ -113,11 +113,16 @@ export default function RootLayout({ children }) {
 
   // Handle navigation when billing section is selected
   useEffect(() => {
+    // Skip redirection for success and cancel pages
+    if (pathname.includes('success') || pathname.includes('cancel')) {
+      return;
+    }
+
     if (selectedItem.name === 'Billing' && selectedMenu) {
       const path = `/dashboard/billing/${selectedMenu.toLowerCase().replace(' ', '-')}`;
       router.push(path);
     }
-  }, [selectedItem, selectedMenu, router]);
+  }, [selectedItem, selectedMenu, router, pathname]);
 
   if (!auth) {
     return (

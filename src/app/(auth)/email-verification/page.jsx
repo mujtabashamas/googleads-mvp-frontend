@@ -36,7 +36,7 @@ export default function EmailVerificationForm() {
         </h2>
         <p className='text-center mb-6 text-gray-500'>
           {/* We sent a verification code to your email. Enter it below to verify. */}
-          We sent a verification code to your email.
+          We sent a verification code to your email. Enter below to verify.
         </p>
 
         <form onSubmit={handleVerify}>

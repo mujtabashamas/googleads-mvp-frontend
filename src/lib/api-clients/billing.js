@@ -245,3 +245,12 @@ export const updateCustomerDetails = async (customerData) => {
     throw new Error(error.response?.data?.message || error.message);
   }
 };
+
+export const getPackages = async () => {
+  try {
+    const response = await privateAxios.get('/billing/packages');
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || error.message);
+  }
+}

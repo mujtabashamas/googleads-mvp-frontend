@@ -1,19 +1,34 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getUserSubscriptions } from '@/lib/api-clients/billing';
+import {
+  getUserSubscriptions,
+  getPackages,
+  createCheckoutSession,
+} from '@/lib/api-clients/billing';
 import { formatDate } from '@/lib/utils';
 import { Loading } from '@/components/ui/loading';
 
 export default function SubscriptionsPage() {
   const [subscriptions, setSubscriptions] = useState([]);
+  const [packages, setPackages] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [billingInterval, setBillingInterval] = useState('monthly'); // 'monthly' or 'yearly'
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
 
   useEffect(() => {
     const fetchSubscriptions = async () => {
       try {
         const response = await getUserSubscriptions();
-        setSubscriptions(response.data);
+        if (response.data) {
+          setSubscriptions(response.data);
+        }
+
+        const resp2 = await getPackages();
+        if (resp2.data) {
+          console.log(resp2.data);
+          setPackages(resp2.data);
+        }
       } catch (error) {
         console.error('Error fetching subscriptions:', error);
       } finally {
@@ -24,94 +39,152 @@ export default function SubscriptionsPage() {
     fetchSubscriptions();
   }, []);
 
+  const handleCheckout = async (priceId) => {
+    setCheckoutLoading(true);
+    try {
+      const response = await createCheckoutSession(priceId);
+      if (response.data?.checkoutUrl) {
+        window.location.href = response.data.checkoutUrl;
+      }
+    } catch (error) {
+      console.error('Error creating checkout session:', error);
+    } finally {
+      setCheckoutLoading(false);
+    }
+  };
+
   if (loading) {
     return <Loading />;
   }
 
   return (
-    <div className="space-y-6 p-6">
-      <h1 className="text-3xl font-bold text-black">Subscriptions</h1>
+    <div className='space-y-6 p-6'>
+      <h1 className='text-3xl font-bold text-black'>Subscriptions</h1>
 
       {/* Current Subscription */}
-      <div className="bg-gray-50 p-6 rounded-lg shadow-md border border-gray-100">
-        <h2 className="text-xl font-semibold mb-4 text-black">Current Subscription</h2>
+      <div className='bg-gray-50 p-6 rounded-lg shadow-md border border-gray-100'>
+        <h2 className='text-xl font-semibold mb-4 text-black'>
+          Current Subscription
+        </h2>
         {subscriptions.length > 0 ? (
-          <div className="space-y-4">
-            <div className="flex justify-between items-start">
+          <div className='space-y-4'>
+            <div className='flex justify-between items-start'>
               <div>
-                <p className="text-2xl font-bold text-black">{subscriptions[0].plan.name}</p>
-                <p className="text-lg text-gray-700">
-                  ${subscriptions[0].plan.amount}/{subscriptions[0].plan.interval}
+                <p className='text-2xl font-bold text-black'>
+                  {subscriptions[0].plan.name}
+                </p>
+                <p className='text-lg text-gray-700'>
+                  ${subscriptions[0].plan.amount}/
+                  {billingInterval === 'monthly' ? 'month' : 'year'}
                 </p>
               </div>
-              <div className="text-right">
-                <p className="text-sm font-medium text-black">Status</p>
-                <p className="text-sm text-gray-700">{subscriptions[0].status}</p>
+              <div className='text-right'>
+                <p className='text-sm font-medium text-black'>Status</p>
+                <p className='text-sm text-gray-700'>
+                  {subscriptions[0].status}
+                </p>
               </div>
             </div>
-            <div className="space-y-2">
-              <p className="text-sm text-gray-700">
+            <div className='space-y-2'>
+              <p className='text-sm text-gray-700'>
                 Started: {formatDate(subscriptions[0].currentPeriod.start)}
               </p>
-              <p className="text-sm text-gray-700">
+              <p className='text-sm text-gray-700'>
                 Next billing: {formatDate(subscriptions[0].currentPeriod.end)}
               </p>
             </div>
           </div>
         ) : (
-          <p className="text-gray-700">No active subscription</p>
+          <p className='text-gray-700'>No active subscription</p>
         )}
       </div>
 
+      {/* Billing Interval Toggle */}
+      <div className='flex justify-center gap-2 mb-8'>
+        <button
+          onClick={() => setBillingInterval('monthly')}
+          className={`px-6 py-2 rounded-full ${
+            billingInterval === 'monthly'
+              ? 'bg-blue-600 text-white'
+              : 'bg-gray-100 text-gray-600'
+          }`}
+        >
+          Monthly
+        </button>
+        <button
+          onClick={() => setBillingInterval('yearly')}
+          className={`px-6 py-2 rounded-full ${
+            billingInterval === 'yearly'
+              ? 'bg-blue-600 text-white'
+              : 'bg-gray-100 text-gray-600'
+          }`}
+        >
+          Yearly
+        </button>
+      </div>
+
       {/* Available Plans */}
-      <div className="bg-gray-50 p-6 rounded-lg shadow-md border border-gray-100">
-        <h2 className="text-xl font-semibold mb-4 text-black">Available Plans</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Basic Plan */}
-          <div className="p-6 rounded-lg border border-gray-200">
-            <h3 className="text-xl font-semibold mb-2 text-black">Basic</h3>
-            <p className="text-3xl font-bold mb-4 text-black">$10<span className="text-lg text-gray-700">/mo</span></p>
-            <ul className="space-y-2 mb-6">
-              <li className="text-gray-700">✓ 5 campaigns</li>
-              <li className="text-gray-700">✓ Basic analytics</li>
-              <li className="text-gray-700">✓ Email support</li>
-            </ul>
-            <button className="w-full py-2 px-4 bg-blue-600 text-white rounded hover:bg-blue-700">
-              Select Plan
-            </button>
-          </div>
+      <div className='grid grid-cols-1 md:grid-cols-3 gap-8'>
+        {packages
+          .filter((pkg) => pkg.tenure === billingInterval)
+          .map((pkg, index) => {
+            const isProPlan = pkg.name.toLowerCase() === 'pro';
+            return (
+              <div
+                key={pkg.price_id}
+                className={`flex flex-col p-6 bg-white rounded-lg shadow-md border ${
+                  isProPlan ? 'border-blue-200' : 'border-gray-200'
+                }`}
+              >
+                <div className='mb-8'>
+                  <h3 className='text-xl font-bold text-black mb-2'>
+                    {pkg.name.charAt(0).toUpperCase() + pkg.name.slice(1)}
+                  </h3>
+                  <p className='text-black mb-4'>{pkg.description}</p>
+                  <div className='flex items-baseline'>
+                    <span className='text-3xl font-bold text-black'>
+                      £{pkg.price}
+                    </span>
+                    <span className='text-black ml-1'>
+                      /{pkg.tenure === 'monthly' ? 'month' : 'year'}
+                    </span>
+                  </div>
+                </div>
 
-          {/* Pro Plan */}
-          <div className="p-6 rounded-lg border border-gray-200 bg-white">
-            <h3 className="text-xl font-semibold mb-2 text-black">Pro</h3>
-            <p className="text-3xl font-bold mb-4 text-black">$29<span className="text-lg text-gray-700">/mo</span></p>
-            <ul className="space-y-2 mb-6">
-              <li className="text-gray-700">✓ 20 campaigns</li>
-              <li className="text-gray-700">✓ Advanced analytics</li>
-              <li className="text-gray-700">✓ Priority support</li>
-              <li className="text-gray-700">✓ API access</li>
-            </ul>
-            <button className="w-full py-2 px-4 bg-blue-600 text-white rounded hover:bg-blue-700">
-              Select Plan
-            </button>
-          </div>
+                <ul className='space-y-4 mb-8 flex-grow'>
+                  {pkg.features.map((feature) => (
+                    <li key={feature} className='flex items-center gap-2'>
+                      <svg
+                        className='w-5 h-5 text-blue-600'
+                        viewBox='0 0 20 20'
+                        fill='currentColor'
+                      >
+                        <path
+                          fillRule='evenodd'
+                          d='M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z'
+                          clipRule='evenodd'
+                        />
+                      </svg>
+                      <span className='text-black'>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
 
-          {/* Enterprise Plan */}
-          <div className="p-6 rounded-lg border border-gray-200">
-            <h3 className="text-xl font-semibold mb-2 text-black">Enterprise</h3>
-            <p className="text-3xl font-bold mb-4 text-black">$99<span className="text-lg text-gray-700">/mo</span></p>
-            <ul className="space-y-2 mb-6">
-              <li className="text-gray-700">✓ Unlimited campaigns</li>
-              <li className="text-gray-700">✓ Custom analytics</li>
-              <li className="text-gray-700">✓ 24/7 support</li>
-              <li className="text-gray-700">✓ Dedicated account manager</li>
-            </ul>
-            <button className="w-full py-2 px-4 bg-blue-600 text-white rounded hover:bg-blue-700">
-              Contact Sales
-            </button>
-          </div>
-        </div>
+                <button
+                  onClick={() => handleCheckout(pkg.price_id)}
+                  disabled={checkoutLoading}
+                  className={`w-full py-2 px-4 rounded-full border-2 transform hover:scale-105 transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed ${
+                    isProPlan
+                      ? 'bg-blue-600 text-white border-blue-600 hover:bg-black hover:text-white hover:border-black'
+                      : 'bg-white text-gray-600 border-gray-200 hover:bg-black hover:text-white hover:border-black'
+                  }`}
+                >
+                  {checkoutLoading ? 'Processing...' : 'Select'}
+                </button>
+              </div>
+            );
+          })}
       </div>
     </div>
   );
-} 
+}
