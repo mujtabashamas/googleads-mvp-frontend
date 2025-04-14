@@ -1,82 +1,53 @@
 'use client';
-import React, { useState } from 'react';
-import Sidebar from './components/Sidebar';
-import {
-  FaUserAltSlash,
-  FaChartLine,
-  FaListUl,
-  FaWallet,
-  FaSignOutAlt,
-} from 'react-icons/fa';
-import MenuSection from './components/MenuSection';
 
-const itemsData = [
-  {
-    name: 'Placement Analyzer',
-    icon: <FaChartLine size={20} />,
-    subItems: [
-      'Websites',
-      'YouTube Channels',
-      'Mobile Apps',
-      'Quality Analysis',
-    ],
-  },
-  {
-    name: 'Negative Lists',
-    icon: <FaListUl size={20} />,
-    subItems: [
-      'Create List',
-      'Manage Lists',
-      'Export to Google Ads',
-    ],
-  },
-  {
-    name: 'Account',
-    icon: <FaUserAltSlash size={20} />,
-    subItems: [
-      'Google Ads Link',
-      'API Settings',
-      'Profile',
-    ],
-  },
-  {
-    name: 'Billing',
-    icon: <FaWallet size={20} />,
-    subItems: [
-      'Overview',
-      'Subscriptions',
-      'Invoices',
-      'Payment Methods',
-    ],
-  },
-  {
-    name: 'Logout',
-    icon: <FaSignOutAlt size={20} />,
-    subItems: [],
-  },
-];
+import React from 'react';
 
 export default function Dashboard() {
-  const [selectedItem, setSelectedItem] = useState(itemsData[0]);
-  const [tempItems, setTempItems] = useState(null);
-  const [selectedMenu, setSelectedMenu] = useState(selectedItem.subItems[0]);
-
   return (
-    <div className='flex min-h-screen bg-gray-50'>
-      {/* Left side: Sidebar (with integrated submenu) */}
-      <Sidebar
-        itemsData={itemsData}
-        selectedItem={selectedItem}
-        setSelectedItem={setSelectedItem}
-        tempItems={tempItems}
-        setTempItems={setTempItems}
-        selectedMenu={selectedMenu}
-        setSelectedMenu={setSelectedMenu}
-      />
+    <div className="p-6">
+      <h1 className="text-3xl font-bold mb-6 text-black">Dashboard</h1>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Quick Stats */}
+        <div className="bg-gray-50 p-6 rounded-lg shadow-md border border-gray-100">
+          <h2 className="text-lg font-semibold mb-2 text-black">Active Campaigns</h2>
+          <p className="text-3xl font-bold text-black">12</p>
+        </div>
+        <div className="bg-gray-50 p-6 rounded-lg shadow-md border border-gray-100">
+          <h2 className="text-lg font-semibold mb-2 text-black">Total Placements</h2>
+          <p className="text-3xl font-bold text-black">1,234</p>
+        </div>
+        <div className="bg-gray-50 p-6 rounded-lg shadow-md border border-gray-100">
+          <h2 className="text-lg font-semibold mb-2 text-black">Negative Lists</h2>
+          <p className="text-3xl font-bold text-black">5</p>
+        </div>
+      </div>
 
-      {/* Right side: Main content */}
-      <div className='flex-1 p-6 transition-all duration-300'>
-        <MenuSection selectedMenu={selectedMenu} selectedItem={selectedItem} />
+      {/* Recent Activity */}
+      <div className="bg-gray-50 p-6 rounded-lg shadow-md mt-6 border border-gray-100">
+        <h2 className="text-xl font-semibold mb-4 text-black">Recent Activity</h2>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between border-b border-gray-200 pb-4">
+            <div>
+              <p className="font-medium text-black">New campaign analysis completed</p>
+              <p className="text-sm text-gray-700">Campaign: Summer Promotion</p>
+            </div>
+            <span className="text-sm text-gray-700">2 hours ago</span>
+          </div>
+          <div className="flex items-center justify-between border-b border-gray-200 pb-4">
+            <div>
+              <p className="font-medium text-black">Negative list updated</p>
+              <p className="text-sm text-gray-700">List: Global Exclusions</p>
+            </div>
+            <span className="text-sm text-gray-700">5 hours ago</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-black">New placement analysis started</p>
+              <p className="text-sm text-gray-700">Campaign: Winter Sale</p>
+            </div>
+            <span className="text-sm text-gray-700">1 day ago</span>
+          </div>
+        </div>
       </div>
     </div>
   );

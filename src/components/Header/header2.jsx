@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { FaUserCircle, FaChevronDown, FaSearch } from 'react-icons/fa';
 import SearchBar from '../ui/SearchBar';
 import { useAuth } from '@/context/AuthContext'
@@ -7,8 +7,12 @@ import { useRouter } from 'next/navigation';
 
 export default function Header() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, checkToken } = useAuth();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    checkToken();
+  }, []);
 
   const handleLogout = async () => {
     try {

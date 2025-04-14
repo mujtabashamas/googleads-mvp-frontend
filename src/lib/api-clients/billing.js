@@ -1,17 +1,35 @@
 import { privateAxios } from "../axios";
 
 /**
- * Create a new checkout session
- * @param {string} planId - The Stripe plan ID
+ * Get user's subscriptions
  * @returns {Promise<{
- *   data: { checkoutUrl: string },
+ *   data: Array<{
+ *     _id: string,
+ *     subscriptionId: string,
+ *     status: string,
+ *     plan: {
+ *       id: string,
+ *       name: string,
+ *       amount: number,
+ *       currency: string,
+ *       interval: string
+ *     },
+ *     currentPeriod: {
+ *       start: Date,
+ *       end: Date
+ *     },
+ *     cancelAtPeriodEnd: boolean,
+ *     canceledAt: Date | null,
+ *     createdAt: Date,
+ *     updatedAt: Date
+ *   }>,
  *   message: string,
  *   error: null | string
  * }>}
  */
-export const createCheckoutSession = async (planId) => {
+export const getUserSubscriptions = async () => {
   try {
-    const response = await privateAxios.post('/billing/checkout', { planId });
+    const response = await privateAxios.get('/billing/subscriptions');
     return response.data;
   } catch (error) {
     throw new Error(error.response?.data?.message || error.message);
@@ -19,66 +37,100 @@ export const createCheckoutSession = async (planId) => {
 };
 
 /**
- * Get user's subscription details
+ * Create a new checkout session
+ * @param {string} priceId - The Stripe price ID
  * @returns {Promise<{
- *   data: Array<{
- *     _id: string,
- *     subscriptionId: string,
- *     status: string,
- *     currentPeriodStart: string,
- *     currentPeriodEnd: string,
- *     createdAt: string
- *   }>,
+ *   data: { checkoutUrl: string },
  *   message: string,
  *   error: null | string
  * }>}
  */
-export const getSubscriptionDetails = async () => {
+export const createCheckoutSession = async (priceId) => {
   try {
-    const response = await privateAxios.get('/billing/subscriptions');
-    if (response.data) {
-      return response.data.data;
-    }
-
-    return [];
+    const response = await privateAxios.post('/billing/checkout', { priceId });
+    return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.error || error.message);
+    throw new Error(error.response?.data?.message || error.message);
   }
 };
 
 /**
- * Update subscription to a new plan
- * @param {string} planId - The new Stripe plan ID
+ * Update subscription
+ * @param {string} priceId - The new Stripe price ID
  * @returns {Promise<{
  *   data: { status: string },
  *   message: string,
  *   error: null | string
  * }>}
  */
-export const updateSubscription = async (planId) => {
+export const updateSubscription = async (priceId) => {
   try {
-    const response = await privateAxios.post('/billing/subscriptions', { planId });
+    const response = await privateAxios.post('/billing/update-subscription', { priceId });
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.error || error.message);
+    throw new Error(error.response?.data?.message || error.message);
   }
 };
 
 /**
- * Cancel an active subscription
- * @param {string} subscriptionId - The subscription ID to cancel
+ * Cancel subscription
  * @returns {Promise<{
- *   data: object,
+ *   data: boolean,
  *   message: string,
  *   error: null | string
  * }>}
  */
-export const cancelSubscription = async (subscriptionId) => {
+export const cancelSubscription = async () => {
   try {
-    const response = await privateAxios.post('/billing/subscriptions/cancel', { subscriptionId });
+    const response = await privateAxios.delete('/billing/cancel-subscription');
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.error || error.message);
+    throw new Error(error.response?.data?.message || error.message);
+  }
+};
+
+/**
+ * Get user's invoices
+ * @returns {Promise<{
+ *   data: Array<{
+ *     _id: string,
+ *     invoiceId: string,
+ *     amountDue: number,
+ *     amountPaid: number,
+ *     amountRemaining: number,
+ *     currency: string,
+ *     status: string,
+ *     url: string,
+ *     pdf: string,
+ *     createdAt: Date
+ *   }>,
+ *   message: string,
+ *   error: null | string
+ * }>}
+ */
+export const getUserInvoices = async () => {
+  try {
+    const response = await privateAxios.get('/billing/invoices');
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || error.message);
+  }
+};
+
+/**
+ * Add a new payment method
+ * @returns {Promise<{
+ *   data: { secret: string },
+ *   message: string,
+ *   error: null | string
+ * }>}
+ */
+export const addPaymentMethod = async () => {
+  try {
+    const response = await privateAxios.post('/billing/payment-methods');
+    return response.data;
+  } catch (error) {
+    throw new Error(error.response?.data?.message || error.message);
   }
 };
 
@@ -101,68 +153,15 @@ export const cancelSubscription = async (subscriptionId) => {
  */
 export const getPaymentMethods = async () => {
   try {
-    const response = await privateAxios.get('/billing/payment-method');
-    if (response.data) {
-      return response.data.data;
-    }
-
-    return [];
-  } catch (error) {
-    throw new Error(error.response?.data?.error || error.message);
-  }
-};
-
-/**
- * Get user's invoices
- * @returns {Promise<{
- *   data: Array<{
- *     _id: string,
- *     invoiceId: string,
- *     amountDue: number,
- *     amountPaid: number,
- *     amountRemaining: number,
- *     currency: string,
- *     status: string,
- *     url: string,
- *     pdf: string,
- *     createdAt: string
- *   }>,
- *   message: string,
- *   error: null | string
- * }>}
- */
-export const getInvoices = async () => {
-  try {
-    const response = await privateAxios.get('/billing/invoices');
-    if (response.data) {
-      return response.data.data;
-    }
-
-    return [];
-  } catch (error) {
-    throw new Error(error.response?.data?.error || error.message);
-  }
-};
-
-/**
- * Add a new payment method
- * @returns {Promise<{
- *   data: { setupIntent: object },
- *   message: string,
- *   error: null | string
- * }>}
- */
-export const addPaymentMethod = async () => {
-  try {
-    const response = await privateAxios.post('/billing/payment-method');
+    const response = await privateAxios.get('/billing/payment-methods');
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.error || error.message);
+    throw new Error(error.response?.data?.message || error.message);
   }
 };
 
 /**
- * Update payment method
+ * Update payment method (make default)
  * @param {string} id - Payment method ID
  * @returns {Promise<{
  *   data: boolean,
@@ -172,10 +171,10 @@ export const addPaymentMethod = async () => {
  */
 export const updatePaymentMethod = async (id) => {
   try {
-    const response = await privateAxios.post(`/billing/payment-method/${id}`);
+    const response = await privateAxios.put('/billing/payment-methods', { id });
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.error || error.message);
+    throw new Error(error.response?.data?.message || error.message);
   }
 };
 
@@ -190,23 +189,26 @@ export const updatePaymentMethod = async (id) => {
  */
 export const removePaymentMethod = async (id) => {
   try {
-    const response = await privateAxios.delete(`/billing/payment-method/${id}`);
+    const response = await privateAxios.delete(`/billing/payment-methods/${id}`);
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.error || error.message);
+    throw new Error(error.response?.data?.message || error.message);
   }
 };
 
 /**
- * Get customer billing details
+ * Get customer details
  * @returns {Promise<{
  *   data: {
- *     companyName: string,
- *     taxNumber: string,
- *     address: string,
- *     zipcode: string,
- *     city: string,
- *     country: string
+ *     id: string,
+ *     name: string,
+ *     email: string,
+ *     address: {
+ *       line1: string,
+ *       city: string,
+ *       country: string,
+ *       postal_code: string
+ *     }
  *   },
  *   message: string,
  *   error: null | string
@@ -215,37 +217,31 @@ export const removePaymentMethod = async (id) => {
 export const getCustomerDetails = async () => {
   try {
     const response = await privateAxios.get('/billing/customer');
-    if (response.data) {
-      return response.data.data;
-    }
-
-    return {};
+    return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.error || error.message);
+    throw new Error(error.response?.data?.message || error.message);
   }
 };
 
 /**
- * Update customer billing details
+ * Update customer details
  * @param {{
- *   companyName: string,
- *   taxNumber: string,
- *   address: string,
+ *   address: { line1: string },
  *   zipcode: string,
  *   city: string,
  *   country: string
- * }} customerDetails - The customer details to update
+ * }} customerData
  * @returns {Promise<{
- *   data: object,
+ *   data: Object,
  *   message: string,
  *   error: null | string
  * }>}
  */
-export const updateCustomerDetails = async (customerDetails) => {
+export const updateCustomerDetails = async (customerData) => {
   try {
-    const response = await privateAxios.post('/billing/customer', customerDetails);
+    const response = await privateAxios.put('/billing/customer', customerData);
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.error || error.message);
+    throw new Error(error.response?.data?.message || error.message);
   }
 };
