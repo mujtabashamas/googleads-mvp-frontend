@@ -12,24 +12,20 @@ import { formatDate } from '@/lib/utils';
 import { Loading } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useAuth } from '@/context/AuthContext';
 
 export default function BillingOverviewPage() {
   const [subscription, setSubscription] = useState(null);
   const [recentInvoices, setRecentInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
+  const { user, refreshUser } = useAuth();
   const [customerDetails, setCustomerDetails] = useState({
-    address: '',
-    zipcode: '',
-    city: '',
-    country: '',
+    address: user.address,
+    zipcode: user.zipcode,
+    city: user.city,
+    country: user.country,
   });
   const [isEditing, setIsEditing] = useState(false);
-  const [editedDetails, setEditedDetails] = useState({
-    address: '',
-    zipcode: '',
-    city: '',
-    country: '',
-  });
 
   useEffect(() => {
     const fetchData = async () => {
@@ -43,8 +39,6 @@ export default function BillingOverviewPage() {
 
         setSubscription(subscriptionRes.data[0]);
         setRecentInvoices(invoicesRes.data.slice(0, 5));
-        setCustomerDetails(customerRes.data);
-        setEditedDetails(customerRes.data);
       } catch (error) {
         console.error('Error fetching billing overview:', error);
       } finally {
@@ -61,8 +55,9 @@ export default function BillingOverviewPage() {
 
   const handleSave = async () => {
     try {
-      await updateCustomerDetails(editedDetails);
-      setCustomerDetails(editedDetails);
+      await updateCustomerDetails(customerDetails);
+      // setCustomerDetails(editedDetails);
+      await refreshUser();
       setIsEditing(false);
     } catch (error) {
       console.error('Error updating customer details:', error);
@@ -71,7 +66,7 @@ export default function BillingOverviewPage() {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setEditedDetails((prev) => ({
+    setCustomerDetails((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -178,7 +173,7 @@ export default function BillingOverviewPage() {
                 </label>
                 <Input
                   name='address'
-                  value={editedDetails.address}
+                  value={customerDetails.address}
                   onChange={handleInputChange}
                   className='bg-white border border-gray-300'
                 />
@@ -189,7 +184,7 @@ export default function BillingOverviewPage() {
                 </label>
                 <Input
                   name='zipcode'
-                  value={editedDetails.zipcode}
+                  value={customerDetails.zipcode}
                   onChange={handleInputChange}
                   className='bg-white border border-gray-300'
                 />
@@ -198,7 +193,7 @@ export default function BillingOverviewPage() {
                 <label className='text-sm font-medium text-black'>City</label>
                 <Input
                   name='city'
-                  value={editedDetails.city}
+                  value={customerDetails.city}
                   onChange={handleInputChange}
                   className='bg-white border border-gray-300'
                 />
@@ -209,7 +204,7 @@ export default function BillingOverviewPage() {
                 </label>
                 <Input
                   name='country'
-                  value={editedDetails.country}
+                  value={customerDetails.country}
                   onChange={handleInputChange}
                   className='bg-white border border-gray-300'
                 />
