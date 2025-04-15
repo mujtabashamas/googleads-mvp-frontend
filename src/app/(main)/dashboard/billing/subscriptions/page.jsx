@@ -5,16 +5,21 @@ import {
   getUserSubscriptions,
   getPackages,
   createCheckoutSession,
+  updateSubscription,
 } from '@/lib/api-clients/billing';
 import { formatDate } from '@/lib/utils';
 import { Loading } from '@/components/ui/loading';
+import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 
 export default function SubscriptionsPage() {
   const [subscriptions, setSubscriptions] = useState([]);
   const [packages, setPackages] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [billingInterval, setBillingInterval] = useState('monthly'); // 'monthly' or 'yearly'
+  const [billingInterval, setBillingInterval] = useState('monthly');
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [upgradeLoading, setUpgradeLoading] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const fetchSubscriptions = async () => {
@@ -26,7 +31,6 @@ export default function SubscriptionsPage() {
 
         const resp2 = await getPackages();
         if (resp2.data) {
-          console.log(resp2.data);
           setPackages(resp2.data);
         }
       } catch (error) {
@@ -51,6 +55,22 @@ export default function SubscriptionsPage() {
     } finally {
       setCheckoutLoading(false);
     }
+  };
+
+  const handleUpgrade = async (priceId) => {
+    setUpgradeLoading(true);
+    try {
+      await updateSubscription(priceId);
+      router.refresh(); // Refresh the page to show updated subscription
+    } catch (error) {
+      console.error('Error upgrading subscription:', error);
+    } finally {
+      setUpgradeLoading(false);
+    }
+  };
+
+  const isCurrentPlan = (pkg) => {
+    return subscriptions.some((sub) => sub.plan.id === pkg.price_id);
   };
 
   if (loading) {
@@ -129,6 +149,9 @@ export default function SubscriptionsPage() {
           .filter((pkg) => pkg.tenure === billingInterval)
           .map((pkg, index) => {
             const isProPlan = pkg.name.toLowerCase() === 'pro';
+            const isCurrent = isCurrentPlan(pkg);
+            const isUpgrade = subscriptions.length > 0 && !isCurrent;
+
             return (
               <div
                 key={pkg.price_id}
@@ -171,15 +194,29 @@ export default function SubscriptionsPage() {
                 </ul>
 
                 <button
-                  onClick={() => handleCheckout(pkg.price_id)}
-                  disabled={checkoutLoading}
+                  onClick={() =>
+                    isUpgrade
+                      ? handleUpgrade(pkg.price_id)
+                      : handleCheckout(pkg.price_id)
+                  }
+                  disabled={isCurrent || checkoutLoading || upgradeLoading}
                   className={`w-full py-2 px-4 rounded-full border-2 transform hover:scale-105 transition-all duration-300 ease-in-out disabled:opacity-50 disabled:cursor-not-allowed ${
-                    isProPlan
+                    isCurrent
+                      ? 'bg-gray-100 text-gray-400 border-gray-200'
+                      : isProPlan
                       ? 'bg-blue-600 text-white border-blue-600 hover:bg-black hover:text-white hover:border-black'
                       : 'bg-white text-gray-600 border-gray-200 hover:bg-black hover:text-white hover:border-black'
                   }`}
                 >
-                  {checkoutLoading ? 'Processing...' : 'Select'}
+                  {isCurrent
+                    ? 'Selected'
+                    : isUpgrade
+                    ? upgradeLoading
+                      ? 'Processing...'
+                      : 'Upgrade'
+                    : checkoutLoading
+                    ? 'Processing...'
+                    : 'Select'}
                 </button>
               </div>
             );
