@@ -6,6 +6,7 @@ import {
   getPackages,
   createCheckoutSession,
   updateSubscription,
+  cancelSubscription,
 } from '@/lib/api-clients/billing';
 import { formatDate } from '@/lib/utils';
 import { Loading } from '@/components/ui/loading';
@@ -19,6 +20,7 @@ export default function SubscriptionsPage() {
   const [billingInterval, setBillingInterval] = useState('monthly');
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [upgradeLoading, setUpgradeLoading] = useState(false);
+  const [cancelLoading, setCancelLoading] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -28,6 +30,8 @@ export default function SubscriptionsPage() {
         if (response.data) {
           setSubscriptions(response.data);
         }
+
+        console.log(response.data);
 
         const resp2 = await getPackages();
         if (resp2.data) {
@@ -60,12 +64,37 @@ export default function SubscriptionsPage() {
   const handleUpgrade = async (priceId) => {
     setUpgradeLoading(true);
     try {
-      await updateSubscription(priceId);
-      router.refresh(); // Refresh the page to show updated subscription
+      const response = await updateSubscription(priceId);
+      if (response.data) {
+        router.refresh();
+      }
     } catch (error) {
       console.error('Error upgrading subscription:', error);
     } finally {
       setUpgradeLoading(false);
+    }
+  };
+
+  const handleCancelSubscription = async () => {
+    if (!window.confirm('Are you sure you want to cancel your subscription?')) {
+      return;
+    }
+
+    setCancelLoading(true);
+    try {
+      await cancelSubscription();
+      // Clear the subscriptions array to reset all button states
+      setSubscriptions([]);
+      // Fetch updated subscription data
+      const updatedSubscriptions = await getUserSubscriptions();
+      if (updatedSubscriptions.data) {
+        setSubscriptions(updatedSubscriptions.data);
+      }
+    } catch (error) {
+      console.error('Error cancelling subscription:', error);
+      alert(error.message || 'Failed to cancel subscription');
+    } finally {
+      setCancelLoading(false);
     }
   };
 
@@ -82,42 +111,53 @@ export default function SubscriptionsPage() {
       <h1 className='text-3xl font-bold text-black'>Subscriptions</h1>
 
       {/* Current Subscription */}
-      <div className='bg-gray-50 p-6 rounded-lg shadow-md border border-gray-100'>
-        <h2 className='text-xl font-semibold mb-4 text-black'>
-          Current Subscription
-        </h2>
-        {subscriptions.length > 0 ? (
-          <div className='space-y-4'>
-            <div className='flex justify-between items-start'>
-              <div>
-                <p className='text-2xl font-bold text-black'>
-                  {subscriptions[0].plan.name}
-                </p>
-                <p className='text-lg text-gray-700'>
-                  ${subscriptions[0].plan.amount}/
-                  {billingInterval === 'monthly' ? 'month' : 'year'}
-                </p>
+      {subscriptions[0]?.status === 'active' && (
+        <div className='bg-gray-50 p-6 rounded-lg shadow-md border border-gray-100'>
+          <h2 className='text-xl font-semibold mb-4 text-black'>
+            Current Subscription
+          </h2>
+          {subscriptions.length > 0 ? (
+            <div className='space-y-4'>
+              <div className='flex justify-between items-start'>
+                <div>
+                  <p className='text-2xl font-bold text-black'>
+                    {subscriptions[0].plan.name}
+                  </p>
+                  <p className='text-lg text-gray-700'>
+                    ${subscriptions[0].plan.amount}/
+                    {billingInterval === 'monthly' ? 'month' : 'year'}
+                  </p>
+                </div>
+                <div className='text-right'>
+                  <p className='text-sm font-medium text-black'>Status</p>
+                  <p className='text-sm text-gray-700'>
+                    {subscriptions[0].status}
+                  </p>
+                </div>
               </div>
-              <div className='text-right'>
-                <p className='text-sm font-medium text-black'>Status</p>
+              <div className='space-y-2'>
                 <p className='text-sm text-gray-700'>
-                  {subscriptions[0].status}
+                  Started: {formatDate(subscriptions[0].currentPeriod.start)}
+                </p>
+                <p className='text-sm text-gray-700'>
+                  Next billing: {formatDate(subscriptions[0].currentPeriod.end)}
                 </p>
               </div>
+              <div className='pt-4'>
+                <Button
+                  onClick={handleCancelSubscription}
+                  disabled={cancelLoading}
+                  className='bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors duration-300 w-full sm:w-auto'
+                >
+                  {cancelLoading ? 'Cancelling...' : 'Cancel Subscription'}
+                </Button>
+              </div>
             </div>
-            <div className='space-y-2'>
-              <p className='text-sm text-gray-700'>
-                Started: {formatDate(subscriptions[0].currentPeriod.start)}
-              </p>
-              <p className='text-sm text-gray-700'>
-                Next billing: {formatDate(subscriptions[0].currentPeriod.end)}
-              </p>
-            </div>
-          </div>
-        ) : (
-          <p className='text-gray-700'>No active subscription</p>
-        )}
-      </div>
+          ) : (
+            <p className='text-gray-700'>No active subscription</p>
+          )}
+        </div>
+      )}
 
       {/* Billing Interval Toggle */}
       <div className='flex justify-center gap-2 mb-8'>
@@ -125,7 +165,7 @@ export default function SubscriptionsPage() {
           onClick={() => setBillingInterval('monthly')}
           className={`px-6 py-2 rounded-full ${
             billingInterval === 'monthly'
-              ? 'bg-blue-600 text-white'
+              ? 'bg-blue-600 text-white '
               : 'bg-gray-100 text-gray-600'
           }`}
         >
@@ -195,7 +235,8 @@ export default function SubscriptionsPage() {
 
                 <button
                   onClick={() =>
-                    isUpgrade
+                    subscriptions.length > 0 &&
+                    subscriptions[0]?.status === 'active'
                       ? handleUpgrade(pkg.price_id)
                       : handleCheckout(pkg.price_id)
                   }
@@ -208,7 +249,10 @@ export default function SubscriptionsPage() {
                       : 'bg-white text-gray-600 border-gray-200 hover:bg-black hover:text-white hover:border-black'
                   }`}
                 >
-                  {isCurrent
+                  {subscriptions.length === 0 ||
+                  subscriptions[0]?.status !== 'active'
+                    ? 'Select'
+                    : isCurrent
                     ? 'Selected'
                     : isUpgrade
                     ? upgradeLoading

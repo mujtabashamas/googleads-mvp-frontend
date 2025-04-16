@@ -6,6 +6,7 @@ import { login } from '@/lib/api-clients/auth';
 import GoogleButton from '@/components/ui/GoogleButton';
 import InputField from '@/components/ui/InputField';
 import Button from '@/components/ui/Button';
+import cookies from 'js-cookie';
 
 export default function LoginForm({ setLoading }) {
   const [email, setEmail] = useState('');
@@ -33,6 +34,10 @@ export default function LoginForm({ setLoading }) {
             method: 'POST',
             body: JSON.stringify({ token: res.data.data.token }),
           });
+
+          console.log(res.data.data.token);
+
+          cookies.set('auth_token', res.data.data.token, { expires: 100 });
 
           toast.success(res.data.message);
           router.push('/dashboard');

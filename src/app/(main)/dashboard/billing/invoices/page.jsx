@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -19,110 +18,152 @@ import { Loading } from '@/components/ui/loading';
 export default function InvoicesPage() {
   const [invoices, setInvoices] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [error, setError] = useState(null);
 
   useEffect(() => {
+    const fetchInvoices = async () => {
+      try {
+        setLoading(true);
+        const response = await getUserInvoices();
+        if (response.data) {
+          setInvoices(response.data);
+        }
+      } catch (error) {
+        console.error('Error fetching invoices:', error);
+        setError(error.message || 'Failed to fetch invoices');
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchInvoices();
   }, []);
 
-  const fetchInvoices = async () => {
-    try {
-      const response = await getUserInvoices();
-      setInvoices(response.data);
-    } catch (error) {
-      console.error('Error fetching invoices:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const filteredInvoices = invoices.filter(invoice =>
-    invoice.invoiceId.toLowerCase().includes(searchTerm.toLowerCase())
-  );
-
-  const handleDownload = (url) => {
-    window.open(url, '_blank');
-  };
-
   if (loading) {
-    return <Loading />;
+    return (
+      <div className='min-h-screen flex items-center justify-center'>
+        <Loading />
+      </div>
+    );
   }
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">Invoices</h1>
-        <div className="w-1/3">
-          <Input
-            placeholder="Search invoices..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
+    <div className='max-w-7xl mx-auto p-8 ml-7'>
+      {/* Header Section */}
+      <div className='mb-8'>
+        <h1 className='text-3xl font-bold text-gray-900 '>Invoices</h1>
+        <p className='text-gray-500 mt-2'>
+          View your past transactions and invoices
+        </p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Invoice History</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Invoice Number</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Amount</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {filteredInvoices.map((invoice) => (
-                <TableRow key={invoice._id}>
-                  <TableCell className="font-medium">
-                    {invoice.invoiceId}
-                  </TableCell>
-                  <TableCell>{formatDate(invoice.createdAt)}</TableCell>
-                  <TableCell>${invoice.amountPaid / 100}</TableCell>
-                  <TableCell>
-                    <span className={`px-2 py-1 rounded-full text-xs ${invoice.status === 'paid'
-                      ? 'bg-green-100 text-green-800'
-                      : 'bg-yellow-100 text-yellow-800'
-                      }`}>
-                      {invoice.status}
-                    </span>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <div className="flex justify-end space-x-2">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleDownload(invoice.url)}
-                      >
-                        View
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleDownload(invoice.pdf)}
-                      >
-                        Download PDF
-                      </Button>
-                    </div>
-                  </TableCell>
+      {error ? (
+        <Card>
+          <CardContent className='p-6'>
+            <div className='text-center text-red-600'>
+              <p>{error}</p>
+              <Button
+                variant='outline'
+                onClick={() => window.location.reload()}
+                className='mt-4'
+              >
+                Try Again
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      ) : (
+        <Card className='overflow-hidden shadow-sm'>
+          <CardHeader className='bg-gray-50 border-b border-gray-100 p-6'>
+            <CardTitle className='text-xl font-semibold text-gray-900'>
+              Invoice History
+            </CardTitle>
+          </CardHeader>
+          <CardContent className='p-0'>
+            <Table>
+              <TableHeader>
+                <TableRow className='bg-gray-50'>
+                  <TableHead className='font-semibold text-gray-900'>
+                    Date
+                  </TableHead>
+                  <TableHead className='font-semibold text-gray-900'>
+                    Invoice Number
+                  </TableHead>
+                  <TableHead className='font-semibold text-gray-900'>
+                    Amount
+                  </TableHead>
+                  <TableHead className='font-semibold text-gray-900'>
+                    Status
+                  </TableHead>
                 </TableRow>
-              ))}
-              {filteredInvoices.length === 0 && (
-                <TableRow>
-                  <TableCell colSpan={5} className="text-center py-4">
-                    No invoices found
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+              </TableHeader>
+              <TableBody>
+                {invoices.map((invoice) => (
+                  <TableRow
+                    key={invoice._id}
+                    className='hover:bg-gray-50 transition-colors duration-150'
+                  >
+                    <TableCell className='py-4 text-gray-900 font-medium'>
+                      {formatDate(invoice.createdAt)}
+                    </TableCell>
+                    <TableCell className='font-medium text-gray-900'>
+                      {invoice.invoiceId}
+                    </TableCell>
+                    <TableCell className='text-gray-900'>
+                      $
+                      {(invoice.amountPaid / 100).toLocaleString('en-GB', {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}
+                    </TableCell>
+                    <TableCell>
+                      <span
+                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
+                          invoice.status === 'paid'
+                            ? 'bg-green-100 text-green-800'
+                            : 'bg-yellow-100 text-yellow-800'
+                        }`}
+                      >
+                        {invoice.status.charAt(0).toUpperCase() +
+                          invoice.status.slice(1)}
+                      </span>
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {invoices.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={4} className='text-center py-12'>
+                      <div className='flex flex-col items-center justify-center text-gray-500'>
+                        <div className='bg-gray-100 rounded-full p-4 mb-4'>
+                          <svg
+                            className='w-8 h-8'
+                            fill='none'
+                            viewBox='0 0 24 24'
+                            stroke='currentColor'
+                          >
+                            <path
+                              strokeLinecap='round'
+                              strokeLinejoin='round'
+                              strokeWidth={1.5}
+                              d='M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'
+                            />
+                          </svg>
+                        </div>
+                        <p className='text-lg font-medium text-gray-900 mb-1'>
+                          No Invoices Found
+                        </p>
+                        <p className='text-sm text-gray-500'>
+                          Your invoice history will appear here
+                        </p>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
-} 
+}

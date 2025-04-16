@@ -96,7 +96,7 @@ export default function BillingOverviewPage() {
             <div className='flex items-center space-x-2'>
               <FaWallet className='text-blue-600' size={20} />
               <CardTitle className='text-lg text-gray-700'>
-                Current Payment
+                Current Plan
               </CardTitle>
             </div>
           </CardHeader>

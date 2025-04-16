@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { FaUserCircle, FaChevronDown, FaSearch } from 'react-icons/fa';
 import SearchBar from '../ui/SearchBar';
-import { useAuth } from '@/context/AuthContext'
+import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 
 export default function Header() {
@@ -46,11 +46,11 @@ export default function Header() {
         <div className='flex-1 max-w-3xl mx-8'>
           <div className='relative'>
             <input
-              type="text"
-              placeholder="Search campaigns, ads, keywords..."
-              className="w-full px-4 py-2 pl-10 pr-4 text-gray-700 bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+              type='text'
+              placeholder='Search campaigns, ads, keywords...'
+              className='w-full px-4 py-2 pl-10 pr-4 text-gray-700 bg-gray-50 border border-gray-200 rounded-md focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all'
             />
-            <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+            <FaSearch className='absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400' />
           </div>
         </div>
 
@@ -60,7 +60,7 @@ export default function Header() {
             onClick={() => setDropdownOpen(!dropdownOpen)}
             className='flex items-center text-gray-700 hover:bg-gray-50 px-3 py-2 rounded-md transition-all'
           >
-            <FaUserCircle size={24} className="text-gray-500" />
+            <FaUserCircle size={24} className='text-gray-500' />
             <span className='ml-2 text-sm font-medium'>
               {user?.name || user?.email}
             </span>
