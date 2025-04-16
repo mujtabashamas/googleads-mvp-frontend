@@ -14,6 +14,19 @@ import {
 import { getUserInvoices } from '@/lib/api-clients/billing';
 import { formatDate } from '@/lib/utils';
 import { Loading } from '@/components/ui/loading';
+import { Eye, FileText } from 'lucide-react';
+
+const formatDateTime = (date) => {
+  const d = new Date(date);
+  return d.toLocaleString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true
+  });
+};
 
 export default function InvoicesPage() {
   const [invoices, setInvoices] = useState([]);
@@ -48,10 +61,10 @@ export default function InvoicesPage() {
   }
 
   return (
-    <div className='max-w-7xl mx-auto p-8 ml-7'>
+    <div className='w-full min-h-screen bg-white p-8 mt-2 rounded-2xl'>
       {/* Header Section */}
-      <div className='mb-8'>
-        <h1 className='text-3xl font-bold text-gray-900 '>Invoices</h1>
+      <div className='max-w-7xl mx-auto mb-8'>
+        <h1 className='text-3xl font-bold text-gray-900'>Invoices</h1>
         <p className='text-gray-500 mt-2'>
           View your past transactions and invoices
         </p>
@@ -73,27 +86,28 @@ export default function InvoicesPage() {
           </CardContent>
         </Card>
       ) : (
-        <Card className='overflow-hidden shadow-sm'>
-          <CardHeader className='bg-gray-50 border-b border-gray-100 p-6'>
-            <CardTitle className='text-xl font-semibold text-gray-900'>
-              Invoice History
-            </CardTitle>
-          </CardHeader>
+        <Card className='max-w-7xl mx-auto shadow-sm border-gray-300'>
           <CardContent className='p-0'>
             <Table>
               <TableHeader>
-                <TableRow className='bg-gray-50'>
-                  <TableHead className='font-semibold text-gray-900'>
+                <TableRow>
+                  <TableHead className='bg-gray-100 font-semibold text-gray-900 px-6 py-4'>
                     Date
                   </TableHead>
-                  <TableHead className='font-semibold text-gray-900'>
+                  <TableHead className='bg-gray-100 font-semibold text-gray-900 px-6 py-4'>
                     Invoice Number
                   </TableHead>
-                  <TableHead className='font-semibold text-gray-900'>
+                  <TableHead className='bg-gray-100 font-semibold text-gray-900 px-6 py-4'>
                     Amount
                   </TableHead>
-                  <TableHead className='font-semibold text-gray-900'>
+                  <TableHead className='bg-gray-100 font-semibold text-gray-900 px-6 py-4'>
                     Status
+                  </TableHead>
+                  <TableHead className='bg-gray-100 font-semibold text-gray-900 px-6 py-4'>
+                    View Invoice
+                  </TableHead>
+                  <TableHead className='bg-gray-100 font-semibold text-gray-900 px-6 py-4'>
+                    Download PDF
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -101,32 +115,50 @@ export default function InvoicesPage() {
                 {invoices.map((invoice) => (
                   <TableRow
                     key={invoice._id}
-                    className='hover:bg-gray-50 transition-colors duration-150'
+                    className='border-b border-gray-300 hover:bg-blue-50/30 transition-all duration-200'
                   >
-                    <TableCell className='py-4 text-gray-900 font-medium'>
-                      {formatDate(invoice.createdAt)}
+                    <TableCell className='px-6 py-4 text-gray-900 font-medium'>
+                      {formatDateTime(invoice.createdAt)}
                     </TableCell>
-                    <TableCell className='font-medium text-gray-900'>
+                    <TableCell className='px-6 py-4 font-medium text-gray-900'>
                       {invoice.invoiceId}
                     </TableCell>
-                    <TableCell className='text-gray-900'>
-                      $
-                      {(invoice.amountPaid / 100).toLocaleString('en-GB', {
+                    <TableCell className='px-6 py-4 text-gray-900'>
+                      ${(invoice.amountPaid / 100).toLocaleString('en-GB', {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className='px-6 py-4'>
                       <span
-                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
-                          invoice.status === 'paid'
-                            ? 'bg-green-100 text-green-800'
-                            : 'bg-yellow-100 text-yellow-800'
-                        }`}
+                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${invoice.status === 'paid'
+                          ? 'bg-blue-100 text-blue-800'
+                          : 'bg-yellow-100 text-yellow-800'
+                          }`}
                       >
                         {invoice.status.charAt(0).toUpperCase() +
                           invoice.status.slice(1)}
                       </span>
+                    </TableCell>
+                    <TableCell className='px-6 py-4'>
+                      <Button
+                        variant='ghost'
+                        size='sm'
+                        onClick={() => window.open(invoice.url, '_blank')}
+                        className='bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl transition-colors duration-200 text-sm font-medium'
+                      >
+                        View
+                      </Button>
+                    </TableCell>
+                    <TableCell className='px-6 py-4'>
+                      <Button
+                        variant='ghost'
+                        size='sm'
+                        onClick={() => window.open(invoice.pdf, '_blank')}
+                        className='bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl transition-colors duration-200 text-sm font-medium'
+                      >
+                        PDF
+                      </Button>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -134,9 +166,9 @@ export default function InvoicesPage() {
                   <TableRow>
                     <TableCell colSpan={4} className='text-center py-12'>
                       <div className='flex flex-col items-center justify-center text-gray-500'>
-                        <div className='bg-gray-100 rounded-full p-4 mb-4'>
+                        <div className='bg-blue-100 rounded-full p-4 mb-4'>
                           <svg
-                            className='w-8 h-8'
+                            className='w-8 h-8 text-blue-600'
                             fill='none'
                             viewBox='0 0 24 24'
                             stroke='currentColor'

@@ -26,12 +26,23 @@ export default function BillingOverviewPage() {
   const [loading, setLoading] = useState(true);
   const { user, refreshUser } = useAuth();
   const [customerDetails, setCustomerDetails] = useState({
-    address: user.address,
-    zipcode: user.zipcode,
-    city: user.city,
-    country: user.country,
+    address: "",
+    zipcode: "",
+    city: "",
+    country: "",
   });
   const [isEditing, setIsEditing] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      setCustomerDetails({
+        address: user.address,
+        zipcode: user.zipcode,
+        city: user.city,
+        country: user.country,
+      });
+    }
+  }, [user]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -83,19 +94,24 @@ export default function BillingOverviewPage() {
   }
 
   return (
-    <div className='space-y-8 p-8 bg-gray-50 min-h-screen'>
-      <div className='flex justify-between items-center'>
-        <h1 className='text-3xl font-bold text-gray-800'>Billing Overview</h1>
+    <div className='w-full min-h-screen bg-white p-8 mt-2 rounded-2xl'>
+      <div className='max-w-7xl mx-auto mb-8 flex justify-between items-center'>
+        <div>
+          <h1 className='text-3xl font-bold text-gray-900'>Billing Overview</h1>
+          <p className='text-gray-500 mt-2'>Manage your billing information and view payment history</p>
+        </div>
       </div>
 
       {/* Analytics Cards */}
-      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
+      <div className='max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8'>
         {/* Current Payment Card */}
-        <Card className='bg-white border-0 shadow-lg hover:shadow-xl transition-shadow duration-300'>
+        <Card className='bg-white border border-gray-200 shadow-sm hover:border-[#0A38C6] hover:shadow-md transition-all duration-200'>
           <CardHeader className='pb-2'>
             <div className='flex items-center space-x-2'>
-              <FaWallet className='text-blue-600' size={20} />
-              <CardTitle className='text-lg text-gray-700'>
+              <div className='w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center'>
+                <FaWallet className='text-[#0A38C6]' size={20} />
+              </div>
+              <CardTitle className='text-lg text-gray-900'>
                 Current Plan
               </CardTitle>
             </div>
@@ -111,11 +127,13 @@ export default function BillingOverviewPage() {
         </Card>
 
         {/* Next Payment Card */}
-        <Card className='bg-white border-0 shadow-lg hover:shadow-xl transition-shadow duration-300'>
+        <Card className='bg-white border border-gray-200 shadow-sm hover:border-[#0A38C6] hover:shadow-md transition-all duration-200'>
           <CardHeader className='pb-2'>
             <div className='flex items-center space-x-2'>
-              <FaCalendarAlt className='text-blue-600' size={20} />
-              <CardTitle className='text-lg text-gray-700'>
+              <div className='w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center'>
+                <FaCalendarAlt className='text-[#0A38C6]' size={20} />
+              </div>
+              <CardTitle className='text-lg text-gray-900'>
                 Next Payment
               </CardTitle>
             </div>
@@ -131,11 +149,13 @@ export default function BillingOverviewPage() {
         </Card>
 
         {/* Last Invoice Card */}
-        <Card className='bg-white border-0 shadow-lg hover:shadow-xl transition-shadow duration-300'>
+        <Card className='bg-white border border-gray-200 shadow-sm hover:border-[#0A38C6] hover:shadow-md transition-all duration-200'>
           <CardHeader className='pb-2'>
             <div className='flex items-center space-x-2'>
-              <FaFileInvoice className='text-blue-600' size={20} />
-              <CardTitle className='text-lg text-gray-700'>
+              <div className='w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center'>
+                <FaFileInvoice className='text-[#0A38C6]' size={20} />
+              </div>
+              <CardTitle className='text-lg text-gray-900'>
                 Last Invoice
               </CardTitle>
             </div>
@@ -153,11 +173,13 @@ export default function BillingOverviewPage() {
         </Card>
 
         {/* Current Payment Method Card */}
-        <Card className='bg-white border-0 shadow-lg hover:shadow-xl transition-shadow duration-300'>
+        <Card className='bg-white border border-gray-200 shadow-sm hover:border-[#0A38C6] hover:shadow-md transition-all duration-200'>
           <CardHeader className='pb-2'>
             <div className='flex items-center space-x-2'>
-              <FaCreditCard className='text-blue-600' size={20} />
-              <CardTitle className='text-lg text-gray-700'>
+              <div className='w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center'>
+                <FaCreditCard className='text-[#0A38C6]' size={20} />
+              </div>
+              <CardTitle className='text-lg text-gray-900'>
                 Payment Method
               </CardTitle>
             </div>
@@ -170,95 +192,97 @@ export default function BillingOverviewPage() {
       </div>
 
       {/* Billing Details Section */}
-      <div className='mt-8'>
+      <div className='max-w-7xl mx-auto'>
         <div className='flex justify-between items-center mb-6'>
-          <h2 className='text-2xl font-bold text-gray-800'>Billing Details</h2>
+          <h2 className='text-2xl font-bold text-gray-900'>Billing Details</h2>
           {!isEditing ? (
             <Button
               onClick={handleEdit}
-              className='bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors duration-300'
+              className='bg-[#0A38C6] hover:bg-black text-white px-6 py-2 rounded-xl transition-colors duration-200'
             >
               Edit
             </Button>
           ) : (
             <Button
               onClick={handleSave}
-              className='bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors duration-300'
+              className='bg-[#0A38C6] hover:bg-black text-white px-6 py-2 rounded-xl transition-colors duration-200'
             >
               Save
             </Button>
           )}
         </div>
 
-        <div className='bg-white p-8 rounded-xl shadow-lg'>
-          {isEditing ? (
-            <div className='space-y-6 max-w-2xl'>
-              <div className='space-y-2'>
-                <label className='text-base font-semibold text-gray-800'>
-                  Address
-                </label>
-                <Input
-                  name='address'
-                  value={customerDetails.address}
-                  onChange={handleInputChange}
-                  className='bg-white border-gray-300 text-gray-900 focus:border-blue-500 focus:ring-blue-500'
-                />
+        <Card className='border border-gray-200 shadow-sm'>
+          <CardContent className='p-8'>
+            {isEditing ? (
+              <div className='space-y-6 max-w-2xl'>
+                <div className='space-y-2'>
+                  <label className='text-base font-semibold text-gray-900'>
+                    Address
+                  </label>
+                  <Input
+                    name='address'
+                    value={customerDetails.address}
+                    onChange={handleInputChange}
+                    className='bg-white border-gray-300 text-gray-900 focus:border-[#0A38C6] focus:ring-[#0A38C6]'
+                  />
+                </div>
+                <div className='space-y-2'>
+                  <label className='text-base font-semibold text-gray-900'>
+                    Zipcode
+                  </label>
+                  <Input
+                    name='zipcode'
+                    value={customerDetails.zipcode}
+                    onChange={handleInputChange}
+                    className='bg-white border-gray-300 text-gray-900 focus:border-[#0A38C6] focus:ring-[#0A38C6]'
+                  />
+                </div>
+                <div className='space-y-2'>
+                  <label className='text-base font-semibold text-gray-900'>
+                    City
+                  </label>
+                  <Input
+                    name='city'
+                    value={customerDetails.city}
+                    onChange={handleInputChange}
+                    className='bg-white border-gray-300 text-gray-900 focus:border-[#0A38C6] focus:ring-[#0A38C6]'
+                  />
+                </div>
+                <div className='space-y-2'>
+                  <label className='text-base font-semibold text-gray-900'>
+                    Country
+                  </label>
+                  <Input
+                    name='country'
+                    value={customerDetails.country}
+                    onChange={handleInputChange}
+                    className='bg-white border-gray-300 text-gray-900 focus:border-[#0A38C6] focus:ring-[#0A38C6]'
+                  />
+                </div>
               </div>
-              <div className='space-y-2'>
-                <label className='text-base font-semibold text-gray-800'>
-                  Zipcode
-                </label>
-                <Input
-                  name='zipcode'
-                  value={customerDetails.zipcode}
-                  onChange={handleInputChange}
-                  className='bg-white border-gray-300 text-gray-900 focus:border-blue-500 focus:ring-blue-500'
-                />
+            ) : (
+              <div className='space-y-6 max-w-2xl'>
+                <div className='space-y-2'>
+                  <p className='text-base font-semibold text-gray-900'>Address</p>
+                  <p className='text-gray-700'>{customerDetails.address || 'Not provided'}</p>
+                </div>
+                <div className='space-y-2'>
+                  <p className='text-base font-semibold text-gray-900'>Zipcode</p>
+                  <p className='text-gray-700'>{customerDetails.zipcode || 'Not provided'}</p>
+                </div>
+                <div className='space-y-2'>
+                  <p className='text-base font-semibold text-gray-900'>City</p>
+                  <p className='text-gray-700'>{customerDetails.city || 'Not provided'}</p>
+                </div>
+                <div className='space-y-2'>
+                  <p className='text-base font-semibold text-gray-900'>Country</p>
+                  <p className='text-gray-700'>{customerDetails.country || 'Not provided'}</p>
+                </div>
               </div>
-              <div className='space-y-2'>
-                <label className='text-base font-semibold text-gray-800'>
-                  City
-                </label>
-                <Input
-                  name='city'
-                  value={customerDetails.city}
-                  onChange={handleInputChange}
-                  className='bg-white border-gray-300 text-gray-900 focus:border-blue-500 focus:ring-blue-500'
-                />
-              </div>
-              <div className='space-y-2'>
-                <label className='text-base font-semibold text-gray-800'>
-                  Country
-                </label>
-                <Input
-                  name='country'
-                  value={customerDetails.country}
-                  onChange={handleInputChange}
-                  className='bg-white border-gray-300 text-gray-900 focus:border-blue-500 focus:ring-blue-500'
-                />
-              </div>
-            </div>
-          ) : (
-            <div className='space-y-6 max-w-2xl'>
-              <div className='space-y-2'>
-                <p className='text-base font-semibold text-gray-800'>Address</p>
-                <p className='text-gray-700'>{customerDetails.address}</p>
-              </div>
-              <div className='space-y-2'>
-                <p className='text-base font-semibold text-gray-800'>Zipcode</p>
-                <p className='text-gray-700'>{customerDetails.zipcode}</p>
-              </div>
-              <div className='space-y-2'>
-                <p className='text-base font-semibold text-gray-800'>City</p>
-                <p className='text-gray-700'>{customerDetails.city}</p>
-              </div>
-              <div className='space-y-2'>
-                <p className='text-base font-semibold text-gray-800'>Country</p>
-                <p className='text-gray-700'>{customerDetails.country}</p>
-              </div>
-            </div>
-          )}
-        </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
     </div>
   );

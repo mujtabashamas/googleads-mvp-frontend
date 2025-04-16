@@ -171,7 +171,7 @@ export default function RootLayout({ children }) {
     <AuthProvider>
       <Header />
       <main className="flex-1 overflow-auto">
-        <div className="flex min-h-screen bg-gray-50">
+        <div className="flex min-h-screen bg-blue-50">
           <Sidebar
             itemsData={itemsData}
             selectedItem={selectedItem}
@@ -188,6 +188,6 @@ export default function RootLayout({ children }) {
       </main>
       {/* <Footer /> */}
       <Toaster position="top-right" reverseOrder={false} />
-    </AuthProvider>
+    </AuthProvider >
   );
 }

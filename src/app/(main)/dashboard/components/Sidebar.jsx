@@ -14,29 +14,29 @@ export default function Sidebar({
   const [menuOpen, setMenuOpen] = useState(true);
 
   return (
-    <div className={`flex-shrink-0 transition-all duration-300 ease-in-out ${menuOpen ? 'w-[400px]' : 'w-28'}`}>
+    <div className={`flex-shrink-0 transition-all duration-300 ease-in-out ${menuOpen ? 'w-[450px]' : 'w-26'} m-2`}>
       {/* Sidebar container */}
-      <div className='fixed h-screen flex'>
+      <div className='fixed top-19 left-0 h-[calc(100vh-64px)] flex m-2'>
         {/* Left column: the narrow sidebar with icons */}
-        <div className='w-20 h-screen flex flex-col items-center bg-white shadow-lg z-20'>
+        <div className='w-24 h-[calc(100vh-80px)] flex flex-col items-center bg-white shadow-lg z-20 rounded-2xl'>
           {/* Menu Button */}
           <button
-            className='mt-6 mb-4 hover:bg-blue-50 text-gray-600 p-3 rounded-full cursor-pointer transition-colors duration-200'
+            className='mt-6 mb-6 hover:bg-blue-50 text-gray-600 p-3.5 rounded-full cursor-pointer transition-colors duration-200'
             onClick={() => setMenuOpen(!menuOpen)}
           >
-            <FaBars size={18} />
+            <FaBars size={20} />
           </button>
 
           {/* Create Button */}
-          <div className='flex flex-col items-center mb-8'>
-            <button className='bg-blue-600 text-white shadow-md hover:bg-blue-700 font-medium p-3 rounded-full flex flex-col items-center mb-1 cursor-pointer transition-colors duration-200'>
-              <FaPlus size={18} />
+          <div className='flex flex-col items-center mb-10'>
+            <button className='bg-blue-600 text-white shadow-md hover:bg-blue-700 font-medium p-3.5 rounded-full flex flex-col items-center mb-2 cursor-pointer transition-colors duration-200'>
+              <FaPlus size={20} />
             </button>
-            <span className='text-xs text-gray-600'>Create</span>
+            <span className='text-sm text-gray-600'>Create</span>
           </div>
 
           {/* Sidebar Items (icons) */}
-          <div className='flex flex-col space-y-6 flex-grow'>
+          <div className='flex flex-col space-y-8 flex-grow'>
             {itemsData.map((item, idx) => (
               <button
                 key={idx}
@@ -68,18 +68,16 @@ export default function Sidebar({
 
         {/* Right column: Submenu (appears if hovered or selected) */}
         <div
-          className={`transition-all duration-300 ease-in-out overflow-hidden ${menuOpen ? 'w-[320px] opacity-100' : 'w-0 opacity-0'
-            }`}
-        >
+          className={`transition-all duration-300 ease-in-out overflow-hidden ${menuOpen ? 'w-[345px] opacity-100' : 'w-0 opacity-0'}`}>
           {(selectedItem || tempItems) && (selectedItem || tempItems).subItems.length > 0 && (
             <div
-              className='h-screen bg-white shadow-lg ml-4'
+              className='h-[calc(100vh-80px)] bg-white shadow-lg ml-5 rounded-2xl'
               onMouseEnter={() => setTempItems(tempItems)}
               onMouseLeave={() => setTempItems(null)}
             >
               {/* Submenu Content */}
-              <div className='w-full h-full p-5 overflow-y-auto'>
-                <h2 className='text-lg font-medium text-gray-900 mb-4 pb-2 border-b border-gray-100'>
+              <div className='w-full h-full p-6 overflow-y-auto'>
+                <h2 className='text-xl font-medium text-gray-900 mb-5 pb-2 border-b border-gray-100'>
                   {(tempItems || selectedItem).name}
                 </h2>
                 <ul className='space-y-3'>
@@ -90,11 +88,11 @@ export default function Sidebar({
                         setSelectedMenu(sub);
                         if (tempItems) setSelectedItem(tempItems);
                       }}
-                      className='px-2'
+                      className='px-3'
                     >
                       <div
                         className={`
-                          px-4 py-2.5 rounded-full flex items-center cursor-pointer
+                          px-5 py-3 rounded-full flex items-center cursor-pointer
                           transition-all duration-200 hover:bg-gray-50
                           ${selectedMenu === sub
                             ? 'bg-blue-50 text-blue-700 font-medium shadow-sm'
