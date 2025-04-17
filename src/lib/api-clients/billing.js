@@ -196,24 +196,6 @@ export const removePaymentMethod = async (id) => {
   }
 };
 
-/**
- * Get customer details
- * @returns {Promise<{
- *   data: {
- *     id: string,
- *     name: string,
- *     email: string,
- *     address: {
- *       line1: string,
- *       city: string,
- *       country: string,
- *       postal_code: string
- *     }
- *   },
- *   message: string,
- *   error: null | string
- * }>}
- */
 export const getCustomerDetails = async () => {
   try {
     const response = await privateAxios.get('/billing/customer');
@@ -221,7 +203,7 @@ export const getCustomerDetails = async () => {
   } catch (error) {
     throw new Error(error.response?.data?.message || error.message);
   }
-};
+}
 
 /**
  * Update customer details

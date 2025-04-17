@@ -3,8 +3,6 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
-  getUserSubscriptions,
-  getUserInvoices,
   getCustomerDetails,
   updateCustomerDetails,
 } from '@/lib/api-clients/billing';
@@ -21,49 +19,39 @@ import {
 } from 'react-icons/fa';
 
 export default function BillingOverviewPage() {
-  const [subscription, setSubscription] = useState(null);
-  const [recentInvoices, setRecentInvoices] = useState([]);
-  const [loading, setLoading] = useState(true);
   const { user, refreshUser } = useAuth();
-  const [customerDetails, setCustomerDetails] = useState({
+  const [customerDetails, setCustomerDetails] = useState(null);
+  const [formData, setFormData] = useState({
     address: '',
     zipcode: '',
     city: '',
     country: '',
   });
+  const [loading, setLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
-    if (user) {
-      setCustomerDetails({
-        address: user.address,
-        zipcode: user.zipcode,
-        city: user.city,
-        country: user.country,
-      });
-    }
-  }, [user]);
-
-  useEffect(() => {
-    const fetchData = async () => {
+    const fetchCustomerDetails = async () => {
       try {
-        const [subscriptionRes, invoicesRes, customerRes] = await Promise.all([
-          getUserSubscriptions(),
-          getUserInvoices(),
-          getCustomerDetails(),
-        ]);
-        // console.log(customerRes.data);
+        const response = await getCustomerDetails();
+        if (response.data) {
+          setCustomerDetails(response.data);
+          setFormData({
+            address: response.data.user.address,
+            zipcode: response.data.user.zipcode,
+            city: response.data.user.city,
+            country: response.data.user.country,
+          });
+        }
 
-        setSubscription(subscriptionRes.data[0]);
-        setRecentInvoices(invoicesRes.data.slice(0, 5));
       } catch (error) {
-        console.error('Error fetching billing overview:', error);
+        console.error('Error fetching customer details:', error);
       } finally {
         setLoading(false);
       }
     };
 
-    fetchData();
+    fetchCustomerDetails();
   }, []);
 
   const handleEdit = () => {
@@ -120,10 +108,10 @@ export default function BillingOverviewPage() {
           </CardHeader>
           <CardContent>
             <p className='text-3xl font-bold text-gray-900'>
-              ${subscription?.plan?.amount || 0}
+              {user?.package?.name || 'N/A'}
             </p>
             <p className='text-sm text-gray-500 mt-1'>
-              {subscription?.plan?.interval || 'N/A'}
+              ${user?.package?.price || 'N/A'}
             </p>
           </CardContent>
         </Card>
@@ -142,11 +130,11 @@ export default function BillingOverviewPage() {
           </CardHeader>
           <CardContent>
             <p className='text-3xl font-bold text-gray-900'>
-              {subscription?.currentPeriod?.end
-                ? formatDate(subscription.currentPeriod.end)
-                : 'N/A'}
+              {customerDetails?.nextPaymentDate &&
+                formatDate(customerDetails.nextPaymentDate)
+              }
+              <p className='text-sm text-gray-500 mt-1'>Due Date</p>
             </p>
-            <p className='text-sm text-gray-500 mt-1'>Due Date</p>
           </CardContent>
         </Card>
 
@@ -164,11 +152,11 @@ export default function BillingOverviewPage() {
           </CardHeader>
           <CardContent>
             <p className='text-3xl font-bold text-gray-900'>
-              ${recentInvoices[0]?.amountPaid / 100 || 0}
+              ${customerDetails.lastInvoices[0]?.amountPaid / 100 || 0}
             </p>
             <p className='text-sm text-gray-500 mt-1'>
-              {recentInvoices[0]?.createdAt
-                ? formatDate(recentInvoices[0].createdAt)
+              {customerDetails.lastInvoices[0]?.createdAt
+                ? formatDate(customerDetails.lastInvoices[0].createdAt)
                 : 'N/A'}
             </p>
           </CardContent>
@@ -187,8 +175,8 @@ export default function BillingOverviewPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <p className='text-3xl font-bold text-gray-900'>Card</p>
-            <p className='text-sm text-gray-500 mt-1'>•••• •••• •••• 4242</p>
+            <p className='text-3xl font-bold text-gray-900'>{customerDetails?.currentPaymentMethod?.brand}</p>
+            <p className='text-sm text-gray-500 mt-1'>{customerDetails?.currentPaymentMethod?.last4}</p>
           </CardContent>
         </Card>
       </div>
@@ -224,7 +212,7 @@ export default function BillingOverviewPage() {
                   </label>
                   <Input
                     name='address'
-                    value={customerDetails.address}
+                    value={formData.address}
                     onChange={handleInputChange}
                     className='bg-white border-gray-300 text-gray-900 focus:border-[#0A38C6] focus:ring-[#0A38C6]'
                   />
@@ -235,7 +223,7 @@ export default function BillingOverviewPage() {
                   </label>
                   <Input
                     name='zipcode'
-                    value={customerDetails.zipcode}
+                    value={formData.zipcode}
                     onChange={handleInputChange}
                     className='bg-white border-gray-300 text-gray-900 focus:border-[#0A38C6] focus:ring-[#0A38C6]'
                   />
@@ -246,7 +234,7 @@ export default function BillingOverviewPage() {
                   </label>
                   <Input
                     name='city'
-                    value={customerDetails.city}
+                    value={formData.city}
                     onChange={handleInputChange}
                     className='bg-white border-gray-300 text-gray-900 focus:border-[#0A38C6] focus:ring-[#0A38C6]'
                   />
@@ -257,7 +245,7 @@ export default function BillingOverviewPage() {
                   </label>
                   <Input
                     name='country'
-                    value={customerDetails.country}
+                    value={formData.country}
                     onChange={handleInputChange}
                     className='bg-white border-gray-300 text-gray-900 focus:border-[#0A38C6] focus:ring-[#0A38C6]'
                   />
@@ -270,7 +258,7 @@ export default function BillingOverviewPage() {
                     Address
                   </p>
                   <p className='text-gray-700'>
-                    {customerDetails.address || 'Not provided'}
+                    {formData.address || 'N/A'}
                   </p>
                 </div>
                 <div className='space-y-2'>
@@ -278,13 +266,13 @@ export default function BillingOverviewPage() {
                     Zipcode
                   </p>
                   <p className='text-gray-700'>
-                    {customerDetails.zipcode || 'Not provided'}
+                    {formData.zipcode || 'N/A'}
                   </p>
                 </div>
                 <div className='space-y-2'>
                   <p className='text-base font-semibold text-gray-900'>City</p>
                   <p className='text-gray-700'>
-                    {customerDetails.city || 'Not provided'}
+                    {formData.city || 'N/A'}
                   </p>
                 </div>
                 <div className='space-y-2'>
@@ -292,7 +280,7 @@ export default function BillingOverviewPage() {
                     Country
                   </p>
                   <p className='text-gray-700'>
-                    {customerDetails.country || 'Not provided'}
+                    {formData.country || 'N/A'}
                   </p>
                 </div>
               </div>

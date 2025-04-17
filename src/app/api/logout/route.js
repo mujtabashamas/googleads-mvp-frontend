@@ -4,7 +4,11 @@ export async function POST(req) {
   try {
     // Create response object
     const response = NextResponse.json(
-      { success: true, message: "Logged out successfully" },
+      {
+        data: true,
+        message: "Logged out successfully",
+        error: false,
+      },
       { status: 200 }
     );
 
@@ -33,7 +37,11 @@ export async function POST(req) {
   } catch (error) {
     console.error("Logout error:", error);
     return NextResponse.json(
-      { success: false, message: "Failed to logout" },
+      {
+        data: false,
+        message: "Failed to logout",
+        error: true,
+      },
       { status: 500 }
     );
   }

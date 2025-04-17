@@ -7,15 +7,20 @@ export async function POST(req) {
 
   if (!token) {
     return NextResponse.json(
-      { success: false, message: "Token is required" },
+      {
+        data: false,
+        message: "Token is required",
+        error: true,
+      },
       { status: 400 }
     );
   }
 
   // Set the cookie with the token
   const response = NextResponse.json({
-    success: true,
+    data: true,
     message: "Cookie set successfully",
+    error: false,
   });
 
   response.cookies.set("auth_token", token, {
