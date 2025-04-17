@@ -111,7 +111,9 @@ export default function SubscriptionsPage() {
       <div className='max-w-7xl mx-auto mb-8'>
         <div>
           <h1 className='text-3xl font-bold text-gray-900'>Subscriptions</h1>
-          <p className='text-gray-500 mt-2'>Manage your subscription plans and billing</p>
+          <p className='text-gray-500 mt-2'>
+            Manage your subscription plans and billing
+          </p>
         </div>
       </div>
 
@@ -146,7 +148,8 @@ export default function SubscriptionsPage() {
                     Started: {formatDate(subscriptions[0].currentPeriod.start)}
                   </p>
                   <p className='text-sm text-gray-600'>
-                    Next billing: {formatDate(subscriptions[0].currentPeriod.end)}
+                    Next billing:{' '}
+                    {formatDate(subscriptions[0].currentPeriod.end)}
                   </p>
                 </div>
                 <div className='pt-4'>
@@ -171,19 +174,21 @@ export default function SubscriptionsPage() {
         <div className='flex justify-center gap-2'>
           <button
             onClick={() => setBillingInterval('monthly')}
-            className={`px-6 py-2 rounded-xl transition-colors duration-200 ${billingInterval === 'monthly'
-              ? 'bg-[#0A38C6] text-white'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
+            className={`px-6 py-2 rounded-xl transition-colors duration-200 ${
+              billingInterval === 'monthly'
+                ? 'bg-[#0A38C6] text-white'
+                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+            }`}
           >
             Monthly
           </button>
           <button
             onClick={() => setBillingInterval('yearly')}
-            className={`px-6 py-2 rounded-xl transition-colors duration-200 ${billingInterval === 'yearly'
-              ? 'bg-[#0A38C6] text-white'
-              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
+            className={`px-6 py-2 rounded-xl transition-colors duration-200 ${
+              billingInterval === 'yearly'
+                ? 'bg-[#0A38C6] text-white'
+                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+            }`}
           >
             Yearly
           </button>
@@ -202,10 +207,11 @@ export default function SubscriptionsPage() {
             return (
               <div
                 key={pkg.price_id}
-                className={`flex flex-col p-6 bg-white rounded-xl shadow-sm transition-all duration-200 ${isProPlan
-                  ? 'border-2 border-[#0A38C6] shadow-lg relative scale-105 z-10'
-                  : 'border border-gray-200 hover:border-[#0A38C6]'
-                  }`}
+                className={`flex flex-col p-6 bg-white rounded-xl shadow-sm transition-all duration-200 ${
+                  isProPlan
+                    ? 'border-2 border-[#0A38C6] shadow-lg relative scale-105 z-10'
+                    : 'border border-gray-200 hover:border-[#0A38C6]'
+                }`}
               >
                 {isProPlan && (
                   <div className='absolute -top-3 left-1/2 transform -translate-x-1/2'>
@@ -214,19 +220,38 @@ export default function SubscriptionsPage() {
                     </span>
                   </div>
                 )}
-                <div className={`-mx-6 -mt-6 mb-8 p-6 rounded-t-xl ${isProPlan ? 'bg-[#0A38C6]' : 'bg-gray-50'
-                  }`}>
-                  <h3 className={`text-xl font-bold mb-2 ${isProPlan ? 'text-white' : 'text-gray-900'}`}>
+                <div
+                  className={`-mx-6 -mt-6 mb-8 p-6 rounded-t-xl ${
+                    isProPlan ? 'bg-[#0A38C6]' : 'bg-gray-50'
+                  }`}
+                >
+                  <h3
+                    className={`text-xl font-bold mb-2 ${
+                      isProPlan ? 'text-white' : 'text-gray-900'
+                    }`}
+                  >
                     {pkg.name.charAt(0).toUpperCase() + pkg.name.slice(1)}
                   </h3>
-                  <p className={`mb-4 ${isProPlan ? 'text-white/90' : 'text-gray-600'}`}>
+                  <p
+                    className={`mb-4 ${
+                      isProPlan ? 'text-white/90' : 'text-gray-600'
+                    }`}
+                  >
                     {pkg.description}
                   </p>
                   <div className='flex items-baseline'>
-                    <span className={`text-3xl font-bold ${isProPlan ? 'text-white' : 'text-gray-900'}`}>
+                    <span
+                      className={`text-3xl font-bold ${
+                        isProPlan ? 'text-white' : 'text-gray-900'
+                      }`}
+                    >
                       £{pkg.price}
                     </span>
-                    <span className={`ml-1 ${isProPlan ? 'text-white/90' : 'text-gray-600'}`}>
+                    <span
+                      className={`ml-1 ${
+                        isProPlan ? 'text-white/90' : 'text-gray-600'
+                      }`}
+                    >
                       /{pkg.tenure === 'monthly' ? 'month' : 'year'}
                     </span>
                   </div>
@@ -236,7 +261,9 @@ export default function SubscriptionsPage() {
                   {pkg.features.map((feature) => (
                     <li key={feature} className='flex items-center gap-2'>
                       <svg
-                        className={`w-5 h-5 ${isProPlan ? 'text-[#0A38C6]' : 'text-black'}`}
+                        className={`w-5 h-5 ${
+                          isProPlan ? 'text-[#0A38C6]' : 'text-black'
+                        }`}
                         viewBox='0 0 20 20'
                         fill='currentColor'
                       >
@@ -246,9 +273,7 @@ export default function SubscriptionsPage() {
                           clipRule='evenodd'
                         />
                       </svg>
-                      <span className='text-gray-700'>
-                        {feature}
-                      </span>
+                      <span className='text-gray-700'>{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -256,30 +281,31 @@ export default function SubscriptionsPage() {
                 <button
                   onClick={() =>
                     subscriptions.length > 0 &&
-                      subscriptions[0]?.status === 'active'
+                    subscriptions[0]?.status === 'active'
                       ? handleUpgrade(pkg.price_id)
                       : handleCheckout(pkg.price_id)
                   }
                   disabled={isCurrent || checkoutLoading || upgradeLoading}
-                  className={`w-full py-3 px-4 rounded-xl font-medium transition-all duration-200 ${isCurrent
-                    ? 'bg-gray-100 text-gray-400 border-2 border-gray-200'
-                    : isProPlan
-                      ? 'bg-[#0A38C6] text-white hover:bg-black shadow-sm'
-                      : 'bg-black text-white hover:bg-[#0A38C6] shadow-sm'
-                    }`}
+                  className={`w-full py-3 px-4 rounded-xl font-medium transition-all duration-200 ${
+                    isCurrent
+                      ? 'bg-gray-100 text-gray-400 border-2 border-gray-200'
+                      : isProPlan
+                      ? 'bg-[#0A38C6] text-white hover:bg-blue-500 shadow-sm'
+                      : 'bg-white border-2  border-gray-200 text-black hover:bg-[#0A38C6] hover:text-white shadow-sm'
+                  }`}
                 >
                   {subscriptions.length === 0 ||
-                    subscriptions[0]?.status !== 'active'
+                  subscriptions[0]?.status !== 'active'
                     ? 'Select'
                     : isCurrent
-                      ? 'Current Plan'
-                      : isUpgrade
-                        ? upgradeLoading
-                          ? 'Processing...'
-                          : 'Upgrade'
-                        : checkoutLoading
-                          ? 'Processing...'
-                          : 'Select'}
+                    ? 'Current Plan'
+                    : isUpgrade
+                    ? upgradeLoading
+                      ? 'Processing...'
+                      : 'Upgrade'
+                    : checkoutLoading
+                    ? 'Processing...'
+                    : 'Select'}
                 </button>
               </div>
             );

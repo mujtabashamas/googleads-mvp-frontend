@@ -16,7 +16,9 @@ import { loadStripe } from '@stripe/stripe-js';
 import { Elements, PaymentElement } from '@stripe/react-stripe-js';
 import { X } from 'lucide-react';
 
-const stripePromise = loadStripe('REDACTED');
+const stripePromise = loadStripe(
+  'REDACTED'
+);
 
 export default function PaymentMethodsPage() {
   const [paymentMethods, setPaymentMethods] = useState([]);
@@ -60,6 +62,20 @@ export default function PaymentMethodsPage() {
     }
   };
 
+  const handleRemove = async (paymentId) => {
+    console.log(paymentId);
+
+    const response = await removePaymentMethod(paymentId);
+
+    if (response.data) {
+      const newpayments = paymentMethods.filter(
+        (payments) => payments._id != paymentId
+      );
+      setPaymentMethods(newpayments);
+    }
+
+    console.log(response);
+  };
   if (loading) {
     return (
       <div className='min-h-screen flex items-center justify-center'>
@@ -74,7 +90,9 @@ export default function PaymentMethodsPage() {
       <div className='max-w-7xl mx-auto mb-8 flex justify-between items-center'>
         <div>
           <h1 className='text-3xl font-bold text-gray-900'>Payment Methods</h1>
-          <p className='text-gray-500 mt-2'>Manage your saved payment methods</p>
+          <p className='text-gray-500 mt-2'>
+            Manage your saved payment methods
+          </p>
         </div>
         <Button
           onClick={handleAddPaymentClick}
@@ -104,7 +122,8 @@ export default function PaymentMethodsPage() {
                   <div>
                     <div className='flex items-center space-x-3'>
                       <p className='text-base font-semibold text-gray-900'>
-                        {method.brand.charAt(0).toUpperCase() + method.brand.slice(1)}{' '}
+                        {method.brand.charAt(0).toUpperCase() +
+                          method.brand.slice(1)}{' '}
                         •••• {method.last4}
                       </p>
                       {method.current && (
@@ -114,7 +133,8 @@ export default function PaymentMethodsPage() {
                       )}
                     </div>
                     <p className='text-sm text-gray-500'>
-                      Expires {String(method.expMonth).padStart(2, '0')}/{method.expYear}
+                      Expires {String(method.expMonth).padStart(2, '0')}/
+                      {method.expYear}
                     </p>
                   </div>
                 </div>
@@ -152,19 +172,21 @@ export default function PaymentMethodsPage() {
 
       {/* Payment Method Modal */}
       {showAddPayment && paymentSecret && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white p-6 rounded-xl shadow-lg w-full max-w-md mx-4">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-semibold text-gray-900">Add Payment Method</h2>
+        <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50'>
+          <div className='bg-white p-6 rounded-xl shadow-lg w-full max-w-md mx-4'>
+            <div className='flex justify-between items-center mb-4'>
+              <h2 className='text-xl font-semibold text-gray-900'>
+                Add Payment Method
+              </h2>
               <button
                 onClick={() => {
                   setShowAddPayment(false);
                   setPaymentSecret(null);
                   setPaymentError(null);
                 }}
-                className="text-gray-500 hover:text-gray-700"
+                className='text-gray-500 hover:text-gray-700'
               >
-                <X className="w-5 h-5" />
+                <X className='w-5 h-5' />
               </button>
             </div>
 
@@ -180,61 +202,63 @@ export default function PaymentMethodsPage() {
                 },
               }}
             >
-              <form onSubmit={async (e) => {
-                e.preventDefault();
-                const stripe = await stripePromise;
-                const elements = stripe.elements();
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const stripe = await stripePromise;
+                  const elements = stripe.elements();
 
-                setPaymentLoading(true);
-                setPaymentError(null);
+                  setPaymentLoading(true);
+                  setPaymentError(null);
 
-                try {
-                  const { error: submitError } = await elements.submit();
-                  if (submitError) {
-                    throw submitError;
+                  try {
+                    const { error: submitError } = await elements.submit();
+                    if (submitError) {
+                      throw submitError;
+                    }
+
+                    const { error: confirmError } = await stripe.confirmSetup({
+                      elements,
+                      confirmParams: {
+                        return_url: window.location.href,
+                      },
+                    });
+
+                    if (confirmError) {
+                      throw confirmError;
+                    }
+
+                    setShowAddPayment(false);
+                    setPaymentSecret(null);
+                    fetchPaymentMethods();
+                  } catch (err) {
+                    setPaymentError(err.message);
+                  } finally {
+                    setPaymentLoading(false);
                   }
-
-                  const { error: confirmError } = await stripe.confirmSetup({
-                    elements,
-                    confirmParams: {
-                      return_url: window.location.href,
-                    },
-                  });
-
-                  if (confirmError) {
-                    throw confirmError;
-                  }
-
-                  setShowAddPayment(false);
-                  setPaymentSecret(null);
-                  fetchPaymentMethods();
-                } catch (err) {
-                  setPaymentError(err.message);
-                } finally {
-                  setPaymentLoading(false);
-                }
-              }}
-                className="space-y-4">
+                }}
+                className='space-y-4'
+              >
                 <PaymentElement />
                 {paymentError && (
-                  <div className="text-red-600 text-sm">{paymentError}</div>
+                  <div className='text-red-600 text-sm'>{paymentError}</div>
                 )}
-                <div className="flex justify-end gap-3">
+                <div className='flex justify-end gap-3'>
                   <button
-                    type="button"
+                    type='button'
                     onClick={() => {
                       setShowAddPayment(false);
                       setPaymentSecret(null);
                       setPaymentError(null);
                     }}
-                    className="px-4 py-2 text-gray-600 hover:text-gray-800"
+                    className='px-4 py-2 text-gray-600 hover:text-gray-800'
                   >
                     Cancel
                   </button>
                   <button
-                    type="submit"
+                    type='submit'
                     disabled={paymentLoading}
-                    className="px-4 py-2 bg-[#0A38C6] text-white rounded-lg hover:bg-black transition-colors duration-200 disabled:opacity-50"
+                    className='px-4 py-2 bg-[#0A38C6] text-white rounded-lg hover:bg-black transition-colors duration-200 disabled:opacity-50'
                   >
                     {paymentLoading ? 'Processing...' : 'Add Payment Method'}
                   </button>

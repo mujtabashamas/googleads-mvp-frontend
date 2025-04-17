@@ -24,7 +24,7 @@ const formatDateTime = (date) => {
     day: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
-    hour12: true
+    hour12: true,
   });
 };
 
@@ -103,7 +103,7 @@ export default function InvoicesPage() {
                   <TableHead className='bg-gray-100 font-semibold text-gray-900 px-6 py-4'>
                     Status
                   </TableHead>
-                  <TableHead className='bg-gray-100 font-semibold text-gray-900 px-6 py-4'>
+                  <TableHead className='bg-gray-100 font-semibold text-gray-900 px-6 py-4 '>
                     View Invoice
                   </TableHead>
                   <TableHead className='bg-gray-100 font-semibold text-gray-900 px-6 py-4'>
@@ -124,17 +124,19 @@ export default function InvoicesPage() {
                       {invoice.invoiceId}
                     </TableCell>
                     <TableCell className='px-6 py-4 text-gray-900'>
-                      ${(invoice.amountPaid / 100).toLocaleString('en-GB', {
+                      $
+                      {(invoice.amountPaid / 100).toLocaleString('en-GB', {
                         minimumFractionDigits: 2,
                         maximumFractionDigits: 2,
                       })}
                     </TableCell>
                     <TableCell className='px-6 py-4'>
                       <span
-                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${invoice.status === 'paid'
-                          ? 'bg-blue-100 text-blue-800'
-                          : 'bg-yellow-100 text-yellow-800'
-                          }`}
+                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
+                          invoice.status === 'paid'
+                            ? 'bg-blue-100 text-blue-800 '
+                            : 'bg-yellow-100 text-yellow-800'
+                        }`}
                       >
                         {invoice.status.charAt(0).toUpperCase() +
                           invoice.status.slice(1)}
@@ -145,7 +147,7 @@ export default function InvoicesPage() {
                         variant='ghost'
                         size='sm'
                         onClick={() => window.open(invoice.url, '_blank')}
-                        className='bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl transition-colors duration-200 text-sm font-medium'
+                        className='bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl transition-colors duration-200 text-sm font-medium cursor-pointer'
                       >
                         View
                       </Button>
@@ -155,7 +157,7 @@ export default function InvoicesPage() {
                         variant='ghost'
                         size='sm'
                         onClick={() => window.open(invoice.pdf, '_blank')}
-                        className='bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl transition-colors duration-200 text-sm font-medium'
+                        className='bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl transition-colors duration-200 text-sm font-medium cursor-pointer'
                       >
                         PDF
                       </Button>

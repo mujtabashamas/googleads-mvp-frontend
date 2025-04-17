@@ -9,7 +9,8 @@ export const login = async (email, password) => {
       data: response.data,
       cookies: response.headers['set-cookie']
     }; // handle response as needed
-  } catch (error) {
+  }
+  catch (error) {
     throw error; // handle error appropriately
   }
 };

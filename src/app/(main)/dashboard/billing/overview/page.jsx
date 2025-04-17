@@ -26,10 +26,10 @@ export default function BillingOverviewPage() {
   const [loading, setLoading] = useState(true);
   const { user, refreshUser } = useAuth();
   const [customerDetails, setCustomerDetails] = useState({
-    address: "",
-    zipcode: "",
-    city: "",
-    country: "",
+    address: '',
+    zipcode: '',
+    city: '',
+    country: '',
   });
   const [isEditing, setIsEditing] = useState(false);
 
@@ -98,14 +98,16 @@ export default function BillingOverviewPage() {
       <div className='max-w-7xl mx-auto mb-8 flex justify-between items-center'>
         <div>
           <h1 className='text-3xl font-bold text-gray-900'>Billing Overview</h1>
-          <p className='text-gray-500 mt-2'>Manage your billing information and view payment history</p>
+          <p className='text-gray-500 mt-2'>
+            Manage your billing information and view payment history
+          </p>
         </div>
       </div>
 
       {/* Analytics Cards */}
       <div className='max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8'>
         {/* Current Payment Card */}
-        <Card className='bg-white border border-gray-200 shadow-sm hover:border-[#0A38C6] hover:shadow-md transition-all duration-200'>
+        <Card className='bg-white border border-gray-200 shadow-sm hover:border-[#0A38C6] hover:shadow-md transition-all duration-200 '>
           <CardHeader className='pb-2'>
             <div className='flex items-center space-x-2'>
               <div className='w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center'>
@@ -198,7 +200,7 @@ export default function BillingOverviewPage() {
           {!isEditing ? (
             <Button
               onClick={handleEdit}
-              className='bg-[#0A38C6] hover:bg-black text-white px-6 py-2 rounded-xl transition-colors duration-200'
+              className='bg-[#0A38C6] hover:bg-blue-500 text-white px-6 py-2 rounded-xl transition-colors duration-200 cursor-pointer'
             >
               Edit
             </Button>
@@ -264,20 +266,34 @@ export default function BillingOverviewPage() {
             ) : (
               <div className='space-y-6 max-w-2xl'>
                 <div className='space-y-2'>
-                  <p className='text-base font-semibold text-gray-900'>Address</p>
-                  <p className='text-gray-700'>{customerDetails.address || 'Not provided'}</p>
+                  <p className='text-base font-semibold text-gray-900'>
+                    Address
+                  </p>
+                  <p className='text-gray-700'>
+                    {customerDetails.address || 'Not provided'}
+                  </p>
                 </div>
                 <div className='space-y-2'>
-                  <p className='text-base font-semibold text-gray-900'>Zipcode</p>
-                  <p className='text-gray-700'>{customerDetails.zipcode || 'Not provided'}</p>
+                  <p className='text-base font-semibold text-gray-900'>
+                    Zipcode
+                  </p>
+                  <p className='text-gray-700'>
+                    {customerDetails.zipcode || 'Not provided'}
+                  </p>
                 </div>
                 <div className='space-y-2'>
                   <p className='text-base font-semibold text-gray-900'>City</p>
-                  <p className='text-gray-700'>{customerDetails.city || 'Not provided'}</p>
+                  <p className='text-gray-700'>
+                    {customerDetails.city || 'Not provided'}
+                  </p>
                 </div>
                 <div className='space-y-2'>
-                  <p className='text-base font-semibold text-gray-900'>Country</p>
-                  <p className='text-gray-700'>{customerDetails.country || 'Not provided'}</p>
+                  <p className='text-base font-semibold text-gray-900'>
+                    Country
+                  </p>
+                  <p className='text-gray-700'>
+                    {customerDetails.country || 'Not provided'}
+                  </p>
                 </div>
               </div>
             )}
