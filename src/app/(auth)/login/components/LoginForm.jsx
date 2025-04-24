@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 import { login } from '@/lib/api-clients/auth';
 import GoogleButton from '@/components/ui/GoogleButton';
 import InputField from '@/components/ui/InputField';
-import Button from '@/components/ui/Button';
+import { Button } from '@/components/ui/button';
 import Loading from '@/components/Loading';
 
 export default function LoginForm() {
@@ -77,9 +77,11 @@ export default function LoginForm() {
           onChange={(e) => setPassword(e.target.value)} // ✅ Fixed state update
           required
         />
-        <Button type='submit' className='mt-4'>
-          Login
-        </Button>
+        <div className='flex items-center justify-center'>
+          <Button type='submit' className='mt-4 bg-blue-500 w-full'>
+            Login
+          </Button>
+        </div>
         <div className='mt-4 text-center'>
           <p className='text-gray-600'>
             Don't have an account?{' '}
