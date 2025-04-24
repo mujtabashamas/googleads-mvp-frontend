@@ -13,7 +13,7 @@ import { Loading } from '@/components/ui/loading';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
 import { CalendarIcon, ClockIcon, CheckCircleIcon, XCircleIcon, Loader2 } from 'lucide-react';
-
+import toast from 'react-hot-toast';
 export default function SubscriptionsPage() {
   const [subscription, setSubscription] = useState(null);
   const [packages, setPackages] = useState([]);
@@ -22,41 +22,45 @@ export default function SubscriptionsPage() {
   const [refresh, setRefresh] = useState(false);
 
   const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+  const fetchData = async () => {
+    try {
+      const response = await getUserSubscriptions();
+      if (response?.data) {
+        setSubscription(response?.data?.subscription)
+        if (response?.data?.package) {
+          setSubscription(prev => ({
+            ...prev,
+            package: response?.data?.package
+          }));
+        }
+      }
+
+      const resp2 = await getPackages();
+      if (resp2?.data) {
+        setPackages(resp2?.data);
+      }
+    } catch (error) {
+      console.error('Error fetching subscriptions:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchSubscriptions = async () => {
-      try {
-        const response = await getUserSubscriptions();
-        if (response.data) {
-          setSubscription(response.data.subscription);
-          if (response.data.package) {
-            setSubscription(prev => ({
-              ...prev,
-              package: response.data.package
-            }));
-          }
-        }
-
-        const resp2 = await getPackages();
-        if (resp2.data) {
-          setPackages(resp2.data);
-        }
-      } catch (error) {
-        console.error('Error fetching subscriptions:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchSubscriptions();
+    fetchData();
   }, [refresh]);
 
   const handleCheckout = async (priceId) => {
     setLoading(true);
     try {
       const response = await createCheckoutSession(priceId);
-      if (response.data?.checkoutUrl) {
-        window.location.href = response.data.checkoutUrl;
+      if (!response?.data) {
+        toast.error(response?.message);
+        return;
+      }
+
+      if (response?.data?.checkoutUrl) {
+        window.location.href = response?.data?.checkoutUrl;
       }
     } catch (error) {
       console.error('Error creating checkout session:', error);
@@ -69,10 +73,14 @@ export default function SubscriptionsPage() {
     setLoading(true);
     try {
       const response = await updateSubscription(priceId);
-      if (response.data) {
-        await sleep(1000);
-        setRefresh(!refresh);
+      if (!response?.data) {
+        toast.error(response?.message);
+        return;
       }
+
+      toast.success(response?.message);
+      await sleep(1000);
+      setRefresh(!refresh);
     } catch (error) {
       console.error('Error upgrading subscription:', error);
     } finally {
@@ -87,12 +95,15 @@ export default function SubscriptionsPage() {
 
     setLoading(true);
     try {
-      await cancelSubscription();
-      setSubscription(null);
-      const updatedData = await getUserSubscriptions();
-      if (updatedData.data) {
-        setSubscription(updatedData.data.subscription);
+      const response = await cancelSubscription();
+      if (!response?.data) {
+        toast.error(response?.message);
+        return;
       }
+
+      toast.success(response?.message);
+      setSubscription(null);
+      setRefresh(!refresh);
     } catch (error) {
       console.error('Error cancelling subscription:', error);
       alert(error.message || 'Failed to cancel subscription');

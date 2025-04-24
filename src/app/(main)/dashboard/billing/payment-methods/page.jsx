@@ -23,12 +23,6 @@ const stripePromise = loadStripe(
 export default function PaymentMethodsPage() {
   const [paymentMethods, setPaymentMethods] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [newCard, setNewCard] = useState({
-    number: '',
-    expMonth: '',
-    expYear: '',
-    cvc: '',
-  });
   const [isUpdating, setIsUpdating] = useState(false);
   const [currentCardId, setCurrentCardId] = useState(null);
   const [showAddPayment, setShowAddPayment] = useState(false);
@@ -96,7 +90,7 @@ export default function PaymentMethodsPage() {
         </div>
         <Button
           onClick={handleAddPaymentClick}
-          className='bg-blue-600 hover:bg-black cursor-pointer text-white px-6 py-2 rounded-xl flex items-center gap-2'
+          className='bg-[#4a90e2] hover:bg-[#357abd] cursor-pointer text-white px-6 py-2 rounded-xl flex items-center gap-2'
         >
           <FaPlus size={16} />
           Add Payment Method
@@ -147,7 +141,7 @@ export default function PaymentMethodsPage() {
                     onClick={() => handleRemove(method._id)}
                     className='text-blue-600 hover:text-blue-700 hover:bg-blue-50 p-2 rounded-lg transition-colors duration-200'
                   >
-                    <Trash2 className='w-5 h-5' />
+                    <Trash2 className='w-5 h-5 cursor-pointer' />
                   </Button>
                 )}
               </div>
@@ -173,9 +167,9 @@ export default function PaymentMethodsPage() {
       {/* Payment Method Modal */}
       {showAddPayment && paymentSecret && (
         <div className='fixed inset-0 bg-black/50 flex items-center justify-center z-50'>
-          <div className='bg-white p-6 rounded-xl shadow-lg w-full max-w-md mx-4'>
-            <div className='flex justify-between items-center mb-4'>
-              <h2 className='text-xl font-semibold text-gray-900'>
+          <div className='bg-white p-8 rounded-xl shadow-lg w-full max-w-md mx-4'>
+            <div className='flex justify-between items-center mb-6'>
+              <h2 className='text-xl font-semibold text-[#4a90e2]'>
                 Add Payment Method
               </h2>
               <button
@@ -184,7 +178,7 @@ export default function PaymentMethodsPage() {
                   setPaymentSecret(null);
                   setPaymentError(null);
                 }}
-                className='text-gray-500 hover:text-gray-700'
+                className='text-[#4a90e2] hover:text-[#357abd] transition-colors'
               >
                 <X className='w-5 h-5' />
               </button>
@@ -197,8 +191,27 @@ export default function PaymentMethodsPage() {
                 appearance: {
                   theme: 'stripe',
                   variables: {
-                    colorPrimary: '#0A38C6',
+                    colorPrimary: '#4a90e2',
+                    colorBackground: '#ffffff',
+                    colorText: '#4a90e2',
+                    colorDanger: '#df1b41',
+                    fontFamily: 'system-ui, sans-serif',
+                    spacingUnit: '6px',
+                    borderRadius: '8px',
                   },
+                  rules: {
+                    '.Label': {
+                      color: '#4a90e2'
+                    },
+                    '.Input': {
+                      border: '1px solid #e2e8f0',
+                      boxShadow: '0 1px 2px 0 rgb(0 0 0 / 0.05)'
+                    },
+                    '.Input:focus': {
+                      border: '1px solid #4a90e2',
+                      boxShadow: '0 0 0 1px #4a90e2'
+                    }
+                  }
                 },
               }}
             >
@@ -237,11 +250,13 @@ export default function PaymentMethodsPage() {
                     setPaymentLoading(false);
                   }
                 }}
-                className='space-y-4'
+                className='space-y-6'
               >
-                <PaymentElement />
+                <div className='p-4 bg-gray-50 rounded-lg'>
+                  <PaymentElement className='payment-element' />
+                </div>
                 {paymentError && (
-                  <div className='text-red-600 text-sm'>{paymentError}</div>
+                  <div className='text-red-600 text-sm bg-red-50 p-3 rounded-lg'>{paymentError}</div>
                 )}
                 <div className='flex justify-end gap-3'>
                   <button
@@ -251,14 +266,14 @@ export default function PaymentMethodsPage() {
                       setPaymentSecret(null);
                       setPaymentError(null);
                     }}
-                    className='px-4 py-2 text-gray-600 hover:text-gray-800'
+                    className='px-4 py-2 text-[#4a90e2] hover:text-[#357abd] transition-colors rounded-lg'
                   >
                     Cancel
                   </button>
                   <button
                     type='submit'
                     disabled={paymentLoading}
-                    className='px-4 py-2 bg-[#0A38C6] text-white rounded-lg hover:bg-black transition-colors duration-200 disabled:opacity-50'
+                    className='px-4 py-2 bg-[#4a90e2] text-white rounded-lg hover:bg-[#357abd] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
                   >
                     {paymentLoading ? 'Processing...' : 'Add Payment Method'}
                   </button>
