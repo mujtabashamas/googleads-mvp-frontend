@@ -6,8 +6,10 @@ import { login } from '@/lib/api-clients/auth';
 import GoogleButton from '@/components/ui/GoogleButton';
 import InputField from '@/components/ui/InputField';
 import Button from '@/components/ui/Button';
+import Loading from '@/components/Loading';
 
-export default function LoginForm({ setLoading }) {
+export default function LoginForm() {
+  const [loading, setLoading] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const router = useRouter();
@@ -15,39 +17,27 @@ export default function LoginForm({ setLoading }) {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    const data = { email, password };
     setLoading(true);
-
     try {
-      const res = await login(email, password);
-      console.log('res', res);
-      if (res.data) {
-        // if (!res.data.data.user.isVerified) {
-        //   setShowVerificationModal(true);
-        //   return;
-        // }
-
-        if (res.data.data.token) {
-          // set token by calling fetch /api/set-token also await for it
-          const setTokenRes = await fetch('/api/set-token', {
-            method: 'POST',
-            body: JSON.stringify({ token: res.data.data.token }),
-          });
-
-          toast.success(res.data.message);
-          router.push('/dashboard');
-          console.log('setTokenRes', setTokenRes);
-        } else {
-          toast.error(res.data.message);
-        }
+      const result = await login(email, password);
+      if (!result?.data) {
+        toast.error(result?.error || 'Something went wrong');
+        return;
       }
+
+      const response = await fetch('/api/set-token', {
+        method: 'POST',
+        body: JSON.stringify({ token: result.data.token }),
+      });
+      const responseData = await response.json();
+      if (!responseData.data) {
+        toast.error(responseData?.data?.error || 'Something went wrong');
+        return;
+      }
+
+      toast.success(result?.message);
+      router.push('/dashboard');
     } catch (error) {
-      if (error.response?.data?.message === 'Invalid credentials') {
-        toast.error('Invalid credentials');
-      } else {
-        toast.error('Login failed');
-      }
-
       console.error('Login failed:', error);
     } finally {
       setEmail('');
@@ -55,6 +45,10 @@ export default function LoginForm({ setLoading }) {
       setLoading(false);
     }
   };
+
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <div className='w-full max-w-md mx-auto bg-white rounded-md shadow-lg p-6 border border-gray-200 mt-8 animate-fadeIn mb-30'>

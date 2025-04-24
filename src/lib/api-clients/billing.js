@@ -32,7 +32,7 @@ export const getUserSubscriptions = async () => {
     const response = await privateAxios.get('/billing/subscriptions');
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -50,7 +50,7 @@ export const createCheckoutSession = async (priceId) => {
     const response = await privateAxios.post('/billing/checkout', { priceId });
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -68,7 +68,7 @@ export const updateSubscription = async (priceId) => {
     const response = await privateAxios.post('/billing/update-subscription', { priceId });
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -85,7 +85,7 @@ export const cancelSubscription = async () => {
     const response = await privateAxios.delete('/billing/cancel-subscription');
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -113,7 +113,7 @@ export const getUserInvoices = async () => {
     const response = await privateAxios.get('/billing/invoices');
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -130,7 +130,7 @@ export const addPaymentMethod = async () => {
     const response = await privateAxios.post('/billing/payment-methods');
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -156,7 +156,7 @@ export const getPaymentMethods = async () => {
     const response = await privateAxios.get('/billing/payment-methods');
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -174,7 +174,7 @@ export const updatePaymentMethod = async (id) => {
     const response = await privateAxios.put('/billing/payment-methods', { id });
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -192,7 +192,7 @@ export const removePaymentMethod = async (id) => {
     const response = await privateAxios.delete(`/billing/payment-methods/${id}`);
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -201,7 +201,7 @@ export const getCustomerDetails = async () => {
     const response = await privateAxios.get('/billing/customer');
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 }
 
@@ -224,7 +224,7 @@ export const updateCustomerDetails = async (customerData) => {
     const response = await privateAxios.put('/billing/customer', customerData);
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -233,6 +233,6 @@ export const getPackages = async () => {
     const response = await privateAxios.get('/billing/packages');
     return response.data;
   } catch (error) {
-    throw new Error(error.response?.data?.message || error.message);
+    return error?.response?.data || "Something went wrong";
   }
 }

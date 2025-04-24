@@ -9,7 +9,10 @@ import Button from '@/components/ui/Button';
 import Checkbox from '@/components/ui/Checkbox';
 import toast from 'react-hot-toast';
 import { useAuth } from '@/context/AuthContext';
-export default function SignUpForm({ setLoading }) {
+import Loading from '@/components/Loading';
+
+export default function SignUpForm() {
+  const [loading, setLoading] = useState(false);
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -20,6 +23,7 @@ export default function SignUpForm({ setLoading }) {
   const [showVerificationModal, setShowVerificationModal] = useState(false);
   const router = useRouter();
   const { checkToken } = useAuth();
+
   const handleSignUp = async (e) => {
     e.preventDefault();
     setError('');
@@ -38,70 +42,34 @@ export default function SignUpForm({ setLoading }) {
     setLoading(true);
 
     try {
-      const res = await register(username, email, password);
-      if (res.data) {
-        // if (!res.data.data.user.isVerified) {
-        //   setShowVerificationModal(true);
-        //   return;
-        // }
-        toast.success(res.data.message);
-        const response = await fetch('/api/set-token', {
-          method: 'POST',
-          body: JSON.stringify({ token: res.data.data.token }),
-        });
-        const responseData = await response.json();
-
-        if (!responseData.data) {
-          toast.error('Something went wrong');
-          return;
-        }
-
-        if (responseData.data.data.user) {
-          await checkToken();
-          router.push('/dashboard');
-        }
-
-        // if (res.data.data.user.role === 'admin') {
-        //   router.push('/admin');
-        // } else {
-        //   if (!res.data.data.user.twoFAVerified) {
-        //     router.push('/code-verification');
-        //   } else if (res.data.data.user.remainingCredits > 0) {
-        //     router.push('/dashboard/search');
-        //   } else {
-        //     router.push('/dashboard');
-        //   }
-        // }
-        router.push('/dashboard');
+      const result = await register(username, email, password);
+      if (!result?.data) {
+        toast.error(result?.error || 'Something went wrong');
+        return;
       }
+
+      const response = await fetch('/api/set-token', {
+        method: 'POST',
+        body: JSON.stringify({ token: result.data.token }),
+      });
+      const responseData = await response.json();
+      if (!responseData.data) {
+        toast.error(responseData?.data?.error || 'Something went wrong');
+        return;
+      }
+
+      toast.success(result?.message);
+      router.push('/dashboard');
     } catch (error) {
       console.log(error);
-      toast.error('Sign-up failed:', error);
-      // if (error.response?.status === 403) {
-      //   if (
-      //     error.response.data.message === 'Please use a valid company email'
-      //   ) {
-      //     toast.error(t.SignUpPage.form.errorEmail);
-      //   } else if (
-      //     error.response.data.message === 'User already exist with this email'
-      //   ) {
-      //     toast.error(t.SignUpPage.form.errorEmailAlreadyExists);
-      //   } else {
-      //     toast.error(
-      //       t.SignUpPage.genericError ||
-      //         'Failed to create account. Please try again.'
-      //     );
-      //   }
-      // } else {
-      //   setError(
-      //     t.SignUpPage.genericError ||
-      //       'Failed to create account. Please try again.'
-      //   );
-      // }
     } finally {
       setLoading(false);
     }
   };
+
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <div

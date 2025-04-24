@@ -4,35 +4,27 @@ import axios from 'axios';
 export const login = async (email, password) => {
   try {
     const response = await publicAxios.post('/auth/login', { email, password });
-
-    return {
-      data: response.data,
-      cookies: response.headers['set-cookie']
-    }; // handle response as needed
-  }
-  catch (error) {
-    throw error; // handle error appropriately
+    return response.data;
+  } catch (error) {
+    return error?.response?.data || "Something went wrong";
   }
 };
 
 export const register = async (username, email, password) => {
   try {
     const response = await publicAxios.post('/auth/register', { username, email, password });
-    return {
-      data: response.data,
-      cookies: response.headers['set-cookie']
-    }; // handle response as needed
+    return response.data;
   } catch (error) {
-    throw error; // handle error appropriately
+    return error?.response?.data || "Something went wrong";
   }
 };
 
 export const resetCode = async (email) => {
   try {
     const response = await publicAxios.post('/auth/reset-code', { email });
-    return response.data; // handle response as needed
+    return response.data;
   } catch (error) {
-    throw error; // handle error appropriately
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -41,7 +33,7 @@ export const resetPassword = async (resetCode, password, confirmPassword) => {
     const response = await publicAxios.post('/auth/reset-password', { resetCode, password, confirmPassword });
     return response.data; // handle response as needed
   } catch (error) {
-    throw error; // handle error appropriately
+    return error?.response?.data || "Something went wrong";
   }
 };
 
@@ -50,7 +42,7 @@ export const updateProfile = async (username, email, password, phone, firstname,
     const response = await publicAxios.put('/auth/profile', { username, email, password, phone, firstname, lastname, image });
     return response.data; // handle response as needed
   } catch (error) {
-    throw error; // handle error appropriately
+    return error?.response?.data || "Something went wrong";
   }
 }
 
@@ -67,7 +59,7 @@ export const checkToken = async () => {
     const response = await publicAxios.get(`/auth/me`);
     return response.data; // handle response as needed
   } catch (error) {
-    throw error; // handle error appropriately
+    return error?.response?.data || "Something went wrong";
   }
 }
 
@@ -76,7 +68,7 @@ export const changePassword = async (currentPassword, newPassword, confirmPasswo
     const response = await publicAxios.post('/auth/change-password', { currentPassword, newPassword, confirmPassword });
     return response.data; // handle response as needed
   } catch (error) {
-    throw error; // handle error appropriately
+    return error?.response?.data || "Something went wrong";
   }
 }
 
@@ -84,8 +76,7 @@ export const googleOauthRedirect = async () => {
   try {
     const response = await publicAxios.get('/auth/google');
     return response.data
-    // console.log('auth', response.data)
   } catch (error) {
-    throw error;
+    return error?.response?.data || "Something went wrong";
   }
 } 

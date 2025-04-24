@@ -5,12 +5,6 @@ import SignUpForm from './components/SignUpForm';
 import Loading from '@/components/Loading';
 
 export default function SignUp() {
-  const [loading, setLoading] = useState(false);
-
-  if (loading) {
-    return <Loading />;
-  }
-
   return (
     <div
       className='
@@ -19,7 +13,7 @@ export default function SignUp() {
           transition-all duration-700 gap-8
         '
     >
-      <SignUpForm setLoading={setLoading} />
+      <SignUpForm />
     </div>
   );
 }

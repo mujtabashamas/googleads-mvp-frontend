@@ -121,7 +121,7 @@ export default function SubscriptionsPage() {
       </div>
 
       {/* Current Subscription */}
-      {subscription?.status === 'active' && (
+      {subscription?.status === 'active' ? (
         <div className='max-w-7xl mx-auto mb-8'>
           <div className='bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:border-[#0A38C6] transition-all duration-300'>
             <div className='flex justify-between items-start mb-6'>
@@ -171,14 +171,20 @@ export default function SubscriptionsPage() {
               {/* Features */}
               <div className='bg-gray-50 rounded-xl p-6'>
                 <h4 className='text-lg font-semibold text-gray-900 mb-4'>Included Features</h4>
-                <ul className='space-y-3'>
-                  {subscription?.package?.features?.map((feature, index) => (
-                    <li key={index} className='flex items-center space-x-3'>
-                      <CheckCircleIcon className='w-5 h-5 text-[#0A38C6]' />
-                      <span className='text-gray-700'>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
+                {subscription?.package?.features?.length > 0 ? (
+                  <ul className='space-y-3'>
+                    {subscription.package.features.map((feature, index) => (
+                      <li key={index} className='flex items-center space-x-3'>
+                        <CheckCircleIcon className='w-5 h-5 text-[#0A38C6]' />
+                        <span className='text-gray-700'>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className='text-center py-4'>
+                    <p className='text-gray-500'>No features available for this plan</p>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -200,6 +206,18 @@ export default function SubscriptionsPage() {
                   </>
                 )}
               </Button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className='max-w-7xl mx-auto mb-8'>
+          <div className='bg-white p-8 rounded-2xl shadow-lg border border-gray-100 text-center'>
+            <div className='max-w-md mx-auto'>
+              <XCircleIcon className='w-12 h-12 text-gray-400 mx-auto mb-4' />
+              <h2 className='text-2xl font-bold text-gray-900 mb-2'>No Active Subscription</h2>
+              <p className='text-gray-600 mb-6'>
+                Choose a plan below to get started with our services and unlock all features.
+              </p>
             </div>
           </div>
         </div>
