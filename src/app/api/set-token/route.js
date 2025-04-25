@@ -4,7 +4,7 @@ export async function POST(req) {
   // Parse request body if needed
   const body = await req.json();
   const { token } = body;
-
+  console.log(token);
   if (!token) {
     return NextResponse.json(
       {
@@ -24,10 +24,11 @@ export async function POST(req) {
   });
 
   response.cookies.set("auth_token", token, {
-    domain:
-      process.env.NEXT_PUBLIC_ENVIROMENT === "dev"
-        ? "localhost"
-        : "example.com",
+    // domain:
+    //   process.env.NEXT_PUBLIC_ENVIROMENT === "dev"
+    //     ? "localhost"
+    //     : "example.com",
+    domain: "localhost",
     httpOnly: true,
     secure: true,
     sameSite: "lax",

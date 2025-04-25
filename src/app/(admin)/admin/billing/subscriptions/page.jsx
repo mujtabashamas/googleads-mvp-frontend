@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getAllSubscriptions } from '@/lib/api-clients/admin';
-import { Card } from '@/components/ui/Card';
+import { getUserSubscriptions } from '@/lib/api-clients/billing';
+import { Card } from '@/components/ui/card';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -20,17 +20,18 @@ export default function SubscriptionsPage() {
   const { user } = useAuth();
 
   useEffect(() => {
-    if (user) {
+    // if (user) {
       fetchSubscriptions();
-    }
-  }, [user, page, search, filter]);
+    // }
+  // }, [user, page, search, filter]);
+  }, []);
 
   const fetchSubscriptions = async () => {
     try {
       setLoading(true);
-      const response = await getAllSubscriptions({ page, limit: 10, search, status: filter });
+      const response = await getUserSubscriptions();
       setSubscriptions(response.data.subscriptions);
-      setTotalPages(response.data.pages);
+      setTotalPages(response.data.pagination.pages);
     } catch (error) {
       console.error('Error fetching subscriptions:', error);
       toast.error('Failed to fetch subscriptions');
@@ -75,7 +76,7 @@ export default function SubscriptionsPage() {
   }
 
   const totalRevenue = subscriptions.reduce((sum, sub) =>
-    sum + (sub.subscriptionData?.plan?.amount || 0), 0
+    sum + (sub.plan?.amount || 0), 0
   );
 
   return (
@@ -163,22 +164,22 @@ export default function SubscriptionsPage() {
                     <div className="flex items-center">
                       <div className="flex-shrink-0 h-10 w-10 bg-purple-100 rounded-full flex items-center justify-center">
                         <span className="text-purple-700 font-medium text-sm">
-                          {subscription.userId.firstName?.[0]}{subscription.userId.lastName?.[0]}
+                          {subscription.user?.username?.[0].toUpperCase()}
                         </span>
                       </div>
                       <div className="ml-4">
                         <div className="text-sm font-medium text-gray-900">
-                          {subscription.userId.firstName} {subscription.userId.lastName}
+                          {subscription.user?.username || 'No name'}
                         </div>
                         <div className="text-sm text-gray-500">
-                          {subscription.userId.email}
+                          {subscription.user?.email || 'No email'}
                         </div>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-mono bg-gray-100 px-2 py-1 rounded">
-                      {subscription.subscriptionId}
+                    <div className="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-gray-600">
+                      {subscription.plan?.name || subscription.subscriptionId}
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
@@ -190,35 +191,35 @@ export default function SubscriptionsPage() {
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm font-medium text-gray-900">
                       {formatCurrency(
-                        subscription.subscriptionData?.plan?.amount,
-                        subscription.subscriptionData?.currency
+                        subscription.plan?.amount,
+                        subscription.plan?.currency
                       )}
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-900">
-                      {formatDate(subscription.subscriptionData?.current_period_start)}
+                      {formatDate(subscription.currentPeriod?.start)}
                     </div>
                     <div className="text-xs text-gray-500">
-                      to {formatDate(subscription.subscriptionData?.current_period_end)}
+                      to {formatDate(subscription.currentPeriod?.end)}
                     </div>
                     <div className="mt-1 h-1 w-full bg-gray-200 rounded-full overflow-hidden">
                       <div
                         className="h-full bg-purple-500 rounded-full transition-all duration-300"
                         style={{
-                          width: `${((Date.now() / 1000 - subscription.subscriptionData?.current_period_start) /
-                            (subscription.subscriptionData?.current_period_end - subscription.subscriptionData?.current_period_start)) * 100}%`
+                          width: `${((Date.now() / 1000 - subscription.currentPeriod?.start) /
+                            (subscription.currentPeriod?.end - subscription.currentPeriod?.start)) * 100}%`
                         }}
                       ></div>
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center space-x-2">
-                      <div className={`w-2 h-2 rounded-full ${subscription.subscriptionData?.default_payment_method ? 'bg-green-400' : 'bg-gray-400'
-                        }`}></div>
-                      <span className="text-sm text-gray-500">
+                      {/* <div className={`w-2 h-2 rounded-full ${subscription.subscriptionData?.default_payment_method ? 'bg-green-400' : 'bg-gray-400'
+                        }`}></div> */}
+                      {/* <span className="text-sm text-gray-500">
                         {subscription.subscriptionData?.default_payment_method || 'N/A'}
-                      </span>
+                      </span> */}
                     </div>
                   </td>
                 </tr>

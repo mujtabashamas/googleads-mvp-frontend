@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-// import { getAnalytics, getMetrics } from '@/lib/api-clients/admin';
+import { getServerStats, getAnalytics } from '@/lib/api-clients/admin';
 import { Card } from '@/components/ui/card';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
@@ -17,17 +17,21 @@ import {
 export default function AnalyticsPage() {
   const [analytics, setAnalytics] = useState(null);
   const [metrics, setMetrics] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const router = useRouter();
   const { user } = useAuth();
+  // console.log('analytics', analytics);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const [analyticsResponse, metricsResponse] = await Promise.all([
+        const [
+          analyticsResponse,
+          ,metricsResponse
+        ] = await Promise.all([
           getAnalytics(),
-          getMetrics(),
+          getServerStats(),
         ]);
 
         setAnalytics(analyticsResponse.data);
@@ -39,18 +43,19 @@ export default function AnalyticsPage() {
       }
     };
 
-    if (user) {
-      fetchData();
+    // if (user) {
+    fetchData();
 
-      // Refresh metrics every 15 seconds
-      const interval = setInterval(() => {
-        getMetrics().then((resp) => {
-          setMetrics(parsePrometheusMetrics(resp));
-        });
-      }, 15000);
+    // Refresh metrics every 15 seconds
+    const interval = setInterval(() => {
+      getServerStats().then((resp) => {
+        setMetrics(parsePrometheusMetrics(resp));
+        console.log('metrics', metrics);
+      });
+    }, 15000);
 
-      return () => clearInterval(interval);
-    }
+    return () => clearInterval(interval);
+    
   }, [user]);
 
   const parsePrometheusMetrics = (rawMetrics) => {
@@ -126,7 +131,7 @@ export default function AnalyticsPage() {
               Total Users
             </h3>
             <p className='text-2xl sm:text-3xl font-semibold text-gray-800 mt-1 sm:mt-2'>
-              {analytics?.totalUsers}
+              {analytics?.users?.total}
             </p>
           </div>
         </Card>
@@ -136,7 +141,7 @@ export default function AnalyticsPage() {
               Active Subscriptions
             </h3>
             <p className='text-2xl sm:text-3xl font-semibold text-gray-800 mt-1 sm:mt-2'>
-              {analytics?.activeSubscriptions}
+              {analytics?.subscriptions?.active}
             </p>
           </div>
         </Card>
@@ -146,11 +151,11 @@ export default function AnalyticsPage() {
               Total Revenue
             </h3>
             <p className='text-2xl sm:text-3xl font-semibold text-gray-800 mt-1 sm:mt-2'>
-              ${analytics?.totalRevenue.toFixed(2)}
+              ${analytics?.revenue?.total}
             </p>
           </div>
         </Card>
-        <Card className='hover:shadow-lg transition-shadow duration-200'>
+        {/* <Card className='hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6 border-l-4 border-blue-200'>
             <h3 className='text-gray-500 text-sm sm:text-base font-medium'>
               Total Tasks
@@ -160,7 +165,7 @@ export default function AnalyticsPage() {
                 (analytics?.taskCount?.resume || 0)}
             </p>
           </div>
-        </Card>
+        </Card> */}
       </div>
 
       {/* System Metrics */}
@@ -172,13 +177,13 @@ export default function AnalyticsPage() {
         <Card>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold'>CPU Usage</h3>
+              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>CPU Usage</h3>
               {/* <FaCpu className='text-blue-600 text-xl' /> */}
             </div>
             <div className='space-y-2'>
               <div>
                 <p className='text-sm text-gray-500'>System CPU Time</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {formatSeconds(
                     metrics?.process_cpu_system_seconds_total || 0
                   )}
@@ -186,7 +191,7 @@ export default function AnalyticsPage() {
               </div>
               <div>
                 <p className='text-sm text-gray-500'>User CPU Time</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {formatSeconds(metrics?.process_cpu_user_seconds_total || 0)}
                 </p>
               </div>
@@ -198,7 +203,7 @@ export default function AnalyticsPage() {
         <Card>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold'>
+              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>
                 Memory Usage
               </h3>
               <FaMemory className='text-blue-600 text-xl' />
@@ -206,13 +211,13 @@ export default function AnalyticsPage() {
             <div className='space-y-2'>
               <div>
                 <p className='text-sm text-gray-500'>Heap Used</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {formatBytes(metrics?.nodejs_heap_size_used_bytes || 0)}
                 </p>
               </div>
               <div>
                 <p className='text-sm text-gray-500'>Resident Memory</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {formatBytes(metrics?.process_resident_memory_bytes || 0)}
                 </p>
               </div>
@@ -224,13 +229,13 @@ export default function AnalyticsPage() {
         <Card>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold'>Event Loop</h3>
+              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>Event Loop</h3>
               <FaServer className='text-blue-600 text-xl' />
             </div>
             <div className='space-y-2'>
               <div>
                 <p className='text-sm text-gray-500'>Lag (p90)</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {formatSeconds(
                     metrics?.nodejs_eventloop_lag_p90_seconds || 0
                   )}
@@ -238,7 +243,7 @@ export default function AnalyticsPage() {
               </div>
               <div>
                 <p className='text-sm text-gray-500'>Active Resources</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {metrics?.nodejs_active_resources_total || 0}
                 </p>
               </div>
@@ -250,19 +255,19 @@ export default function AnalyticsPage() {
         <Card>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold'>Network</h3>
+              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>Network</h3>
               <FaNetworkWired className='text-blue-600 text-xl' />
             </div>
             <div className='space-y-2'>
               <div>
                 <p className='text-sm text-gray-500'>Active Handles</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {metrics?.nodejs_active_handles_total || 0}
                 </p>
               </div>
               <div>
                 <p className='text-sm text-gray-500'>Active Requests</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {metrics?.nodejs_active_requests_total || 0}
                 </p>
               </div>
@@ -279,13 +284,13 @@ export default function AnalyticsPage() {
         <Card>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold'>
+              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>
                 Request Statistics
               </h3>
               <FaGlobe className='text-blue-600 text-xl' />
             </div>
             <div className='space-y-2'>
-              {Object.entries(parseHttpMetrics(metrics)).map(
+              {/* {Object.entries(parseHttpMetrics(metrics)).map(
                 ([route, data]) => (
                   <div key={route} className='border-b pb-2'>
                     <p className='text-sm font-medium text-gray-600'>{route}</p>
@@ -306,7 +311,7 @@ export default function AnalyticsPage() {
                     ))}
                   </div>
                 )
-              )}
+              )} */}
             </div>
           </div>
         </Card>
@@ -314,7 +319,7 @@ export default function AnalyticsPage() {
         <Card>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold'>
+              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>
                 Garbage Collection
               </h3>
               <FaTrash className='text-blue-600 text-xl' />
@@ -322,7 +327,7 @@ export default function AnalyticsPage() {
             <div className='space-y-2'>
               <div>
                 <p className='text-sm text-gray-500'>Major GC Duration</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {formatSeconds(
                     metrics?.nodejs_gc_duration_seconds_sum?.kind === 'major' ||
                       0
@@ -331,7 +336,7 @@ export default function AnalyticsPage() {
               </div>
               <div>
                 <p className='text-sm text-gray-500'>Minor GC Duration</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {formatSeconds(
                     metrics?.nodejs_gc_duration_seconds_sum?.kind === 'minor' ||
                       0
@@ -340,7 +345,7 @@ export default function AnalyticsPage() {
               </div>
               <div>
                 <p className='text-sm text-gray-500'>Incremental GC Duration</p>
-                <p className='text-lg font-semibold'>
+                <p className='text-lg font-semibold text-gray-600'>
                   {formatSeconds(
                     metrics?.nodejs_gc_duration_seconds_sum?.kind ===
                       'incremental' || 0
@@ -354,13 +359,13 @@ export default function AnalyticsPage() {
         <Card>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold'>
+              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>
                 Request Durations
               </h3>
               <FaServer className='text-blue-600 text-xl' />
             </div>
             <div className='space-y-2'>
-              {Object.entries(metrics)
+              {/* {Object.entries(metrics)
                 .filter(([key]) =>
                   key.startsWith('http_request_duration_seconds_sum')
                 )
@@ -385,7 +390,7 @@ export default function AnalyticsPage() {
                     );
                   }
                   return null;
-                })}
+                })} */}
             </div>
           </div>
         </Card>
@@ -395,7 +400,7 @@ export default function AnalyticsPage() {
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4'>
         <Card className='hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
-            <h3 className='text-base sm:text-lg font-semibold text-gray-800 border-b border-gray-200 pb-2 mb-4'>
+            <h3 className='text-base sm:text-lg font-semibold text-gray-800 text-gray-800 border-b border-gray-200 pb-2 mb-4'>
               Recent Users
             </h3>
             <div className='space-y-4'>
@@ -419,7 +424,7 @@ export default function AnalyticsPage() {
 
         <Card className='hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
-            <h3 className='text-base sm:text-lg font-semibold text-gray-800 border-b border-gray-200 pb-2 mb-4'>
+            <h3 className='text-base sm:text-lg font-semibold text-gray-800 text-gray-800 border-b border-gray-200 pb-2 mb-4'>
               Recent Subscriptions
             </h3>
             <div className='space-y-4'>
