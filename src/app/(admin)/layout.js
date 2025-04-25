@@ -6,7 +6,7 @@ import Header from '@/components/Header/header3';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from '@/context/AuthContext';
 import { useState } from 'react';
-import { Sidebar } from '@/components/admin2/Sidebar';
+import { Sidebar } from '@/components/admin/Sidebar';
 
 
 const PASSWORD = process.env.NEXT_PUBLIC_SITE_PASSWORD;
