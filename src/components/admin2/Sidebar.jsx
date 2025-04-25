@@ -130,7 +130,9 @@ export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
         } sm:translate-x-0 sm:relative`}
       >
         <div className='p-6 border-b'>
-          <h2 className='text-2xl font-bold text-center'>Admin Panel</h2>
+          <h2 className='text-2xl font-bold text-center text-blue-500'>
+            Admin Panel
+          </h2>
         </div>
 
         <nav className='flex-1 p-4'>
@@ -141,10 +143,10 @@ export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
                   <Link
                     href={item.href}
                     onClick={() => setIsSidebarOpen(false)} // Close sidebar on link click
-                    className={`flex items-center px-4 py-2 rounded-lg ${
+                    className={`flex items-center px-4 py-2 rounded-lg text-gray-600 ${
                       pathname === item.href
                         ? 'bg-gray-100'
-                        : 'hover:bg-gray-50'
+                        : 'hover:bg-gray-200'
                     }`}
                   >
                     <span className='mr-3'>{item.icon}</span>
@@ -152,8 +154,8 @@ export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
                   </Link>
                 ) : (
                   <>
-                    <div className='flex items-center px-4 py-2'>
-                      <span className='mr-3'>{item.icon}</span>
+                    <div className='flex items-center px-4 py-2 text-gray-600 '>
+                      <span className='mr-3 text-gray-600 '>{item.icon}</span>
                       {item.name}
                     </div>
                     <ul className='ml-8 space-y-1 border-l'>
@@ -162,10 +164,10 @@ export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
                           <Link
                             href={child.href}
                             onClick={() => setIsSidebarOpen(false)} // Close sidebar on link click
-                            className={`flex items-center px-4 py-2 rounded-lg ${
+                            className={`flex items-center px-4 py-2 rounded-lg text-gray-600 ${
                               pathname === child.href
                                 ? 'bg-gray-100'
-                                : 'hover:bg-gray-50'
+                                : 'hover:bg-gray-200'
                             }`}
                           >
                             <span className='mr-3'>{child.icon}</span>
@@ -184,7 +186,7 @@ export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
         <div className='p-4 border-t'>
           <div className='flex items-center space-x-2 text-sm'>
             <div className='w-2 h-2 rounded-full bg-gray-500'></div>
-            <span>Admin Console v1.0</span>
+            <span className='text-gray-500'>Admin Console v1.0</span>
           </div>
         </div>
       </div>

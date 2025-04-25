@@ -24,8 +24,8 @@ import {
   FaTimes,
   FaKey,
 } from 'react-icons/fa';
-import { EditUserModal } from '@/components/admin/EditUserModal';
-import { AddUserModal } from '@/components/admin/AddUserModal';
+import { EditUserModal } from '@/components/admin2/EditUserModal';
+import { AddUserModal } from '@/components/admin2/AddUserModal';
 
 export default function UsersPage() {
   const [users, setUsers] = useState([]);
@@ -303,10 +303,11 @@ export default function UsersPage() {
                     <div className='space-y-2'>
                       <span
                         className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
-                        ${user.isBlocked
+                        ${
+                          user.isBlocked
                             ? 'bg-red-100 text-red-800 border border-red-200'
                             : 'bg-green-100 text-green-800 border border-green-200'
-                          }`}
+                        }`}
                       >
                         {user.isBlocked ? 'Blocked' : 'Active'}
                       </span>
@@ -363,10 +364,11 @@ export default function UsersPage() {
                         onClick={() =>
                           handleToggleBlock(user.id, user.isBlocked)
                         }
-                        className={`inline-flex items-center px-2 py-1 border rounded-md transition-colors duration-150 text-xs ${user.isBlocked
+                        className={`inline-flex items-center px-2 py-1 border rounded-md transition-colors duration-150 text-xs ${
+                          user.isBlocked
                             ? 'border-green-600 text-green-600 hover:bg-green-50'
                             : 'border-red-600 text-red-600 hover:bg-red-50'
-                          }`}
+                        }`}
                       >
                         <FaLock className='h-3.5 w-3.5 mr-1' />
                         {user.isBlocked ? 'Unblock' : 'Block'}
@@ -429,9 +431,10 @@ export default function UsersPage() {
                   key={i + 1}
                   onClick={() => setPage(i + 1)}
                   className={`px-3 py-1 text-sm font-medium rounded-md transition-colors duration-150
-                    ${page === i + 1
-                      ? 'bg-purple-600 text-white'
-                      : 'text-gray-700 hover:bg-purple-50'
+                    ${
+                      page === i + 1
+                        ? 'bg-purple-600 text-white'
+                        : 'text-gray-700 hover:bg-purple-50'
                     }`}
                 >
                   {i + 1}

@@ -6,7 +6,7 @@ import Header from '@/components/Header/header3';
 import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from '@/context/AuthContext';
 import { useState } from 'react';
-import { Sidebar } from '@/components/admin/Sidebar';
+import { Sidebar } from '@/components/admin2/Sidebar';
 
 
 const PASSWORD = process.env.NEXT_PUBLIC_SITE_PASSWORD;
@@ -75,7 +75,7 @@ export default function RootLayout({ children }) {
     // <LanguageProvider>
     <AuthProvider>
       <Header isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
-      <main className="flex-1 pt-16 overflow-auto">
+      <main className="flex-1 overflow-auto">
         <div className="bg-gray-50 min-h-screen">
           <div className="flex">
             <Sidebar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
