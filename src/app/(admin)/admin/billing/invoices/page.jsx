@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getAllInvoices } from '@/lib/api-clients/admin';
-import { Card } from '@/components/ui/Card';
+import { getUserInvoices } from '@/lib/api-clients/billing';
+import { Card } from '@/components/ui/card';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -20,15 +20,16 @@ export default function InvoicesPage() {
   const { user } = useAuth();
 
   useEffect(() => {
-    if (user) {
+    // if (user) {
       fetchInvoices();
-    }
-  }, [user, page, search, filter]);
+    // }
+  }, []);
+  // }, [user, page, search, filter]);
 
   const fetchInvoices = async () => {
     try {
       setLoading(true);
-      const response = await getAllInvoices({ page, limit: 10, search, status: filter });
+      const response = await getUserInvoices({ page, limit: 10, search, status: filter });
       setInvoices(response.data.invoices);
       setTotalPages(response.data.pages);
     } catch (error) {
@@ -73,7 +74,7 @@ export default function InvoicesPage() {
   }
 
   const totalAmount = invoices.reduce((sum, invoice) =>
-    sum + (invoice.invoiceData.amount_paid || 0), 0
+    sum + (invoice.amount || 0), 0
   );
 
   return (
@@ -93,7 +94,7 @@ export default function InvoicesPage() {
         <Card className="p-6">
           <div className="text-sm text-gray-500">Paid Invoices</div>
           <div className="text-2xl font-bold text-green-600 mt-2">
-            {invoices.filter(i => i.invoiceData.status === 'paid').length}
+            {invoices.filter(i => i.paymentStatus === 'paid').length}
           </div>
         </Card>
       </div>
@@ -148,56 +149,56 @@ export default function InvoicesPage() {
                 <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Date
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                {/* <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions
-                </th>
+                </th> */}
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {invoices.map((invoice) => (
                 <tr key={invoice._id} className="hover:bg-gray-50 transition-colors duration-150">
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-mono bg-gray-100 px-2 py-1 rounded">
-                      {invoice.invoiceData.number}
+                    <div className="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-gray-600">
+                      {invoice.invoiceId}
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
                       <div className="flex-shrink-0 h-10 w-10 bg-purple-100 rounded-full flex items-center justify-center">
                         <span className="text-purple-700 font-medium text-sm">
-                          {invoice.userId.firstName?.[0]}{invoice.userId.lastName?.[0]}
+                          {invoice.user?.username?.[0]}
                         </span>
                       </div>
                       <div className="ml-4">
                         <div className="text-sm font-medium text-gray-900">
-                          {invoice.userId.firstName} {invoice.userId.lastName}
+                          {invoice.user?.username}
                         </div>
                         <div className="text-sm text-gray-500">
-                          {invoice.userId.email}
+                          {invoice.user?.email}
                         </div>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm font-medium text-gray-900">
-                      {formatCurrency(invoice.invoiceData.amount_paid, invoice.invoiceData.currency)}
+                      {formatCurrency(invoice.amount, invoice.currency)}
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
-                      ${getStatusBadgeClass(invoice.invoiceData.status)}`}>
-                      {invoice.invoiceData.status}
+                      ${getStatusBadgeClass(invoice.paymentStatus)}`}>
+                      {invoice.paymentStatus}
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-900">
-                      {formatDate(invoice.invoiceData.created)}
+                      {formatDate(invoice.createdAt)}
                     </div>
                     <div className="text-xs text-gray-500">
-                      {new Date(invoice.invoiceData.created * 1000).toLocaleTimeString()}
+                      {new Date(invoice.createdAt * 1000).toLocaleTimeString()}
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  {/* <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center space-x-2">
                       <a
                         href={invoice.invoiceData.invoice_pdf}
@@ -217,7 +218,7 @@ export default function InvoicesPage() {
                         View
                       </a>
                     </div>
-                  </td>
+                  </td> */}
                 </tr>
               ))}
             </tbody>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card } from '@/components/ui/Card';
+import { Card } from '@/components/ui/card';
 
 export function AddUserModal({ onClose, onSave }) {
   const [formData, setFormData] = useState({
@@ -40,7 +40,7 @@ export function AddUserModal({ onClose, onSave }) {
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleChange}
-                  className="mt-1 w-full rounded-md border border-gray-300 p-2"
+                  className="mt-1 w-full rounded-md border border-gray-300 p-2 text-gray-500"
                   required
                 />
               </div>
@@ -51,7 +51,7 @@ export function AddUserModal({ onClose, onSave }) {
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleChange}
-                  className="mt-1 w-full rounded-md border border-gray-300 p-2"
+                  className="mt-1 w-full rounded-md border border-gray-300 p-2 text-gray-500"
                   required
                 />
               </div>
@@ -64,7 +64,7 @@ export function AddUserModal({ onClose, onSave }) {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="mt-1 w-full rounded-md border border-gray-300 p-2"
+                className="mt-1 w-full rounded-md border border-gray-300 p-2 text-gray-500"
                 required
               />
             </div>
@@ -76,7 +76,7 @@ export function AddUserModal({ onClose, onSave }) {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="mt-1 w-full rounded-md border border-gray-300 p-2"
+                className="mt-1 w-full rounded-md border border-gray-300 p-2 text-gray-500"
               />
             </div>
 
@@ -87,7 +87,7 @@ export function AddUserModal({ onClose, onSave }) {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                className="mt-1 w-full rounded-md border border-gray-300 p-2"
+                className="mt-1 w-full rounded-md border border-gray-300 p-2 text-gray-500"
                 required
               />
             </div>
@@ -98,14 +98,14 @@ export function AddUserModal({ onClose, onSave }) {
                 name="role"
                 value={formData.role}
                 onChange={handleChange}
-                className="mt-1 w-full rounded-md border border-gray-300 p-2"
+                className="mt-1 w-full rounded-md border border-gray-300 p-2 text-gray-500"
               >
                 <option value="user">User</option>
                 <option value="admin">Admin</option>
               </select>
             </div>
 
-            <div className="mt-4">
+            {/* <div className="mt-4">
               <div className="flex items-center space-x-2">
                 <input
                   type="checkbox"
@@ -119,7 +119,7 @@ export function AddUserModal({ onClose, onSave }) {
                   Trial User
                 </label>
               </div>
-            </div>
+            </div> */}
 
             {formData.trialUser && (
               <div className="mt-2">

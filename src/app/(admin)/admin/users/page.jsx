@@ -2,15 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import {
-  getAllUsers,
-  toggleUserBlock,
-  deleteUser,
+  getUsers,
+  blockUser,
+  // deleteUser,
   updateUser,
   addUser,
-  grantUserAccess,
-  resetUserPassword,
-} from '@/lib/api-clients/admin';
-import { Card } from '@/components/ui/Card';
+  // grantUserAccess,
+  // resetUserPassword,
+} from '@/lib/api-clients/accounts';
+import { Card } from '@/components/ui/card';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -24,8 +24,8 @@ import {
   FaTimes,
   FaKey,
 } from 'react-icons/fa';
-import { EditUserModal } from '@/components/admin2/EditUserModal';
-import { AddUserModal } from '@/components/admin2/AddUserModal';
+import { EditUserModal } from '@/components/admin/EditUserModal';
+import { AddUserModal } from '@/components/admin/AddUserModal';
 
 export default function UsersPage() {
   const [users, setUsers] = useState([]);
@@ -34,8 +34,8 @@ export default function UsersPage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalUsers, setTotalUsers] = useState(0);
-  const [totalVerified, setTotalVerified] = useState(0);
-  const [totalActive, setTotalActive] = useState(0);
+  const [paymentAdded,  setPaymentAdded] = useState(0);
+  const [subscribed, setSubscribed] = useState(0);
   const router = useRouter();
   const { user } = useAuth();
   const [editingUser, setEditingUser] = useState(null);
@@ -55,26 +55,28 @@ export default function UsersPage() {
   }, [search]);
 
   useEffect(() => {
-    if (user) {
+    // if (user) {
       if (!isResetPasswordModalOpen) {
         fetchUsers();
       }
-    }
-  }, [user, page, debouncedSearch]);
+    
+  }, []); 
+  // }, [user, page, debouncedSearch]);
 
   const fetchUsers = async () => {
     try {
       setLoading(true);
-      const response = await getAllUsers({
+      const response = await getUsers({
         search: debouncedSearch,
         page,
         limit: 10,
       });
-      setUsers(response.data.users);
+      setUsers(response.data);
       setTotalPages(response.data.pages);
-      setTotalUsers(response.data.total);
-      setTotalVerified(response.data.verified);
-      setTotalActive(response.data.active);
+      setTotalUsers(response.data.length);
+      setPaymentAdded(response.data.filter(u => u.paymentAdded).length);
+      // get the length of subscribed users from data array
+      setSubscribed(response.data.filter(u => u.subscribed).length);
     } catch (error) {
       console.error('Error fetching users:', error);
       toast.error('Failed to fetch users');
@@ -92,7 +94,7 @@ export default function UsersPage() {
 
       if (!confirmed) return;
 
-      await toggleUserBlock(userId);
+      await blockUser(userId, !isBlocked);
       toast.success(`User ${action}ed successfully`);
       fetchUsers();
     } catch (error) {
@@ -124,7 +126,8 @@ export default function UsersPage() {
 
   const handleSaveEdit = async (updatedData) => {
     try {
-      await updateUser(editingUser.id, updatedData);
+      // Update user with updated data and include id in updated data
+      await updateUser({ ...updatedData, id: editingUser._id });
       toast.success('User updated successfully');
       setEditingUser(null);
       fetchUsers();
@@ -136,7 +139,7 @@ export default function UsersPage() {
 
   const handleAddUser = async (userData) => {
     try {
-      await addUser(userData);
+      await addUser(userData.username, userData.email, userData.password, userData.firstName, userData.lastName, userData.phone, userData.address, userData.city, userData.country);
       toast.success('User created successfully');
       setIsAddUserModalOpen(false);
       fetchUsers();
@@ -199,15 +202,15 @@ export default function UsersPage() {
           </div>
         </Card>
         <Card className='p-6'>
-          <div className='text-sm text-gray-500'>Active Users</div>
+          <div className='text-sm text-gray-500'>Subscribed Users</div>
           <div className='text-2xl font-bold text-green-600 mt-2'>
-            {totalActive}
+            {subscribed}
           </div>
         </Card>
         <Card className='p-6'>
-          <div className='text-sm text-gray-500'>Verified Users</div>
+          <div className='text-sm text-gray-500'>Payment Added Users</div>
           <div className='text-2xl font-bold text-purple-600 mt-2'>
-            {totalVerified}
+            {paymentAdded}
           </div>
         </Card>
       </div>
@@ -248,14 +251,11 @@ export default function UsersPage() {
                   Contact
                 </th>
                 <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
-                  Credits
-                </th>
-                <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
                   Status
                 </th>
-                <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
+                {/* <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
                   Trial
-                </th>
+                </th> */}
                 <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
                   Subscription
                 </th>
@@ -295,11 +295,6 @@ export default function UsersPage() {
                     )}
                   </td>
                   <td className='px-6 py-4 whitespace-nowrap'>
-                    <div className='text-sm text-gray-900'>
-                      {user.remainingCredits}
-                    </div>
-                  </td>
-                  <td className='px-6 py-4 whitespace-nowrap'>
                     <div className='space-y-2'>
                       <span
                         className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
@@ -313,7 +308,7 @@ export default function UsersPage() {
                       </span>
                     </div>
                   </td>
-                  <td className='px-6 py-4 whitespace-nowrap min-w-[200px]'>
+                  {/* <td className='px-6 py-4 whitespace-nowrap min-w-[200px]'>
                     <div className='text-sm max-w-[180px]'>
                       {user.trialUser ? (
                         <>
@@ -330,7 +325,7 @@ export default function UsersPage() {
                         </div>
                       )}
                     </div>
-                  </td>
+                  </td> */}
                   <td className='px-6 py-4 whitespace-nowrap min-w-[200px]'>
                     <div className='text-sm max-w-[180px]'>
                       {user.isSubscribed ? (
@@ -362,7 +357,7 @@ export default function UsersPage() {
                       </button>
                       <button
                         onClick={() =>
-                          handleToggleBlock(user.id, user.isBlocked)
+                          handleToggleBlock(user._id, user.isBlocked)
                         }
                         className={`inline-flex items-center px-2 py-1 border rounded-md transition-colors duration-150 text-xs ${
                           user.isBlocked
@@ -374,13 +369,13 @@ export default function UsersPage() {
                         {user.isBlocked ? 'Unblock' : 'Block'}
                       </button>
                       <button
-                        onClick={() => handleDelete(user.id)}
+                        onClick={() => handleDelete(user._id)}
                         className='inline-flex items-center px-2 py-1 border border-red-600 text-red-600 hover:bg-red-50 rounded-md transition-colors duration-150 text-xs'
                       >
                         <FaTrash className='h-3.5 w-3.5 mr-1' />
                         Delete
                       </button>
-                      {!user.isVerified && (
+                      {/* {!user.isVerified && (
                         <>
                           <button
                             onClick={() => handleGrantAccess(user.id, true)}
@@ -397,7 +392,7 @@ export default function UsersPage() {
                             Reject
                           </button>
                         </>
-                      )}
+                      )} */}
                       <button
                         onClick={(e) => {
                           e.preventDefault();
@@ -419,7 +414,7 @@ export default function UsersPage() {
         </div>
 
         {/* Pagination */}
-        <div className='px-6 py-4 bg-gray-50 border-t border-gray-200'>
+        {/* <div className='px-6 py-4 bg-gray-50 border-t border-gray-200'>
           <div className='flex items-center justify-between'>
             <p className='text-sm text-gray-700'>
               Page <span className='font-medium'>{page}</span> of{' '}
@@ -442,7 +437,7 @@ export default function UsersPage() {
               ))}
             </div>
           </div>
-        </div>
+        </div> */}
       </Card>
 
       {isAddUserModalOpen && (

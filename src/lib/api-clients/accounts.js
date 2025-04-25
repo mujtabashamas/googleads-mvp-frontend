@@ -56,7 +56,7 @@ export const addUser = async (username, email, password, firstName, lastName, ph
 
 export const blockUser = async (userId, isBlocked) => {
   try {
-    const response = await privateAxios.patch(`/admin/users/${userId}/ block`, { isBlocked });
+    const response = await privateAxios.patch(`/admin/users/${userId}/block`, { isBlocked });
 
     return response.data;
   } catch (error) {

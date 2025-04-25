@@ -20,7 +20,6 @@ export function EditUserModal({ user, onClose, onSave }) {
     trialUser: user.trialUser || false,
     isSubscribed: user.isSubscribed || false,
     package: user.package || null,
-    trialEndDate: user.trialEndDate ? new Date(user.trialEndDate).toISOString().split('T')[0] : ''
   });
 
   const handleChange = (e) => {
@@ -63,7 +62,7 @@ export function EditUserModal({ user, onClose, onSave }) {
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 />
               </div>
               <div>
@@ -73,7 +72,7 @@ export function EditUserModal({ user, onClose, onSave }) {
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 />
               </div>
               <div>
@@ -83,7 +82,7 @@ export function EditUserModal({ user, onClose, onSave }) {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 />
               </div>
               <div>
@@ -93,14 +92,14 @@ export function EditUserModal({ user, onClose, onSave }) {
                   name="phone"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 />
               </div>
             </div>
           </div>
 
           {/* Company Information Section */}
-          <div className="space-y-4 pt-4 border-t">
+          {/* <div className="space-y-4 pt-4 border-t">
             <h3 className="text-lg font-medium text-gray-900">Company Information</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -110,7 +109,7 @@ export function EditUserModal({ user, onClose, onSave }) {
                   name="companyName"
                   value={formData.companyName}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 />
               </div>
               <div>
@@ -120,11 +119,11 @@ export function EditUserModal({ user, onClose, onSave }) {
                   name="taxNumber"
                   value={formData.taxNumber}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 />
               </div>
             </div>
-          </div>
+          </div> */}
 
           {/* Address Section */}
           <div className="space-y-4 pt-4 border-t">
@@ -137,7 +136,7 @@ export function EditUserModal({ user, onClose, onSave }) {
                   name="city"
                   value={formData.city}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 />
               </div>
               <div>
@@ -147,7 +146,7 @@ export function EditUserModal({ user, onClose, onSave }) {
                   name="country"
                   value={formData.country}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 />
               </div>
               <div>
@@ -157,7 +156,7 @@ export function EditUserModal({ user, onClose, onSave }) {
                   name="zipcode"
                   value={formData.zipcode}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 />
               </div>
             </div>
@@ -168,7 +167,7 @@ export function EditUserModal({ user, onClose, onSave }) {
                 value={formData.address}
                 onChange={handleChange}
                 rows={2}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
               />
             </div>
           </div>
@@ -183,7 +182,7 @@ export function EditUserModal({ user, onClose, onSave }) {
                   name="role"
                   value={formData.role}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 >
                   <option value="user">User</option>
                   <option value="admin">Admin</option>
@@ -197,10 +196,10 @@ export function EditUserModal({ user, onClose, onSave }) {
                   value={formData.remainingCredits}
                   onChange={handleChange}
                   min="0"
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-500"
                 />
               </div>
-              <div className="col-span-2">
+              {/* <div className="col-span-2">
                 <div className="flex items-center space-x-3">
                   <input
                     type="checkbox"
@@ -217,12 +216,12 @@ export function EditUserModal({ user, onClose, onSave }) {
                 <p className="mt-1 text-sm text-gray-500">
                   Toggle this to verify or unverify the user's account
                 </p>
-              </div>
+              </div> */}
             </div>
           </div>
 
           {/* Status Summary */}
-          <div className="pt-4 border-t">
+          {/* <div className="pt-4 border-t">
             <div className="bg-gray-50 p-4 rounded-md">
               <h4 className="text-sm font-medium text-gray-900 mb-2">Account Status Summary</h4>
               <div className="grid grid-cols-2 gap-4 text-sm">
@@ -242,9 +241,9 @@ export function EditUserModal({ user, onClose, onSave }) {
                 </div>
               </div>
             </div>
-          </div>
+          </div> */}
 
-          <div className="mb-4">
+          {/* <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Trial Status
             </label>
@@ -262,7 +261,7 @@ export function EditUserModal({ user, onClose, onSave }) {
                 <span className="text-gray-500">Not a trial user</span>
               )}
             </div>
-          </div>
+          </div> */}
 
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-2">
