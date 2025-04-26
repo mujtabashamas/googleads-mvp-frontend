@@ -17,10 +17,9 @@ import {
 export default function AnalyticsPage() {
   const [analytics, setAnalytics] = useState(null);
   const [metrics, setMetrics] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const router = useRouter();
+  const [loading, setLoading] = useState(true);
+
   const { user } = useAuth();
-  // console.log('analytics', analytics);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -28,10 +27,10 @@ export default function AnalyticsPage() {
         setLoading(true);
         const [
           analyticsResponse,
-          ,metricsResponse
+          metricsResponse
         ] = await Promise.all([
           getAnalytics(),
-          getServerStats(),
+          getServerStats()
         ]);
 
         setAnalytics(analyticsResponse.data);
@@ -50,7 +49,6 @@ export default function AnalyticsPage() {
     const interval = setInterval(() => {
       getServerStats().then((resp) => {
         setMetrics(parsePrometheusMetrics(resp));
-        console.log('metrics', metrics);
       });
     }, 15000);
 
@@ -59,6 +57,7 @@ export default function AnalyticsPage() {
   }, [user]);
 
   const parsePrometheusMetrics = (rawMetrics) => {
+    if (!rawMetrics || typeof rawMetrics !== 'string') return {};
     const parsed = {};
     const lines = rawMetrics.split('\n');
 
@@ -132,6 +131,16 @@ export default function AnalyticsPage() {
             </h3>
             <p className='text-2xl sm:text-3xl font-semibold text-gray-800 mt-1 sm:mt-2'>
               {analytics?.users?.total}
+            </p>
+          </div>
+        </Card>
+        <Card className='hover:shadow-lg transition-shadow duration-200'>
+          <div className='p-4 sm:p-6 border-l-4 border-blue-400'>
+            <h3 className='text-gray-500 text-sm sm:text-base font-medium'>
+              Total Subscriptions
+            </h3>
+            <p className='text-2xl sm:text-3xl font-semibold text-gray-800 mt-1 sm:mt-2'>
+              {analytics?.subscriptions?.total}
             </p>
           </div>
         </Card>
@@ -290,7 +299,7 @@ export default function AnalyticsPage() {
               <FaGlobe className='text-blue-600 text-xl' />
             </div>
             <div className='space-y-2'>
-              {/* {Object.entries(parseHttpMetrics(metrics)).map(
+              {metrics && Object.entries(parseHttpMetrics(metrics)).map(
                 ([route, data]) => (
                   <div key={route} className='border-b pb-2'>
                     <p className='text-sm font-medium text-gray-600'>{route}</p>
@@ -298,20 +307,20 @@ export default function AnalyticsPage() {
                       <span className='text-sm text-gray-500'>
                         Total Requests:
                       </span>
-                      <span className='font-semibold'>{data.total}</span>
+                      <span className='font-semibold text-blue-600'>{data.total}</span>
                     </div>
-                    {Object.entries(data.methods).map(([method, count]) => (
+                    {Object.entries(data.methods).map(([method, status]) => (
                       <div
                         key={method}
                         className='flex justify-between items-center'
                       >
-                        <span className='text-xs text-gray-500'>{method}:</span>
-                        <span className='text-sm'>{count}</span>
+                        <span className='text-xs text-gray-500'>Method:</span>
+                        <span className='text-sm text-blue-600'>{method}</span>
                       </div>
                     ))}
                   </div>
                 )
-              )} */}
+              )}
             </div>
           </div>
         </Card>
@@ -329,7 +338,7 @@ export default function AnalyticsPage() {
                 <p className='text-sm text-gray-500'>Major GC Duration</p>
                 <p className='text-lg font-semibold text-gray-600'>
                   {formatSeconds(
-                    metrics?.nodejs_gc_duration_seconds_sum?.kind === 'major' ||
+                    metrics?.['nodejs_gc_duration_seconds_sum{kind="major"}'] ||
                       0
                   )}
                 </p>
@@ -338,7 +347,7 @@ export default function AnalyticsPage() {
                 <p className='text-sm text-gray-500'>Minor GC Duration</p>
                 <p className='text-lg font-semibold text-gray-600'>
                   {formatSeconds(
-                    metrics?.nodejs_gc_duration_seconds_sum?.kind === 'minor' ||
+                    metrics?.['nodejs_gc_duration_seconds_sum{kind="minor"}'] ||
                       0
                   )}
                 </p>
@@ -347,8 +356,8 @@ export default function AnalyticsPage() {
                 <p className='text-sm text-gray-500'>Incremental GC Duration</p>
                 <p className='text-lg font-semibold text-gray-600'>
                   {formatSeconds(
-                    metrics?.nodejs_gc_duration_seconds_sum?.kind ===
-                      'incremental' || 0
+                    metrics?.['nodejs_gc_duration_seconds_sum{kind="incremental"}'] ||
+                      0
                   )}
                 </p>
               </div>
@@ -365,32 +374,34 @@ export default function AnalyticsPage() {
               <FaServer className='text-blue-600 text-xl' />
             </div>
             <div className='space-y-2'>
-              {/* {Object.entries(metrics)
+              {metrics && Object.entries(metrics)
                 .filter(([key]) =>
                   key.startsWith('http_request_duration_seconds_sum')
                 )
                 .map(([key, value]) => {
-                  const matches = key.match(/route="([^"]+)",method="([^"]+)"/);
+                  // Updated regex to also capture status
+                  const matches = key.match(/route="([^"]+)",method="([^"]+)",status="([^"]+)"/);
                   if (matches) {
-                    const [_, route, method] = matches;
+                    const [_, route, method, status] = matches;
                     return (
-                      <div key={`${route}-${method}`} className='border-b pb-2'>
+                      <div key={`${route}-${method}-${status}`} className='border-b pb-2'>
                         <p className='text-sm font-medium text-gray-600'>
-                          {route}
+                          Route: <span className='font-semibold text-blue-500'>{route}</span>
                         </p>
                         <div className='flex justify-between items-center'>
-                          <span className='text-sm text-gray-500'>
-                            {method}:
-                          </span>
-                          <span className='font-semibold'>
-                            {formatSeconds(value)}
-                          </span>
+                          <span className='text-sm text-gray-500'>Method:</span>
+                          <span className='font-semibold text-xs text-blue-500'>{method}</span>
+                        </div>
+                        
+                        <div className='flex justify-between items-center'>
+                          <span className='text-sm text-gray-500'>Duration:</span>
+                          <span className='font-semibold text-sm text-blue-500'>{formatSeconds(value)}</span>
                         </div>
                       </div>
                     );
                   }
                   return null;
-                })} */}
+                })}
             </div>
           </div>
         </Card>
@@ -404,14 +415,14 @@ export default function AnalyticsPage() {
               Recent Users
             </h3>
             <div className='space-y-4'>
-              {analytics?.recentActivity?.users.map((user) => (
+              {analytics?.users?.recent.map((user) => (
                 <div
                   key={user._id}
                   className='flex items-center justify-between p-3 hover:bg-blue-50 rounded-lg transition-colors duration-200 border-b border-gray-200'
                 >
                   <div className='truncate'>
-                    <p className='font-medium text-gray-800'>{`${user.firstName} ${user.lastName}`}</p>
-                    <p className='text-sm text-gray-500'>{user.email}</p>
+                    <p className='font-medium text-gray-800'>{`${user.user?.firstName} ${user.user?.lastName}`}</p>
+                    <p className='text-sm text-gray-500'>{user.user?.email}</p>
                   </div>
                   <span className='text-xs sm:text-sm text-blue-600 bg-blue-50 px-3 py-1 rounded-full'>
                     {new Date(user.createdAt).toLocaleDateString()}
@@ -428,14 +439,14 @@ export default function AnalyticsPage() {
               Recent Subscriptions
             </h3>
             <div className='space-y-4'>
-              {analytics?.recentActivity?.subscriptions.map((sub) => (
+              {analytics?.subscriptions?.recent.map((sub) => (
                 <div
                   key={sub._id}
                   className='flex items-center justify-between p-3 hover:bg-blue-50 rounded-lg transition-colors duration-200 border-b border-gray-200'
                 >
                   <div className='truncate'>
-                    <p className='font-medium text-gray-800'>{`${sub.userId.firstName} ${sub.userId.lastName}`}</p>
-                    <p className='text-sm text-gray-500'>{sub.userId.email}</p>
+                    <p className='font-medium text-gray-800'>{`${sub.user?.firstName} ${sub.user?.lastName}`}</p>
+                    <p className='text-sm text-gray-500'>{sub.user?.email}</p>
                   </div>
                   <span className='text-xs sm:text-sm text-blue-600 bg-blue-50 px-3 py-1 rounded-full'>
                     {new Date(sub.createdAt).toLocaleDateString()}

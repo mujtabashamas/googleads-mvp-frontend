@@ -34,9 +34,9 @@ export const getUsers = async () => {
   }
 }
 
-export const updateUser = async (userId, username, email, firstName, lastName, phone, address, city, country, image) => {
+export const updateUser = async (userData) => {
   try {
-    const response = await privateAxios.put('/admin/users', { userId, username, email, firstName, lastName, phone, address, city, country, image });
+    const response = await privateAxios.put('/admin/users', userData);
 
     return response.data;
   } catch (error) {
@@ -44,10 +44,9 @@ export const updateUser = async (userId, username, email, firstName, lastName, p
   }
 }
 
-export const addUser = async (username, email, password, firstName, lastName, phone, address, city, country) => {
+export const addUser = async (userData) => {
   try {
-    const response = await privateAxios.post('/admin/users', { username, email, password, firstName, lastName, phone, address, city, country });
-
+    const response = await privateAxios.post('/admin/users', userData );
     return response.data;
   } catch (error) {
     return error?.response?.data || "Something went wrong";

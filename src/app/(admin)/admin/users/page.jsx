@@ -34,7 +34,7 @@ export default function UsersPage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalUsers, setTotalUsers] = useState(0);
-  const [paymentAdded,  setPaymentAdded] = useState(0);
+  const [paymentAdded, setPaymentAdded] = useState(0);
   const [subscribed, setSubscribed] = useState(0);
   const router = useRouter();
   const { user } = useAuth();
@@ -74,7 +74,7 @@ export default function UsersPage() {
       setUsers(response.data);
       setTotalPages(response.data.pages);
       setTotalUsers(response.data.length);
-      setPaymentAdded(response.data.filter(u => u.paymentAdded).length);
+      setPaymentAdded(response.data.filter(u => u.isPaymentMethodAdded).length);
       // get the length of subscribed users from data array
       setSubscribed(response.data.filter(u => u.subscribed).length);
     } catch (error) {
@@ -127,7 +127,7 @@ export default function UsersPage() {
   const handleSaveEdit = async (updatedData) => {
     try {
       // Update user with updated data and include id in updated data
-      await updateUser({ ...updatedData, id: editingUser._id });
+      await updateUser({ ...updatedData, userId: editingUser._id });
       toast.success('User updated successfully');
       setEditingUser(null);
       fetchUsers();
@@ -139,7 +139,7 @@ export default function UsersPage() {
 
   const handleAddUser = async (userData) => {
     try {
-      await addUser(userData.username, userData.email, userData.password, userData.firstName, userData.lastName, userData.phone, userData.address, userData.city, userData.country);
+      await addUser(userData);
       toast.success('User created successfully');
       setIsAddUserModalOpen(false);
       fetchUsers();
@@ -186,7 +186,7 @@ export default function UsersPage() {
   if (loading) {
     return (
       <div className='flex items-center justify-center min-h-screen'>
-        <div className='animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600'></div>
+        <div className='animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600'></div>
       </div>
     );
   }
@@ -209,7 +209,7 @@ export default function UsersPage() {
         </Card>
         <Card className='p-6'>
           <div className='text-sm text-gray-500'>Payment Added Users</div>
-          <div className='text-2xl font-bold text-purple-600 mt-2'>
+          <div className='text-2xl font-bold text-blue-600 mt-2'>
             {paymentAdded}
           </div>
         </Card>
@@ -225,12 +225,12 @@ export default function UsersPage() {
               placeholder='Search users...'
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className='w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500'
+              className='w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
             />
           </div>
           <button
             onClick={() => setIsAddUserModalOpen(true)}
-            className='inline-flex items-center px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors duration-150'
+            className='inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-150'
           >
             <FaUserPlus className='h-4 w-4 mr-2' />
             Add User
@@ -272,8 +272,8 @@ export default function UsersPage() {
                 >
                   <td className='px-6 py-4 whitespace-nowrap'>
                     <div className='flex items-center'>
-                      <div className='flex-shrink-0 h-10 w-10 bg-purple-100 rounded-full flex items-center justify-center'>
-                        <span className='text-purple-700 font-medium text-sm'>
+                      <div className='flex-shrink-0 h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center'>
+                        <span className='text-blue-700 font-medium text-sm'>
                           {user.firstName?.[0]}
                           {user.lastName?.[0]}
                         </span>
@@ -350,7 +350,7 @@ export default function UsersPage() {
                     <div className='flex items-center space-x-2'>
                       <button
                         onClick={() => handleEdit(user)}
-                        className='inline-flex items-center px-2 py-1 border border-purple-600 text-purple-600 hover:bg-purple-50 rounded-md transition-colors duration-150 text-xs'
+                        className='inline-flex items-center px-2 py-1 border border-blue-600 text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-150 text-xs'
                       >
                         <FaEdit className='h-3.5 w-3.5 mr-1' />
                         Edit
@@ -428,8 +428,8 @@ export default function UsersPage() {
                   className={`px-3 py-1 text-sm font-medium rounded-md transition-colors duration-150
                     ${
                       page === i + 1
-                        ? 'bg-purple-600 text-white'
-                        : 'text-gray-700 hover:bg-purple-50'
+                        ? 'bg-blue-600 text-white'
+                        : 'text-gray-700 hover:bg-blue-50'
                     }`}
                 >
                   {i + 1}
@@ -469,7 +469,7 @@ export default function UsersPage() {
                 id='newPassword'
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500'
+                className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'
                 placeholder='Enter new password'
                 minLength='6'
               />
