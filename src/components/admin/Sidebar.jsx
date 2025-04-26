@@ -84,11 +84,6 @@ const navigation = [
     ],
   },
   {
-    name: 'Newsletter',
-    href: '/admin/newsletter',
-    icon: <FaNewspaper />,
-  },
-  {
     name: 'Support',
     href: '/admin/support',
     icon: (

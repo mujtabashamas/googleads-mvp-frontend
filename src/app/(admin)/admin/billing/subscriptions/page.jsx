@@ -15,6 +15,7 @@ export default function SubscriptionsPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
+  console.log(subscriptions);
 
   const router = useRouter();
   const { user } = useAuth();
@@ -89,7 +90,7 @@ export default function SubscriptionsPage() {
         </Card>
         <Card className="p-6">
           <div className="text-sm text-gray-500">Monthly Revenue</div>
-          <div className="text-2xl font-bold text-purple-600 mt-2">
+          <div className="text-2xl font-bold text-blue-600 mt-2">
             {formatCurrency(totalRevenue)}
           </div>
         </Card>
@@ -111,7 +112,7 @@ export default function SubscriptionsPage() {
               placeholder="Search subscriptions..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-600"
             />
           </div>
           <div className="flex items-center space-x-2">
@@ -119,7 +120,7 @@ export default function SubscriptionsPage() {
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              className="border border-gray-200 rounded-lg px-3 py-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+              className="border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-600"
             >
               <option value="all">All Status</option>
               <option value="active">Active</option>
@@ -152,9 +153,6 @@ export default function SubscriptionsPage() {
                 <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Period
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Payment Method
-                </th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -162,17 +160,17 @@ export default function SubscriptionsPage() {
                 <tr key={subscription._id} className="hover:bg-gray-50 transition-colors duration-150">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <div className="flex-shrink-0 h-10 w-10 bg-purple-100 rounded-full flex items-center justify-center">
-                        <span className="text-purple-700 font-medium text-sm">
+                      <div className="flex-shrink-0 h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center">
+                        <span className="text-blue-700 font-medium text-sm">
                           {subscription.user?.username?.[0].toUpperCase()}
                         </span>
                       </div>
                       <div className="ml-4">
                         <div className="text-sm font-medium text-gray-900">
-                          {subscription.user?.username || 'No name'}
+                          {subscription.user?.username || ' '}
                         </div>
                         <div className="text-sm text-gray-500">
-                          {subscription.user?.email || 'No email'}
+                          {subscription.user?.email || ' '}
                         </div>
                       </div>
                     </div>
@@ -205,7 +203,7 @@ export default function SubscriptionsPage() {
                     </div>
                     <div className="mt-1 h-1 w-full bg-gray-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-purple-500 rounded-full transition-all duration-300"
+                        className="h-full bg-blue-500 rounded-full transition-all duration-300"
                         style={{
                           width: `${((Date.now() / 1000 - subscription.currentPeriod?.start) /
                             (subscription.currentPeriod?.end - subscription.currentPeriod?.start)) * 100}%`
@@ -242,8 +240,8 @@ export default function SubscriptionsPage() {
                   onClick={() => setPage(i + 1)}
                   className={`px-3 py-1 text-sm font-medium rounded-md transition-colors duration-150
                     ${page === i + 1
-                      ? 'bg-purple-600 text-white'
-                      : 'text-gray-700 hover:bg-purple-50'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-gray-700 hover:bg-blue-50'
                     }`}
                 >
                   {i + 1}
