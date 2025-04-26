@@ -34,9 +34,13 @@ export default function LoginForm() {
         toast.error(responseData?.data?.error || 'Something went wrong');
         return;
       }
-
       toast.success(result?.message);
-      router.push('/dashboard');
+
+      if(result?.data?.user?.isAdmin) {
+        router.push('/admin');
+      } else {
+        router.push('/dashboard');
+      }
     } catch (error) {
       console.error('Login failed:', error);
     } finally {
