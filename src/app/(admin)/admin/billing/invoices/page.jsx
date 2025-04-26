@@ -20,11 +20,10 @@ export default function InvoicesPage() {
   const { user } = useAuth();
 
   useEffect(() => {
-    // if (user) {
+    if (user) {
       fetchInvoices();
-    // }
-  }, []);
-  // }, [user, page, search, filter]);
+    }
+   }, [user, page, search, filter]);
 
   const fetchInvoices = async () => {
     try {

@@ -42,9 +42,9 @@ export default function AnalyticsPage() {
       }
     };
 
-    // if (user) {
+    if (user) {
     fetchData();
-
+    }
     // Refresh metrics every 15 seconds
     const interval = setInterval(() => {
       getServerStats().then((resp) => {

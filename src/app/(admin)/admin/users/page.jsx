@@ -55,13 +55,12 @@ export default function UsersPage() {
   }, [search]);
 
   useEffect(() => {
-    // if (user) {
+    if (user) {
       if (!isResetPasswordModalOpen) {
         fetchUsers();
       }
-    
-  }, []); 
-  // }, [user, page, debouncedSearch]);
+    }
+  }, [user, page, debouncedSearch]);
 
   const fetchUsers = async () => {
     try {

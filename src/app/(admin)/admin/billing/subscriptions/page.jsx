@@ -21,12 +21,11 @@ export default function SubscriptionsPage() {
   const { user } = useAuth();
 
   useEffect(() => {
-    // if (user) {
+    if (user) {
       fetchSubscriptions();
-    // }
-  // }, [user, page, search, filter]);
-  }, []);
-
+    }
+  }, [user, page, search, filter]);
+  
   const fetchSubscriptions = async () => {
     try {
       setLoading(true);
