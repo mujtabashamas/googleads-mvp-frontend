@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 import { login } from '@/lib/api-clients/auth';
 import GoogleButton from '@/components/ui/GoogleButton';
 import InputField from '@/components/ui/InputField';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import Loading from '@/components/Loading';
 import { useAuth } from '@/context/AuthContext';
 
@@ -15,7 +15,7 @@ export default function LoginForm() {
   const [password, setPassword] = useState('');
   const router = useRouter();
   const [showVerificationModal, setShowVerificationModal] = useState(false);
-  const {setUser} = useAuth();
+  const { setUser } = useAuth();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -39,7 +39,7 @@ export default function LoginForm() {
       toast.success(result?.message);
       setUser(result?.data?.user);
 
-      if(result?.data?.user?.isAdmin) {
+      if (result?.data?.user?.isAdmin) {
         router.push('/admin');
       } else {
         router.push('/dashboard');

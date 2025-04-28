@@ -8,7 +8,7 @@ import {
 } from '@/lib/api-clients/billing';
 import { formatDate } from '@/lib/utils';
 import { Loading } from '@/components/ui/loading';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/context/AuthContext';
 import {

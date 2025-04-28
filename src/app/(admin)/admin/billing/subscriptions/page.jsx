@@ -40,8 +40,17 @@ export default function SubscriptionsPage() {
     }
   };
 
-  const formatDate = (timestamp) => {
-    return new Date(timestamp * 1000).toLocaleDateString('en-US', {
+  const formatDate = (value) => {
+    if (!value) return '-';
+    let date;
+    if (typeof value === 'number') {
+      // If 10 digits, treat as seconds
+      date = value.toString().length === 10 ? new Date(value * 1000) : new Date(value);
+    } else {
+      date = new Date(value);
+    }
+    if (isNaN(date.getTime())) return '-';
+    return date.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric'

@@ -10,7 +10,7 @@ import {
 } from '@/lib/api-clients/billing';
 import { formatDate } from '@/lib/utils';
 import { Loading } from '@/components/ui/loading';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import { useRouter } from 'next/navigation';
 import { CalendarIcon, ClockIcon, CheckCircleIcon, XCircleIcon, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';

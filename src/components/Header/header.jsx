@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { FaSearch, FaBars, FaTimes } from 'react-icons/fa';
 import SearchBar from '../ui/SearchBar';
-import { Button } from '../ui/button';
+import { Button } from '../ui/Button';
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);

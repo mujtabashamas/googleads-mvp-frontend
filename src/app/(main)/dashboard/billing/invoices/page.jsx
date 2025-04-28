@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import {
   Table,
   TableBody,
@@ -132,11 +132,10 @@ export default function InvoicesPage() {
                     </TableCell>
                     <TableCell className='px-6 py-4'>
                       <span
-                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${
-                          invoice.status === 'paid'
+                        className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${invoice.status === 'paid'
                             ? 'bg-blue-100 text-blue-800 '
                             : 'bg-yellow-100 text-yellow-800'
-                        }`}
+                          }`}
                       >
                         {invoice.status.charAt(0).toUpperCase() +
                           invoice.status.slice(1)}

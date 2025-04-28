@@ -2,10 +2,10 @@
 'use client';
 import React from 'react';
 
-export default function Button({
+export function Button({
   text = 'Button',
   type = 'button',
-  onClick = () => {},
+  onClick = () => { },
   className = '',
   children,
 }) {

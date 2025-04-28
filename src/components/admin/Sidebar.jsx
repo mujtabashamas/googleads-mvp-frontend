@@ -83,30 +83,35 @@ const navigation = [
       },
     ],
   },
-  {
-    name: 'Support',
-    href: '/admin/support',
-    icon: (
-      <svg
-        xmlns='http://www.w3.org/2000/svg'
-        fill='none'
-        viewBox='0 0 24 24'
-        strokeWidth={1.5}
-        stroke='currentColor'
-        className='w-5 h-5'
-      >
-        <path
-          strokeLinecap='round'
-          strokeLinejoin='round'
-          d='M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z'
-        />
-      </svg>
-    ),
-  },
+  // {
+  //   name: 'Support',
+  //   href: '/admin/support',
+  //   icon: (
+  //     <svg
+  //       xmlns='http://www.w3.org/2000/svg'
+  //       fill='none'
+  //       viewBox='0 0 24 24'
+  //       strokeWidth={1.5}
+  //       stroke='currentColor'
+  //       className='w-5 h-5'
+  //     >
+  //       <path
+  //         strokeLinecap='round'
+  //         strokeLinejoin='round'
+  //         d='M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z'
+  //       />
+  //     </svg>
+  //   ),
+  // },
 ];
 
 export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
   const pathname = usePathname();
+  const [openMenus, setOpenMenus] = useState({});
+
+  const toggleMenu = (name) => {
+    setOpenMenus((prev) => ({ ...prev, [name]: !prev[name] }));
+  };
 
   return (
     <>
@@ -120,52 +125,59 @@ export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
 
       {/* Sidebar */}
       <div
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white border-r transform transition-transform duration-200 ease-in-out ${
-          isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } sm:translate-x-0 sm:relative`}
+        className={`fixed inset-y-0 left-0 z-40 w-64 h-screen bg-white border-r shadow-xl flex flex-col transform transition-transform duration-200 ease-in-out ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          } sm:translate-x-0 sm:relative rounded-r-3xl'`}
       >
-        <div className='p-6 border-b'>
-          <h2 className='text-2xl font-bold text-center text-blue-500'>
+        <div className='p-6 border-b flex flex-col items-center'>
+          <h2 className='text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#00B388] via-[#0072CE] to-[#0057D9] tracking-tight'>
             Admin Panel
           </h2>
         </div>
 
-        <nav className='flex-1 p-4'>
-          <ul className='space-y-1'>
+        <nav className='flex-1 p-4 mt-2 overflow-y-auto'>
+          <ul className='space-y-2'>
             {navigation.map((item) => (
               <li key={item.name}>
                 {!item.children ? (
                   <Link
                     href={item.href}
-                    onClick={() => setIsSidebarOpen(false)} // Close sidebar on link click
-                    className={`flex items-center px-4 py-2 rounded-lg text-gray-600 ${
-                      pathname === item.href
-                        ? 'bg-gray-100'
-                        : 'hover:bg-gray-200'
-                    }`}
+                    onClick={() => setIsSidebarOpen(false)}
+                    className={`flex items-center gap-3 px-4 py-2 rounded-xl font-medium transition-all duration-150 group
+                      ${pathname === item.href ? 'bg-gradient-to-r from-[#00B388] to-[#0072CE] text-white shadow border-l-4 border-[#0057D9]' : 'text-gray-700 hover:bg-[#F1F8FF] hover:text-[#0072CE]'}
+                    `}
                   >
-                    <span className='mr-3'>{item.icon}</span>
+                    <span className={`transition-transform duration-200 ${pathname === item.href ? 'scale-110 text-white' : 'group-hover:text-[#00B388]'}`}>{item.icon}</span>
                     <span>{item.name}</span>
                   </Link>
                 ) : (
                   <>
-                    <div className='flex items-center px-4 py-2 text-gray-600 '>
-                      <span className='mr-3 text-gray-600 '>{item.icon}</span>
-                      {item.name}
-                    </div>
-                    <ul className='ml-8 space-y-1 border-l'>
+                    <button
+                      type='button'
+                      className={`flex items-center w-full gap-3 px-4 py-2 rounded-xl font-medium transition-all duration-150 focus:outline-none group
+                        ${pathname.startsWith(item.href) ? 'bg-gradient-to-r from-[#00B388] to-[#0072CE] text-white shadow border-l-4 border-[#0057D9]' : 'text-gray-700 hover:bg-[#F1F8FF] hover:text-[#0072CE]'}
+                      `}
+                      onClick={() => toggleMenu(item.name)}
+                    >
+                      <span className={`transition-transform duration-200 ${pathname.startsWith(item.href) ? 'scale-110 text-white' : 'group-hover:text-[#00B388]'}`}>{item.icon}</span>
+                      <span>{item.name}</span>
+                      <svg className={`ml-auto w-4 h-4 transition-transform duration-200 ${openMenus[item.name] ? 'rotate-90' : ''} ${pathname.startsWith(item.href) ? 'text-white' : 'text-[#0072CE] group-hover:text-[#00B388]'}`} fill='none' stroke='currentColor' strokeWidth='2' viewBox='0 0 24 24'>
+                        <path strokeLinecap='round' strokeLinejoin='round' d='M9 5l7 7-7 7' />
+                      </svg>
+                    </button>
+                    {/* Submenu */}
+                    <ul className={`ml-4 mt-1 space-y-1 border-l-2 border-[#00B388] transition-all duration-200 overflow-hidden ${openMenus[item.name] ? 'max-h-40' : 'max-h-0'} bg-[#F1F8FF] rounded-lg shadow-inner`}
+                      style={{ transition: 'max-height 0.3s', maxHeight: openMenus[item.name] ? '160px' : '0px' }}
+                    >
                       {item.children.map((child) => (
                         <li key={child.name}>
                           <Link
                             href={child.href}
-                            onClick={() => setIsSidebarOpen(false)} // Close sidebar on link click
-                            className={`flex items-center px-4 py-2 rounded-lg text-gray-600 ${
-                              pathname === child.href
-                                ? 'bg-gray-100'
-                                : 'hover:bg-gray-200'
-                            }`}
+                            onClick={() => setIsSidebarOpen(false)}
+                            className={`flex items-center gap-3 px-4 py-2 rounded-lg font-normal transition-all duration-150 group
+                              ${pathname === child.href ? 'bg-gradient-to-r from-[#0072CE] to-[#00B388] text-white border-l-4 border-[#0057D9]' : 'text-gray-700 hover:bg-[#E6F5F1] hover:text-[#00B388]'}
+                            `}
                           >
-                            <span className='mr-3'>{child.icon}</span>
+                            <span className={`transition-transform duration-200 ${pathname === child.href ? 'scale-110 text-white' : 'group-hover:text-[#0057D9]'}`}>{child.icon}</span>
                             <span>{child.name}</span>
                           </Link>
                         </li>
@@ -177,13 +189,6 @@ export function Sidebar({ isSidebarOpen, setIsSidebarOpen }) {
             ))}
           </ul>
         </nav>
-
-        <div className='p-4 border-t'>
-          <div className='flex items-center space-x-2 text-sm'>
-            <div className='w-2 h-2 rounded-full bg-gray-500'></div>
-            <span className='text-gray-500'>Admin Console v1.0</span>
-          </div>
-        </div>
       </div>
     </>
   );

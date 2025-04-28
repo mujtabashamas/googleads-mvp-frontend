@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { register } from '@/lib/api-clients/auth';
 import InputField from '@/components/ui/InputField';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/Button';
 import toast from 'react-hot-toast';
 import { useAuth } from '@/context/AuthContext';
 import Loading from '@/components/Loading';

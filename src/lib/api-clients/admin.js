@@ -192,3 +192,31 @@ export const getAnalytics = async () => {
   }
 
 }
+
+/**
+ * Get support requests
+ * @returns {Promise<{ data: Array, message: string, error: null | string }>}
+ */
+export const getSupportRequests = async () => {
+  try {
+    const response = await privateAxios.get('/admin/support-requests');
+    return response.data;
+  } catch (error) {
+    return error?.response?.data || "Something went wrong";
+  }
+};
+
+/**
+ * Update a support request
+ * @param {string} id - Support request ID
+ * @param {object} updateData - Data to update (e.g. status, response)
+ * @returns {Promise<{ data: object, message: string, error: null | string }>}
+ */
+export const updateSupportRequest = async (id, updateData) => {
+  try {
+    const response = await privateAxios.patch(`/admin/support-requests/${id}`, updateData);
+    return response.data;
+  } catch (error) {
+    return error?.response?.data || "Something went wrong";
+  }
+};

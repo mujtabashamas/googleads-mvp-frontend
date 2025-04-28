@@ -298,15 +298,13 @@ export default function AnalyticsPage() {
               </h3>
               <FaGlobe className='text-blue-600 text-xl' />
             </div>
-            <div className='space-y-2'>
-              {metrics && Object.entries(parseHttpMetrics(metrics)).map(
+            <div className='space-y-2 max-h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50 pr-2'>
+              {metrics && Object.entries(parseHttpMetrics(metrics)).slice(0, 5).map(
                 ([route, data]) => (
                   <div key={route} className='border-b pb-2'>
                     <p className='text-sm font-medium text-gray-600'>{route}</p>
                     <div className='flex justify-between items-center'>
-                      <span className='text-sm text-gray-500'>
-                        Total Requests:
-                      </span>
+                      <span className='text-sm text-gray-500'>Total Requests:</span>
                       <span className='font-semibold text-blue-600'>{data.total}</span>
                     </div>
                     {Object.entries(data.methods).map(([method, status]) => (
@@ -373,11 +371,12 @@ export default function AnalyticsPage() {
               </h3>
               <FaServer className='text-blue-600 text-xl' />
             </div>
-            <div className='space-y-2'>
+            <div className='space-y-2 max-h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50 pr-2'>
               {metrics && Object.entries(metrics)
                 .filter(([key]) =>
                   key.startsWith('http_request_duration_seconds_sum')
                 )
+                .slice(0, 5)
                 .map(([key, value]) => {
                   // Updated regex to also capture status
                   const matches = key.match(/route="([^"]+)",method="([^"]+)",status="([^"]+)"/);
@@ -392,7 +391,6 @@ export default function AnalyticsPage() {
                           <span className='text-sm text-gray-500'>Method:</span>
                           <span className='font-semibold text-xs text-blue-500'>{method}</span>
                         </div>
-                        
                         <div className='flex justify-between items-center'>
                           <span className='text-sm text-gray-500'>Duration:</span>
                           <span className='font-semibold text-sm text-blue-500'>{formatSeconds(value)}</span>
@@ -414,15 +412,15 @@ export default function AnalyticsPage() {
             <h3 className='text-base sm:text-lg font-semibold text-gray-800 text-gray-800 border-b border-gray-200 pb-2 mb-4'>
               Recent Users
             </h3>
-            <div className='space-y-4'>
-              {analytics?.users?.recent.map((user) => (
+            <div className='space-y-4 max-h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50 pr-2'>
+              {analytics?.users?.recent.slice(0, 5).map((user) => (
                 <div
                   key={user._id}
                   className='flex items-center justify-between p-3 hover:bg-blue-50 rounded-lg transition-colors duration-200 border-b border-gray-200'
                 >
                   <div className='truncate'>
-                    <p className='font-medium text-gray-800'>{`${user.user?.firstName} ${user.user?.lastName}`}</p>
-                    <p className='text-sm text-gray-500'>{user.user?.email}</p>
+                    <p className='font-medium text-gray-800'>{`${user.firstName || ''} ${user.lastName || ''}`.trim() || user.username || user.email}</p>
+                    <p className='text-sm text-gray-500'>{user.email || user.username}</p>
                   </div>
                   <span className='text-xs sm:text-sm text-blue-600 bg-blue-50 px-3 py-1 rounded-full'>
                     {new Date(user.createdAt).toLocaleDateString()}
@@ -438,19 +436,30 @@ export default function AnalyticsPage() {
             <h3 className='text-base sm:text-lg font-semibold text-gray-800 text-gray-800 border-b border-gray-200 pb-2 mb-4'>
               Recent Subscriptions
             </h3>
-            <div className='space-y-4'>
-              {analytics?.subscriptions?.recent.map((sub) => (
+            <div className='space-y-4 max-h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50 pr-2'>
+              {analytics?.subscriptions?.recent.slice(0, 5).map((sub) => (
                 <div
                   key={sub._id}
-                  className='flex items-center justify-between p-3 hover:bg-blue-50 rounded-lg transition-colors duration-200 border-b border-gray-200'
+                  className='flex flex-col gap-1 p-3 hover:bg-blue-50 rounded-lg transition-colors duration-200 border-b border-gray-200'
                 >
-                  <div className='truncate'>
-                    <p className='font-medium text-gray-800'>{`${sub.user?.firstName} ${sub.user?.lastName}`}</p>
-                    <p className='text-sm text-gray-500'>{sub.user?.email}</p>
+                  <div className='flex items-center justify-between'>
+                    <div className='truncate'>
+                      <p className='font-medium text-gray-800'>{sub.user?.name || sub.user?.username || sub.user?.email}</p>
+                      <p className='text-sm text-gray-500'>{sub.user?.email || sub.user?.username}</p>
+                    </div>
+                    <span className='text-xs sm:text-sm text-blue-600 bg-blue-50 px-3 py-1 rounded-full'>
+                      {new Date(sub.createdAt).toLocaleDateString()}
+                    </span>
                   </div>
-                  <span className='text-xs sm:text-sm text-blue-600 bg-blue-50 px-3 py-1 rounded-full'>
-                    {new Date(sub.createdAt).toLocaleDateString()}
-                  </span>
+                  <div className='grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mt-1 text-xs text-gray-700'>
+                    <div><span className='font-semibold'>Plan:</span> {sub.plan?.name || '-'} ({sub.plan?.amount} {sub.plan?.currency?.toUpperCase()})</div>
+                    <div><span className='font-semibold'>Status:</span> {sub.status}</div>
+                    <div><span className='font-semibold'>Current Period:</span> {sub.currentPeriod ? `${new Date(sub.currentPeriod.start).toLocaleDateString()} - ${new Date(sub.currentPeriod.end).toLocaleDateString()}` : '-'}</div>
+                    <div><span className='font-semibold'>Cancel at Period End:</span> {sub.cancelAtPeriodEnd ? 'Yes' : 'No'}</div>
+                    {sub.canceledAt && (
+                      <div><span className='font-semibold'>Canceled At:</span> {new Date(sub.canceledAt).toLocaleDateString()}</div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

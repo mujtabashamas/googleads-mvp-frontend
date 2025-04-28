@@ -1,43 +1,76 @@
 'use client';
-import { useState } from 'react';
-import { FaSearch, FaBars, FaTimes } from 'react-icons/fa';
+import { useState, useEffect } from 'react';
+import { FaUserCircle, FaChevronDown, FaSearch } from 'react-icons/fa';
 import SearchBar from '../ui/SearchBar';
-import { Button } from '../ui/button';
+import { useAuth } from '@/context/AuthContext';
+import { useRouter } from 'next/navigation';
+
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const router = useRouter();
+  const { user, checkToken } = useAuth();
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    checkToken();
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      const response = await fetch('/api/logout', {
+        method: 'POST',
+        credentials: 'include',
+      });
+
+      if (response.ok) {
+        router.push('/login');
+      }
+    } catch (error) {
+      console.error('Logout failed:', error);
+    }
+    setDropdownOpen(false);
+  };
 
   return (
-    <header className='bg-gray-50 shadow-sm relative '>
-      {/* bg-blue-600 */}
-      <div className='container mx-auto flex items-center justify-between px-6 py-4'>
+    <header className='bg-white border-b border-gray-200 w-full py-2'>
+      <div className='flex items-center justify-between p-2'>
         {/* Left: Logo */}
-        <div className='flex items-center gap-2'>
+        <div className='pl-2'>
           <img
-            nitro-lazy-src='https://example.com/image.png'
-            decoding='async'
-            nitro-lazy-empty=''
-            id='MTU2OjIwOQ==-1'
             src='https://example.com/image.png'
-            className='h-10 w-36 sm:w-64 sm:h-10'
+            alt='Acme Ads Logo'
+            className='h-10 w-36 sm:w-48'
           />
         </div>
 
-        {/* Center: Navigation (Desktop) */}
-        <nav className='hidden lg:flex space-x-6'>
-          {[].map((item, index) => (
-            <a
-              key={index}
-              href='#'
-              className='relative text-gray-700 hover:text-blue-700 transition group'
-            >
-              {item}
-              <span className='absolute left-0 bottom-[-2px] h-[2px] w-0 bg-blue-500 transition-all duration-300 ease-in-out group-hover:w-full'></span>
-            </a>
-          ))}
-        </nav>
+        {/* Right: User Profile & Logout */}
+        <div className='relative inline-block text-left'>
+          <button
+            onClick={() => setDropdownOpen(!dropdownOpen)}
+            className='flex items-center text-gray-700 hover:bg-gray-50 px-3 py-2 rounded-md transition-all'
+          >
+            <FaUserCircle size={24} className='text-gray-500' />
+            <span className='ml-2 text-sm font-medium'>
+              {user?.name || user?.email}
+            </span>
+            <FaChevronDown className='ml-1 text-gray-500' size={12} />
+          </button>
 
-        {/* Right: Desktop Search & CTA */}
+          {dropdownOpen && (
+            <div className='absolute right-0 mt-2 w-56 rounded-lg bg-white shadow-xl border border-gray-100 z-50'>
+              <div className='py-2'>
+                <div className='px-4 py-2 text-xs font-medium text-gray-600 border-b border-gray-100'>
+                  {user?.email}
+                </div>
+                <button
+                  onClick={handleLogout}
+                  className='block w-full text-left px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all'
+                >
+                  Sign out
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );
