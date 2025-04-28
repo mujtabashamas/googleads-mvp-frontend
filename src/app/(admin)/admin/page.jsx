@@ -124,161 +124,109 @@ export default function AnalyticsPage() {
 
       {/* Business Analytics */}
       <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
-        <Card className='hover:shadow-lg transition-shadow duration-200'>
-          <div className='p-4 sm:p-6 border-l-4 border-blue-500'>
-            <h3 className='text-gray-500 text-sm sm:text-base font-medium'>
-              Total Users
-            </h3>
-            <p className='text-2xl sm:text-3xl font-semibold text-gray-800 mt-1 sm:mt-2'>
-              {analytics?.users?.total}
-            </p>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-200'>
+          <div className='p-4 sm:p-6 border-l-4 border-[#00B388]'>
+            <h3 className='text-[#0072CE] text-sm sm:text-base font-semibold'>Total Users</h3>
+            <p className='text-2xl sm:text-3xl font-bold text-gray-800 mt-1 sm:mt-2'>{analytics?.users?.total}</p>
           </div>
         </Card>
-        <Card className='hover:shadow-lg transition-shadow duration-200'>
-          <div className='p-4 sm:p-6 border-l-4 border-blue-400'>
-            <h3 className='text-gray-500 text-sm sm:text-base font-medium'>
-              Total Subscriptions
-            </h3>
-            <p className='text-2xl sm:text-3xl font-semibold text-gray-800 mt-1 sm:mt-2'>
-              {analytics?.subscriptions?.total}
-            </p>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-200'>
+          <div className='p-4 sm:p-6 border-l-4 border-[#0072CE]'>
+            <h3 className='text-[#00B388] text-sm sm:text-base font-semibold'>Total Subscriptions</h3>
+            <p className='text-2xl sm:text-3xl font-bold text-gray-800 mt-1 sm:mt-2'>{analytics?.subscriptions?.total}</p>
           </div>
         </Card>
-        <Card className='hover:shadow-lg transition-shadow duration-200'>
-          <div className='p-4 sm:p-6 border-l-4 border-blue-400'>
-            <h3 className='text-gray-500 text-sm sm:text-base font-medium'>
-              Active Subscriptions
-            </h3>
-            <p className='text-2xl sm:text-3xl font-semibold text-gray-800 mt-1 sm:mt-2'>
-              {analytics?.subscriptions?.active}
-            </p>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-200'>
+          <div className='p-4 sm:p-6 border-l-4 border-[#00B388]'>
+            <h3 className='text-[#0072CE] text-sm sm:text-base font-semibold'>Active Subscriptions</h3>
+            <p className='text-2xl sm:text-3xl font-bold text-gray-800 mt-1 sm:mt-2'>{analytics?.subscriptions?.active}</p>
           </div>
         </Card>
-        <Card className='hover:shadow-lg transition-shadow duration-200'>
-          <div className='p-4 sm:p-6 border-l-4 border-blue-300'>
-            <h3 className='text-gray-500 text-sm sm:text-base font-medium'>
-              Total Revenue
-            </h3>
-            <p className='text-2xl sm:text-3xl font-semibold text-gray-800 mt-1 sm:mt-2'>
-              ${analytics?.revenue?.total}
-            </p>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-200'>
+          <div className='p-4 sm:p-6 border-l-4 border-[#0057D9]'>
+            <h3 className='text-[#0072CE] text-sm sm:text-base font-semibold'>Total Revenue</h3>
+            <p className='text-2xl sm:text-3xl font-bold text-gray-800 mt-1 sm:mt-2'>${analytics?.revenue?.total}</p>
           </div>
         </Card>
-        {/* <Card className='hover:shadow-lg transition-shadow duration-200'>
-          <div className='p-4 sm:p-6 border-l-4 border-blue-200'>
-            <h3 className='text-gray-500 text-sm sm:text-base font-medium'>
-              Total Tasks
-            </h3>
-            <p className='text-2xl sm:text-3xl font-semibold text-gray-800 mt-1 sm:mt-2'>
-              {(analytics?.taskCount?.search || 0) +
-                (analytics?.taskCount?.resume || 0)}
-            </p>
-          </div>
-        </Card> */}
       </div>
 
       {/* System Metrics */}
-      <h2 className='text-lg sm:text-xl font-semibold text-gray-800 mt-2'>
-        System Metrics
-      </h2>
+      <h2 className='text-lg sm:text-xl font-semibold text-[#0072CE] mt-2'>System Metrics</h2>
       <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6'>
         {/* CPU Metrics */}
-        <Card>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>CPU Usage</h3>
-              {/* <FaCpu className='text-blue-600 text-xl' /> */}
+              <h3 className='text-base sm:text-lg font-semibold text-[#0072CE]'>CPU Usage</h3>
             </div>
             <div className='space-y-2'>
               <div>
                 <p className='text-sm text-gray-500'>System CPU Time</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {formatSeconds(
-                    metrics?.process_cpu_system_seconds_total || 0
-                  )}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{formatSeconds(metrics?.process_cpu_system_seconds_total || 0)}</p>
               </div>
               <div>
                 <p className='text-sm text-gray-500'>User CPU Time</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {formatSeconds(metrics?.process_cpu_user_seconds_total || 0)}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{formatSeconds(metrics?.process_cpu_user_seconds_total || 0)}</p>
               </div>
             </div>
           </div>
         </Card>
 
         {/* Memory Metrics */}
-        <Card>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>
-                Memory Usage
-              </h3>
-              <FaMemory className='text-blue-600 text-xl' />
+              <h3 className='text-base sm:text-lg font-semibold text-[#00B388]'>Memory Usage</h3>
+              <FaMemory className='text-[#0072CE] text-xl' />
             </div>
             <div className='space-y-2'>
               <div>
                 <p className='text-sm text-gray-500'>Heap Used</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {formatBytes(metrics?.nodejs_heap_size_used_bytes || 0)}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{formatBytes(metrics?.nodejs_heap_size_used_bytes || 0)}</p>
               </div>
               <div>
                 <p className='text-sm text-gray-500'>Resident Memory</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {formatBytes(metrics?.process_resident_memory_bytes || 0)}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{formatBytes(metrics?.process_resident_memory_bytes || 0)}</p>
               </div>
             </div>
           </div>
         </Card>
 
         {/* Event Loop Metrics */}
-        <Card>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>Event Loop</h3>
-              <FaServer className='text-blue-600 text-xl' />
+              <h3 className='text-base sm:text-lg font-semibold text-[#0057D9]'>Event Loop</h3>
+              <FaServer className='text-[#00B388] text-xl' />
             </div>
             <div className='space-y-2'>
               <div>
                 <p className='text-sm text-gray-500'>Lag (p90)</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {formatSeconds(
-                    metrics?.nodejs_eventloop_lag_p90_seconds || 0
-                  )}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{formatSeconds(metrics?.nodejs_eventloop_lag_p90_seconds || 0)}</p>
               </div>
               <div>
                 <p className='text-sm text-gray-500'>Active Resources</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {metrics?.nodejs_active_resources_total || 0}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{metrics?.nodejs_active_resources_total || 0}</p>
               </div>
             </div>
           </div>
         </Card>
 
         {/* Network Metrics */}
-        <Card>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>Network</h3>
-              <FaNetworkWired className='text-blue-600 text-xl' />
+              <h3 className='text-base sm:text-lg font-semibold text-[#0072CE]'>Network</h3>
+              <FaNetworkWired className='text-[#0057D9] text-xl' />
             </div>
             <div className='space-y-2'>
               <div>
                 <p className='text-sm text-gray-500'>Active Handles</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {metrics?.nodejs_active_handles_total || 0}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{metrics?.nodejs_active_handles_total || 0}</p>
               </div>
               <div>
                 <p className='text-sm text-gray-500'>Active Requests</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {metrics?.nodejs_active_requests_total || 0}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{metrics?.nodejs_active_requests_total || 0}</p>
               </div>
             </div>
           </div>
@@ -286,17 +234,13 @@ export default function AnalyticsPage() {
       </div>
 
       {/* HTTP Request Metrics */}
-      <h2 className='text-lg sm:text-xl font-semibold text-gray-800 mt-4'>
-        HTTP Request Metrics
-      </h2>
+      <h2 className='text-lg sm:text-xl font-semibold text-[#0072CE] mt-4'>HTTP Request Metrics</h2>
       <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
-        <Card>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>
-                Request Statistics
-              </h3>
-              <FaGlobe className='text-blue-600 text-xl' />
+              <h3 className='text-base sm:text-lg font-semibold text-[#0072CE]'>Request Statistics</h3>
+              <FaGlobe className='text-[#00B388] text-xl' />
             </div>
             <div className='space-y-2 max-h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50 pr-2'>
               {metrics && Object.entries(parseHttpMetrics(metrics)).slice(0, 5).map(
@@ -305,15 +249,12 @@ export default function AnalyticsPage() {
                     <p className='text-sm font-medium text-gray-600'>{route}</p>
                     <div className='flex justify-between items-center'>
                       <span className='text-sm text-gray-500'>Total Requests:</span>
-                      <span className='font-semibold text-blue-600'>{data.total}</span>
+                      <span className='font-semibold text-[#0072CE]'>{data.total}</span>
                     </div>
                     {Object.entries(data.methods).map(([method, status]) => (
-                      <div
-                        key={method}
-                        className='flex justify-between items-center'
-                      >
+                      <div key={method} className='flex justify-between items-center'>
                         <span className='text-xs text-gray-500'>Method:</span>
-                        <span className='text-sm text-blue-600'>{method}</span>
+                        <span className='text-sm text-[#00B388]'>{method}</span>
                       </div>
                     ))}
                   </div>
@@ -323,77 +264,53 @@ export default function AnalyticsPage() {
           </div>
         </Card>
 
-        <Card>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>
-                Garbage Collection
-              </h3>
-              <FaTrash className='text-blue-600 text-xl' />
+              <h3 className='text-base sm:text-lg font-semibold text-[#0057D9]'>Garbage Collection</h3>
+              <FaTrash className='text-[#00B388] text-xl' />
             </div>
             <div className='space-y-2'>
               <div>
                 <p className='text-sm text-gray-500'>Major GC Duration</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {formatSeconds(
-                    metrics?.['nodejs_gc_duration_seconds_sum{kind="major"}'] ||
-                      0
-                  )}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{formatSeconds(metrics?.['nodejs_gc_duration_seconds_sum{kind="major"}'] || 0)}</p>
               </div>
               <div>
                 <p className='text-sm text-gray-500'>Minor GC Duration</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {formatSeconds(
-                    metrics?.['nodejs_gc_duration_seconds_sum{kind="minor"}'] ||
-                      0
-                  )}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{formatSeconds(metrics?.['nodejs_gc_duration_seconds_sum{kind="minor"}'] || 0)}</p>
               </div>
               <div>
                 <p className='text-sm text-gray-500'>Incremental GC Duration</p>
-                <p className='text-lg font-semibold text-gray-600'>
-                  {formatSeconds(
-                    metrics?.['nodejs_gc_duration_seconds_sum{kind="incremental"}'] ||
-                      0
-                  )}
-                </p>
+                <p className='text-lg font-semibold text-gray-700'>{formatSeconds(metrics?.['nodejs_gc_duration_seconds_sum{kind="incremental"}'] || 0)}</p>
               </div>
             </div>
           </div>
         </Card>
 
-        <Card>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
             <div className='flex items-center justify-between mb-3'>
-              <h3 className='text-base sm:text-lg font-semibold text-gray-800'>
-                Request Durations
-              </h3>
-              <FaServer className='text-blue-600 text-xl' />
+              <h3 className='text-base sm:text-lg font-semibold text-[#00B388]'>Request Durations</h3>
+              <FaServer className='text-[#0072CE] text-xl' />
             </div>
             <div className='space-y-2 max-h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50 pr-2'>
               {metrics && Object.entries(metrics)
-                .filter(([key]) =>
-                  key.startsWith('http_request_duration_seconds_sum')
-                )
+                .filter(([key]) => key.startsWith('http_request_duration_seconds_sum'))
                 .slice(0, 5)
                 .map(([key, value]) => {
-                  // Updated regex to also capture status
                   const matches = key.match(/route="([^"]+)",method="([^"]+)",status="([^"]+)"/);
                   if (matches) {
                     const [_, route, method, status] = matches;
                     return (
                       <div key={`${route}-${method}-${status}`} className='border-b pb-2'>
-                        <p className='text-sm font-medium text-gray-600'>
-                          Route: <span className='font-semibold text-blue-500'>{route}</span>
-                        </p>
+                        <p className='text-sm font-medium text-gray-600'>Route: <span className='font-semibold text-[#0072CE]'>{route}</span></p>
                         <div className='flex justify-between items-center'>
                           <span className='text-sm text-gray-500'>Method:</span>
-                          <span className='font-semibold text-xs text-blue-500'>{method}</span>
+                          <span className='font-semibold text-xs text-[#00B388]'>{method}</span>
                         </div>
                         <div className='flex justify-between items-center'>
                           <span className='text-sm text-gray-500'>Duration:</span>
-                          <span className='font-semibold text-sm text-blue-500'>{formatSeconds(value)}</span>
+                          <span className='font-semibold text-sm text-[#0072CE]'>{formatSeconds(value)}</span>
                         </div>
                       </div>
                     );
@@ -407,49 +324,35 @@ export default function AnalyticsPage() {
 
       {/* User Activity */}
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4'>
-        <Card className='hover:shadow-lg transition-shadow duration-200'>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
-            <h3 className='text-base sm:text-lg font-semibold text-gray-800 text-gray-800 border-b border-gray-200 pb-2 mb-4'>
-              Recent Users
-            </h3>
+            <h3 className='text-base sm:text-lg font-semibold text-[#0072CE] border-b border-[#E6F5F1] pb-2 mb-4'>Recent Users</h3>
             <div className='space-y-4 max-h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50 pr-2'>
               {analytics?.users?.recent.slice(0, 5).map((user) => (
-                <div
-                  key={user._id}
-                  className='flex items-center justify-between p-3 hover:bg-blue-50 rounded-lg transition-colors duration-200 border-b border-gray-200'
-                >
+                <div key={user._id} className='flex items-center justify-between p-3 hover:bg-[#F1F8FF] rounded-lg transition-colors duration-200 border-b border-[#E6F5F1]'>
                   <div className='truncate'>
                     <p className='font-medium text-gray-800'>{`${user.firstName || ''} ${user.lastName || ''}`.trim() || user.username || user.email}</p>
                     <p className='text-sm text-gray-500'>{user.email || user.username}</p>
                   </div>
-                  <span className='text-xs sm:text-sm text-blue-600 bg-blue-50 px-3 py-1 rounded-full'>
-                    {new Date(user.createdAt).toLocaleDateString()}
-                  </span>
+                  <span className='text-xs sm:text-sm text-[#0072CE] bg-[#F1F8FF] px-3 py-1 rounded-full'>{new Date(user.createdAt).toLocaleDateString()}</span>
                 </div>
               ))}
             </div>
           </div>
         </Card>
 
-        <Card className='hover:shadow-lg transition-shadow duration-200'>
+        <Card className='bg-white border border-[#E6F5F1] rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-200'>
           <div className='p-4 sm:p-6'>
-            <h3 className='text-base sm:text-lg font-semibold text-gray-800 text-gray-800 border-b border-gray-200 pb-2 mb-4'>
-              Recent Subscriptions
-            </h3>
+            <h3 className='text-base sm:text-lg font-semibold text-[#00B388] border-b border-[#E6F5F1] pb-2 mb-4'>Recent Subscriptions</h3>
             <div className='space-y-4 max-h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-blue-200 scrollbar-track-blue-50 pr-2'>
               {analytics?.subscriptions?.recent.slice(0, 5).map((sub) => (
-                <div
-                  key={sub._id}
-                  className='flex flex-col gap-1 p-3 hover:bg-blue-50 rounded-lg transition-colors duration-200 border-b border-gray-200'
-                >
+                <div key={sub._id} className='flex flex-col gap-1 p-3 hover:bg-[#E6F5F1] rounded-lg transition-colors duration-200 border-b border-[#E6F5F1]'>
                   <div className='flex items-center justify-between'>
                     <div className='truncate'>
                       <p className='font-medium text-gray-800'>{sub.user?.name || sub.user?.username || sub.user?.email}</p>
                       <p className='text-sm text-gray-500'>{sub.user?.email || sub.user?.username}</p>
                     </div>
-                    <span className='text-xs sm:text-sm text-blue-600 bg-blue-50 px-3 py-1 rounded-full'>
-                      {new Date(sub.createdAt).toLocaleDateString()}
-                    </span>
+                    <span className='text-xs sm:text-sm text-[#00B388] bg-[#E6F5F1] px-3 py-1 rounded-full'>{new Date(sub.createdAt).toLocaleDateString()}</span>
                   </div>
                   <div className='grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mt-1 text-xs text-gray-700'>
                     <div><span className='font-semibold'>Plan:</span> {sub.plan?.name || '-'} ({sub.plan?.amount} {sub.plan?.currency?.toUpperCase()})</div>

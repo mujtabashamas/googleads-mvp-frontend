@@ -66,11 +66,11 @@ export default function SubscriptionsPage() {
 
   const getStatusBadgeClass = (status) => {
     const classes = {
-      active: 'bg-green-100 text-green-800 border border-green-200',
-      canceled: 'bg-red-100 text-red-800 border border-red-200',
-      incomplete: 'bg-yellow-100 text-yellow-800 border border-yellow-200',
-      past_due: 'bg-orange-100 text-orange-800 border border-orange-200',
-      unpaid: 'bg-red-100 text-red-800 border border-red-200',
+      active: 'bg-[#00B388] text-white border border-[#00B388]',
+      canceled: 'bg-[#FFC080] text-white border border-[#FFC080]',
+      incomplete: 'bg-[#F7DC6F] text-white border border-[#F7DC6F]',
+      past_due: 'bg-[#FF69B4] text-white border border-[#FF69B4]',
+      unpaid: 'bg-[#FFC080] text-white border border-[#FFC080]',
       default: 'bg-gray-100 text-gray-800 border border-gray-200'
     };
     return classes[status.toLowerCase()] || classes.default;
@@ -92,26 +92,26 @@ export default function SubscriptionsPage() {
     <div className="space-y-6">
       {/* Header Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="p-6">
-          <div className="text-sm text-gray-500">Total Subscriptions</div>
+        <Card className="p-6 bg-white border border-[#00B388] shadow-sm hover:shadow-lg transition-shadow duration-200">
+          <div className="text-sm text-[#0072CE] font-semibold mb-1">Total Subscriptions</div>
           <div className="text-2xl font-bold text-gray-900 mt-2">{subscriptions.length}</div>
         </Card>
-        <Card className="p-6">
-          <div className="text-sm text-gray-500">Monthly Revenue</div>
-          <div className="text-2xl font-bold text-blue-600 mt-2">
+        <Card className="p-6 bg-white border border-[#0072CE] shadow-sm hover:shadow-lg transition-shadow duration-200">
+          <div className="text-sm text-[#00B388] font-semibold mb-1">Monthly Revenue</div>
+          <div className="text-2xl font-bold text-[#0072CE] mt-2">
             {formatCurrency(totalRevenue)}
           </div>
         </Card>
-        <Card className="p-6">
-          <div className="text-sm text-gray-500">Active Subscriptions</div>
-          <div className="text-2xl font-bold text-green-600 mt-2">
+        <Card className="p-6 bg-white border border-[#0057D9] shadow-sm hover:shadow-lg transition-shadow duration-200">
+          <div className="text-sm text-[#0057D9] font-semibold mb-1">Active Subscriptions</div>
+          <div className="text-2xl font-bold text-[#00B388] mt-2">
             {subscriptions.filter(s => s.status === 'active').length}
           </div>
         </Card>
       </div>
 
       {/* Search and Filter Section */}
-      <Card className="p-4">
+      <Card className="p-4 bg-white border border-[#00B388] shadow-sm hover:shadow-lg transition-shadow duration-200">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
             <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
@@ -120,7 +120,7 @@ export default function SubscriptionsPage() {
               placeholder="Search subscriptions..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-600"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00B388] focus:border-[#00B388] text-gray-600 transition-colors duration-150"
             />
           </div>
           <div className="flex items-center space-x-2">
@@ -128,7 +128,7 @@ export default function SubscriptionsPage() {
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              className="border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-600"
+              className="border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00B388] focus:border-[#00B388] text-gray-600 transition-colors duration-150"
             >
               <option value="all">All Status</option>
               <option value="active">Active</option>
@@ -141,40 +141,30 @@ export default function SubscriptionsPage() {
       </Card>
 
       {/* Subscriptions Table */}
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden bg-white border border-[#00B388] shadow-sm hover:shadow-lg transition-shadow duration-200">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+            <thead className="bg-[#F7FAFC]">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Customer
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Plan
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Status
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Amount
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Period
-                </th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Customer</th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Plan</th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Status</th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Amount</th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Period</th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {subscriptions.map((subscription) => (
-                <tr key={subscription._id} className="hover:bg-gray-50 transition-colors duration-150">
+                <tr key={subscription._id} className="hover:bg-[#F1F8F6] transition-colors duration-150">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <div className="flex-shrink-0 h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center">
-                        <span className="text-blue-700 font-medium text-sm">
-                          {subscription.user?.username?.[0].toUpperCase()}
+                      <div className="flex-shrink-0 h-10 w-10 bg-[#E6F7F1] rounded-full flex items-center justify-center">
+                        <span className="text-[#0072CE] font-bold text-sm">
+                          {subscription.user?.username?.[0]?.toUpperCase()}
                         </span>
                       </div>
                       <div className="ml-4">
-                        <div className="text-sm font-medium text-gray-900">
+                        <div className="text-sm font-bold text-gray-900">
                           {subscription.user?.username || ' '}
                         </div>
                         <div className="text-sm text-gray-500">
@@ -189,13 +179,13 @@ export default function SubscriptionsPage() {
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
+                    <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full border transition-colors duration-150
                       ${getStatusBadgeClass(subscription.status)}`}>
                       {subscription.status}
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-medium text-gray-900">
+                    <div className="text-sm font-bold text-gray-900">
                       {formatCurrency(
                         subscription.plan?.amount,
                         subscription.plan?.currency
@@ -211,7 +201,7 @@ export default function SubscriptionsPage() {
                     </div>
                     <div className="mt-1 h-1 w-full bg-gray-200 rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-blue-500 rounded-full transition-all duration-300"
+                        className="h-full bg-[#0072CE] rounded-full transition-all duration-300"
                         style={{
                           width: `${((Date.now() / 1000 - subscription.currentPeriod?.start) /
                             (subscription.currentPeriod?.end - subscription.currentPeriod?.start)) * 100}%`
@@ -221,11 +211,7 @@ export default function SubscriptionsPage() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center space-x-2">
-                      {/* <div className={`w-2 h-2 rounded-full ${subscription.subscriptionData?.default_payment_method ? 'bg-green-400' : 'bg-gray-400'
-                        }`}></div> */}
-                      {/* <span className="text-sm text-gray-500">
-                        {subscription.subscriptionData?.default_payment_method || 'N/A'}
-                      </span> */}
+                      {/* Payment method status, if needed */}
                     </div>
                   </td>
                 </tr>
@@ -235,22 +221,22 @@ export default function SubscriptionsPage() {
         </div>
 
         {/* Pagination */}
-        <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
+        <div className="px-6 py-4 bg-[#F7FAFC] border-t border-[#00B388]">
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-700">
-              Page <span className="font-medium">{page}</span> of{' '}
-              <span className="font-medium">{totalPages}</span>
+              Page <span className="font-bold">{page}</span> of{' '}
+              <span className="font-bold">{totalPages}</span>
             </p>
             <div className="space-x-1">
               {[...Array(totalPages)].map((_, i) => (
                 <button
                   key={i + 1}
                   onClick={() => setPage(i + 1)}
-                  className={`px-3 py-1 text-sm font-medium rounded-md transition-colors duration-150
+                  className={`px-3 py-1 text-sm font-bold rounded-md transition-colors duration-150
                     ${page === i + 1
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-700 hover:bg-blue-50'
-                    }`}
+                      ? 'bg-[#0072CE] text-white'
+                      : 'text-gray-700 hover:bg-[#E6F7F1]'}
+                  `}
                 >
                   {i + 1}
                 </button>

@@ -56,9 +56,9 @@ export default function InvoicesPage() {
 
   const getStatusBadgeClass = (status) => {
     const classes = {
-      paid: 'bg-green-100 text-green-800 border border-green-200',
-      pending: 'bg-yellow-100 text-yellow-800 border border-yellow-200',
-      failed: 'bg-red-100 text-red-800 border border-red-200',
+      paid: 'bg-[#00B388] text-white border border-[#00B388]',
+      pending: 'bg-[#F7DC6F] text-white border border-[#F7DC6F]',
+      failed: 'bg-[#D92D20] text-white border border-[#D92D20]',
       default: 'bg-gray-100 text-gray-800 border border-gray-200'
     };
     return classes[status.toLowerCase()] || classes.default;
@@ -67,7 +67,7 @@ export default function InvoicesPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#0072CE]"></div>
       </div>
     );
   }
@@ -80,26 +80,26 @@ export default function InvoicesPage() {
     <div className="space-y-6">
       {/* Header Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="p-6">
-          <div className="text-sm text-gray-500">Total Invoices</div>
+        <Card className="p-6 bg-white border border-[#00B388] shadow-sm hover:shadow-lg transition-shadow duration-200">
+          <div className="text-sm text-[#0072CE] font-semibold mb-1">Total Invoices</div>
           <div className="text-2xl font-bold text-gray-900 mt-2">{invoices.length}</div>
         </Card>
-        <Card className="p-6">
-          <div className="text-sm text-gray-500">Total Amount</div>
-          <div className="text-2xl font-bold text-blue-600 mt-2">
+        <Card className="p-6 bg-white border border-[#0072CE] shadow-sm hover:shadow-lg transition-shadow duration-200">
+          <div className="text-sm text-[#00B388] font-semibold mb-1">Total Amount</div>
+          <div className="text-2xl font-bold text-[#0072CE] mt-2">
             {formatCurrency(totalAmount)}
           </div>
         </Card>
-        <Card className="p-6">
-          <div className="text-sm text-gray-500">Paid Invoices</div>
-          <div className="text-2xl font-bold text-green-600 mt-2">
+        <Card className="p-6 bg-white border border-[#0057D9] shadow-sm hover:shadow-lg transition-shadow duration-200">
+          <div className="text-sm text-[#0057D9] font-semibold mb-1">Paid Invoices</div>
+          <div className="text-2xl font-bold text-[#00B388] mt-2">
             {invoices.filter(i => i.paymentStatus === 'paid').length}
           </div>
         </Card>
       </div>
 
       {/* Search and Filter Section */}
-      <Card className="p-4">
+      <Card className="p-4 bg-white border border-[#00B388] shadow-sm hover:shadow-lg transition-shadow duration-200">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
             <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
@@ -108,7 +108,7 @@ export default function InvoicesPage() {
               placeholder="Search invoices..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-600"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00B388] focus:border-[#00B388] text-gray-600 transition-colors duration-150"
             />
           </div>
           <div className="flex items-center space-x-2">
@@ -116,7 +116,7 @@ export default function InvoicesPage() {
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              className="border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-600"
+              className="border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00B388] focus:border-[#00B388] text-gray-600 transition-colors duration-150"
             >
               <option value="all">All Status</option>
               <option value="paid">Paid</option>
@@ -128,34 +128,22 @@ export default function InvoicesPage() {
       </Card>
 
       {/* Invoices Table */}
-      <Card className="overflow-hidden">
+      <Card className="overflow-hidden bg-white border border-[#00B388] shadow-sm hover:shadow-lg transition-shadow duration-200">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+            <thead className="bg-[#F7FAFC]">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Invoice Number
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Customer
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Amount
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Status
-                </th>
-                <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Date
-                </th>
-                {/* <th className="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Actions
-                </th> */}
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Invoice Number</th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Customer</th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Amount</th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Status</th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Date</th>
+                {/* <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Actions</th> */}
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {invoices.map((invoice) => (
-                <tr key={invoice._id} className="hover:bg-gray-50 transition-colors duration-150">
+                <tr key={invoice._id} className="hover:bg-[#F1F8F6] transition-colors duration-150">
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm font-mono bg-gray-100 px-2 py-1 rounded text-gray-600">
                       {invoice.invoiceId}
@@ -163,13 +151,13 @@ export default function InvoicesPage() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center">
-                      <div className="flex-shrink-0 h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center">
-                        <span className="text-blue-700 font-medium text-sm">
+                      <div className="flex-shrink-0 h-10 w-10 bg-[#E6F7F1] rounded-full flex items-center justify-center">
+                        <span className="text-[#0072CE] font-bold text-sm">
                           {invoice.user?.username?.[0]}
                         </span>
                       </div>
                       <div className="ml-4">
-                        <div className="text-sm font-medium text-gray-900">
+                        <div className="text-sm font-bold text-gray-900">
                           {invoice.user?.username}
                         </div>
                         <div className="text-sm text-gray-500">
@@ -179,12 +167,12 @@ export default function InvoicesPage() {
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm font-medium text-gray-900">
+                    <div className="text-sm font-bold text-gray-900">
                       {formatCurrency(invoice.amount, invoice.currency)}
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
+                    <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full border transition-colors duration-150
                       ${getStatusBadgeClass(invoice.paymentStatus)}`}>
                       {invoice.paymentStatus}
                     </span>
@@ -197,27 +185,7 @@ export default function InvoicesPage() {
                       {new Date(invoice.createdAt * 1000).toLocaleTimeString()}
                     </div>
                   </td>
-                  {/* <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center space-x-2">
-                      <a
-                        href={invoice.invoiceData.invoice_pdf}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-2 py-1 border border-purple-600 text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-150 text-xs"
-                      >
-                        <FaDownload className="h-3.5 w-3.5 mr-1" />
-                        PDF
-                      </a>
-                      <a
-                        href={invoice.invoiceData.hosted_invoice_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-2 py-1 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md transition-colors duration-150 text-xs"
-                      >
-                        View
-                      </a>
-                    </div>
-                  </td> */}
+                  {/* <td className="px-6 py-4 whitespace-nowrap"> ... */}
                 </tr>
               ))}
             </tbody>
@@ -225,22 +193,22 @@ export default function InvoicesPage() {
         </div>
 
         {/* Pagination */}
-        <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
+        <div className="px-6 py-4 bg-[#F7FAFC] border-t border-[#00B388]">
           <div className="flex items-center justify-between">
             <p className="text-sm text-gray-700">
-              Page <span className="font-medium">{page}</span> of{' '}
-              <span className="font-medium">{totalPages}</span>
+              Page <span className="font-bold">{page}</span> of{' '}
+              <span className="font-bold">{totalPages}</span>
             </p>
             <div className="space-x-1">
               {[...Array(totalPages)].map((_, i) => (
                 <button
                   key={i + 1}
                   onClick={() => setPage(i + 1)}
-                  className={`px-3 py-1 text-sm font-medium rounded-md transition-colors duration-150
+                  className={`px-3 py-1 text-sm font-bold rounded-md transition-colors duration-150
                     ${page === i + 1
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-700 hover:bg-blue-50'
-                    }`}
+                      ? 'bg-[#0072CE] text-white'
+                      : 'text-gray-700 hover:bg-[#E6F7F1]'}
+                  `}
                 >
                   {i + 1}
                 </button>
@@ -251,4 +219,4 @@ export default function InvoicesPage() {
       </Card>
     </div>
   );
-} 
+}

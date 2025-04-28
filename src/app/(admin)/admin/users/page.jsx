@@ -40,8 +40,7 @@ export default function UsersPage() {
   const { user } = useAuth();
   const [editingUser, setEditingUser] = useState(null);
   const [isAddUserModalOpen, setIsAddUserModalOpen] = useState(false);
-  const [isResetPasswordModalOpen, setIsResetPasswordModalOpen] =
-    useState(false);
+  const [isResetPasswordModalOpen, setIsResetPasswordModalOpen] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState(null);
   const [newPassword, setNewPassword] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState(search);
@@ -194,28 +193,22 @@ export default function UsersPage() {
     <div className='space-y-6'>
       {/* Header Section */}
       <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
-        <Card className='p-6'>
-          <div className='text-sm text-gray-500'>Total Users</div>
-          <div className='text-2xl font-bold text-gray-900 mt-2'>
-            {totalUsers}
-          </div>
+        <Card className='p-6 bg-white border border-[#00B388] shadow-sm hover:shadow-lg transition-shadow duration-200'>
+          <div className='text-sm text-[#0072CE] font-semibold mb-1'>Total Users</div>
+          <div className='text-2xl font-bold text-gray-900 mt-2'>{totalUsers}</div>
         </Card>
-        <Card className='p-6'>
-          <div className='text-sm text-gray-500'>Subscribed Users</div>
-          <div className='text-2xl font-bold text-green-600 mt-2'>
-            {subscribed}
-          </div>
+        <Card className='p-6 bg-white border border-[#0072CE] shadow-sm hover:shadow-lg transition-shadow duration-200'>
+          <div className='text-sm text-[#00B388] font-semibold mb-1'>Subscribed Users</div>
+          <div className='text-2xl font-bold text-[#00B388] mt-2'>{subscribed}</div>
         </Card>
-        <Card className='p-6'>
-          <div className='text-sm text-gray-500'>Payment Added Users</div>
-          <div className='text-2xl font-bold text-blue-600 mt-2'>
-            {paymentAdded}
-          </div>
+        <Card className='p-6 bg-white border border-[#0057D9] shadow-sm hover:shadow-lg transition-shadow duration-200'>
+          <div className='text-sm text-[#0057D9] font-semibold mb-1'>Payment Added Users</div>
+          <div className='text-2xl font-bold text-[#0057D9] mt-2'>{paymentAdded}</div>
         </Card>
       </div>
 
       {/* Search Section */}
-      <Card className='p-4'>
+      <Card className='p-4 bg-white border border-[#00B388] shadow-sm hover:shadow-lg transition-shadow duration-200'>
         <div className='flex flex-col md:flex-row gap-4'>
           <div className='flex-1 relative'>
             <FaSearch className='absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400' />
@@ -224,12 +217,12 @@ export default function UsersPage() {
               placeholder='Search users...'
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className='w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500'
+              className='w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#00B388] focus:border-[#00B388] transition-colors duration-150'
             />
           </div>
           <button
             onClick={() => setIsAddUserModalOpen(true)}
-            className='inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-150'
+            className='inline-flex items-center px-4 py-2 bg-[#0072CE] text-white rounded-lg hover:bg-[#0057D9] transition-colors duration-150 shadow-sm hover:shadow-md'
           >
             <FaUserPlus className='h-4 w-4 mr-2' />
             Add User
@@ -238,52 +231,36 @@ export default function UsersPage() {
       </Card>
 
       {/* Users Table */}
-      <Card className='overflow-hidden'>
+      <Card className='overflow-hidden bg-white border border-[#00B388] shadow-sm hover:shadow-lg transition-shadow duration-200'>
         <div className='overflow-x-auto'>
           <table className='min-w-full divide-y divide-gray-200'>
-            <thead className='bg-gray-50'>
+            <thead className='bg-[#F7FAFC]'>
               <tr>
-                <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
-                  User
-                </th>
-                <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
-                  Contact
-                </th>
-                <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
-                  Status
-                </th>
-                {/* <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
-                  Trial
-                </th> */}
-                <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
-                  Subscription
-                </th>
-                <th className='px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider'>
-                  Actions
-                </th>
+                <th className='px-6 py-3 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider'>User</th>
+                <th className='px-6 py-3 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider'>Contact</th>
+                <th className='px-6 py-3 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider'>Status</th>
+                {/* <th className='px-6 py-3 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider'>Trial</th> */}
+                <th className='px-6 py-3 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider'>Subscription</th>
+                <th className='px-6 py-3 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider'>Actions</th>
               </tr>
             </thead>
             <tbody className='bg-white divide-y divide-gray-200'>
               {users.map((user) => (
                 <tr
                   key={user.id}
-                  className='hover:bg-gray-50 transition-colors duration-150'
+                  className='hover:bg-[#F1F8F6] transition-colors duration-150'
                 >
                   <td className='px-6 py-4 whitespace-nowrap'>
                     <div className='flex items-center'>
-                      <div className='flex-shrink-0 h-10 w-10 bg-blue-100 rounded-full flex items-center justify-center'>
-                        <span className='text-blue-700 font-medium text-sm'>
+                      <div className='flex-shrink-0 h-10 w-10 bg-[#E6F7F1] rounded-full flex items-center justify-center'>
+                        <span className='text-[#0072CE] font-bold text-sm'>
                           {user.firstName?.[0]}
                           {user.lastName?.[0]}
                         </span>
                       </div>
                       <div className='ml-4'>
-                        <div className='text-sm font-medium text-gray-900'>
-                          {user.firstName} {user.lastName}
-                        </div>
-                        <div className='text-xs text-gray-500'>
-                          Joined {new Date(user.createdAt).toLocaleDateString()}
-                        </div>
+                        <div className='text-sm font-bold text-gray-900'>{user.firstName} {user.lastName}</div>
+                        <div className='text-xs text-gray-500'>Joined {new Date(user.createdAt).toLocaleDateString()}</div>
                       </div>
                     </div>
                   </td>
@@ -296,49 +273,24 @@ export default function UsersPage() {
                   <td className='px-6 py-4 whitespace-nowrap'>
                     <div className='space-y-2'>
                       <span
-                        className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
-                        ${
-                          user.isBlocked
-                            ? 'bg-red-100 text-red-800 border border-red-200'
-                            : 'bg-green-100 text-green-800 border border-green-200'
-                        }`}
+                        className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full border transition-colors duration-150
+                        ${user.isBlocked
+                          ? 'bg-red-100 text-red-800 border-red-300'
+                          : 'bg-green-100 text-green-800 border-green-300'}
+                        `}
                       >
                         {user.isBlocked ? 'Blocked' : 'Active'}
                       </span>
                     </div>
                   </td>
-                  {/* <td className='px-6 py-4 whitespace-nowrap min-w-[200px]'>
-                    <div className='text-sm max-w-[180px]'>
-                      {user.trialUser ? (
-                        <>
-                          <FaCheck className='h-3.5 w-3.5 mr-1 text-green-600' />
-                        </>
-                      ) : (
-                        <>
-                          <FaTimes className='h-3.5 w-3.5 mr-1 text-red-600' />
-                        </>
-                      )}
-                      {user.trialUser && user.trialEndDate && (
-                        <div className='text-xs text-gray-500 mt-1'>
-                          {new Date(user.trialEndDate).toLocaleDateString()}
-                        </div>
-                      )}
-                    </div>
-                  </td> */}
+                  {/* <td className='px-6 py-4 whitespace-nowrap min-w-[200px]'>...</td> */}
                   <td className='px-6 py-4 whitespace-nowrap min-w-[200px]'>
                     <div className='text-sm max-w-[180px]'>
                       {user.isSubscribed ? (
                         <>
-                          <div className='font-medium text-gray-900 truncate'>
-                            {user.package?.name || 'No Package'}
-                          </div>
-                          <div className='text-xs text-gray-500 mt-1'>
-                            {user.package?.price} {user.package?.duration}
-                          </div>
-                          <div className='text-xs text-gray-500 mt-1'>
-                            {user.remainingCredits}/
-                            {user.package?.numberOfCredits} credits
-                          </div>
+                          <div className='font-bold text-gray-900 truncate'>{user.package?.name || 'No Package'}</div>
+                          <div className='text-xs text-gray-500 mt-1'>{user.package?.price} {user.package?.duration}</div>
+                          <div className='text-xs text-gray-500 mt-1'>{user.remainingCredits}/{user.package?.numberOfCredits} credits</div>
                         </>
                       ) : (
                         <span className='text-gray-500'>Not Subscribed</span>
@@ -349,49 +301,27 @@ export default function UsersPage() {
                     <div className='flex items-center space-x-2'>
                       <button
                         onClick={() => handleEdit(user)}
-                        className='inline-flex items-center px-2 py-1 border border-blue-600 text-blue-600 hover:bg-blue-50 rounded-md transition-colors duration-150 text-xs'
+                        className='inline-flex items-center px-2 py-1 border border-[#0072CE] text-[#0072CE] hover:bg-[#E6F7F1] rounded-md transition-colors duration-150 text-xs font-semibold shadow-sm hover:shadow-md'
                       >
-                        <FaEdit className='h-3.5 w-3.5 mr-1' />
-                        Edit
+                        <FaEdit className='h-3.5 w-3.5 mr-1' />Edit
                       </button>
                       <button
-                        onClick={() =>
-                          handleToggleBlock(user._id, user.isBlocked)
-                        }
-                        className={`inline-flex items-center px-2 py-1 border rounded-md transition-colors duration-150 text-xs ${
-                          user.isBlocked
-                            ? 'border-green-600 text-green-600 hover:bg-green-50'
-                            : 'border-red-600 text-red-600 hover:bg-red-50'
-                        }`}
+                        onClick={() => handleToggleBlock(user._id, user.isBlocked)}
+                        className={`inline-flex items-center px-2 py-1 border rounded-md transition-colors duration-150 text-xs font-semibold shadow-sm hover:shadow-md
+                          ${user.isBlocked
+                            ? 'border-[#00B388] text-[#00B388] hover:bg-[#F1F8F6]'
+                            : 'border-[#D92D20] text-[#D92D20] hover:bg-[#FFF1F0]'}
+                        `}
                       >
                         <FaLock className='h-3.5 w-3.5 mr-1' />
                         {user.isBlocked ? 'Unblock' : 'Block'}
                       </button>
                       <button
                         onClick={() => handleDelete(user._id)}
-                        className='inline-flex items-center px-2 py-1 border border-red-600 text-red-600 hover:bg-red-50 rounded-md transition-colors duration-150 text-xs'
+                        className='inline-flex items-center px-2 py-1 border border-[#D92D20] text-[#D92D20] hover:bg-[#FFF1F0] rounded-md transition-colors duration-150 text-xs font-semibold shadow-sm hover:shadow-md'
                       >
-                        <FaTrash className='h-3.5 w-3.5 mr-1' />
-                        Delete
+                        <FaTrash className='h-3.5 w-3.5 mr-1' />Delete
                       </button>
-                      {/* {!user.isVerified && (
-                        <>
-                          <button
-                            onClick={() => handleGrantAccess(user.id, true)}
-                            className='inline-flex items-center px-2 py-1 border border-green-600 text-green-600 hover:bg-green-50 rounded-md transition-colors duration-150 text-xs'
-                          >
-                            <FaCheck className='h-3.5 w-3.5 mr-1' />
-                            Approve
-                          </button>
-                          <button
-                            onClick={() => handleGrantAccess(user.id, false)}
-                            className='inline-flex items-center px-2 py-1 border border-red-600 text-red-600 hover:bg-red-50 rounded-md transition-colors duration-150 text-xs'
-                          >
-                            <FaTimes className='h-3.5 w-3.5 mr-1' />
-                            Reject
-                          </button>
-                        </>
-                      )} */}
                       <button
                         onClick={(e) => {
                           e.preventDefault();
@@ -399,10 +329,9 @@ export default function UsersPage() {
                           setSelectedUserId(user.id);
                           setIsResetPasswordModalOpen(true);
                         }}
-                        className='inline-flex items-center px-2 py-1 border border-orange-600 text-orange-600 hover:bg-orange-50 rounded-md transition-colors duration-150 text-xs'
+                        className='inline-flex items-center px-2 py-1 border border-[#FFA500] text-[#FFA500] hover:bg-[#FFF7E6] rounded-md transition-colors duration-150 text-xs font-semibold shadow-sm hover:shadow-md'
                       >
-                        <FaKey className='h-3.5 w-3.5 mr-1' />
-                        Reset Password
+                        <FaKey className='h-3.5 w-3.5 mr-1' />Reset Password
                       </button>
                     </div>
                   </td>
@@ -411,32 +340,7 @@ export default function UsersPage() {
             </tbody>
           </table>
         </div>
-
-        {/* Pagination */}
-        {/* <div className='px-6 py-4 bg-gray-50 border-t border-gray-200'>
-          <div className='flex items-center justify-between'>
-            <p className='text-sm text-gray-700'>
-              Page <span className='font-medium'>{page}</span> of{' '}
-              <span className='font-medium'>{totalPages}</span>
-            </p>
-            <div className='space-x-1'>
-              {[...Array(totalPages)].map((_, i) => (
-                <button
-                  key={i + 1}
-                  onClick={() => setPage(i + 1)}
-                  className={`px-3 py-1 text-sm font-medium rounded-md transition-colors duration-150
-                    ${
-                      page === i + 1
-                        ? 'bg-blue-600 text-white'
-                        : 'text-gray-700 hover:bg-blue-50'
-                    }`}
-                >
-                  {i + 1}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div> */}
+        {/* Pagination ... */}
       </Card>
 
       {isAddUserModalOpen && (
@@ -454,21 +358,16 @@ export default function UsersPage() {
       )}
       {isResetPasswordModalOpen && (
         <div className='fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50'>
-          <div className='bg-white rounded-lg p-6 max-w-sm w-full'>
-            <h2 className='text-xl font-semibold mb-4'>Reset User Password</h2>
+          <div className='bg-white rounded-lg p-6 max-w-sm w-full border-2 border-[#FFA500] shadow-lg'>
+            <h2 className='text-xl font-bold mb-4 text-[#FFA500]'>Reset User Password</h2>
             <div className='mb-4'>
-              <label
-                htmlFor='newPassword'
-                className='block text-sm font-medium text-gray-700 mb-2'
-              >
-                New Password
-              </label>
+              <label htmlFor='newPassword' className='block text-sm font-medium text-gray-700 mb-2'>New Password</label>
               <input
                 type='password'
                 id='newPassword'
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'
+                className='w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#FFA500]'
                 placeholder='Enter new password'
                 minLength='6'
               />
@@ -480,14 +379,14 @@ export default function UsersPage() {
                   setSelectedUserId(null);
                   setNewPassword('');
                 }}
-                className='px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-md'
+                className='px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-md border border-gray-300'
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleResetPassword(selectedUserId)}
                 disabled={!newPassword}
-                className='px-4 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700 disabled:bg-orange-300 disabled:cursor-not-allowed'
+                className='px-4 py-2 bg-[#FFA500] text-white rounded-md hover:bg-[#FF8C00] disabled:bg-orange-300 disabled:cursor-not-allowed shadow-sm hover:shadow-md'
               >
                 Update Password
               </button>
