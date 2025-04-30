@@ -24,11 +24,10 @@ export async function POST(req) {
   });
 
   response.cookies.set("auth_token", token, {
-    // domain:
-    //   process.env.NEXT_PUBLIC_ENVIROMENT === "dev"
-    //     ? "localhost"
-    //     : "example.com",
-    domain: "localhost",
+    domain:
+      process.env.NEXT_PUBLIC_ENVIROMENT === "dev"
+        ? "localhost"
+        : "example.com",
     httpOnly: true,
     secure: true,
     sameSite: "lax",
