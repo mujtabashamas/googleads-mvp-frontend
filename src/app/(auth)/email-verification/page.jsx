@@ -2,7 +2,7 @@
 'use client';
 import React, { useState } from 'react';
 import InputField from '@/components/ui/InputField';
-import Button from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 
 export default function EmailVerificationForm() {
   const [verificationCode, setVerificationCode] = useState('');

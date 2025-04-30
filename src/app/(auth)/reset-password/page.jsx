@@ -6,7 +6,7 @@ import { resetPassword } from '@/lib/api-clients/auth';
 import Loading from '@/components/Loading';
 import toast from 'react-hot-toast';
 import InputField from '@/components/ui/InputField';
-import Button from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import { Input } from 'postcss';
 
 export default function ResetPasswordPage() {

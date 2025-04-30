@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import InputField from '@/components/ui/InputField';
-import Button from '@/components/ui/Button';
+import { Button } from '@/components/ui/Button';
 import { resetCode } from '@/lib/api-clients/auth';
 import Loading from '@/components/Loading';
 import toast from 'react-hot-toast';
