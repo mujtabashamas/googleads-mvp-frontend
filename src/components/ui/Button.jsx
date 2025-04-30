@@ -3,7 +3,6 @@
 import React from 'react';
 
 export function Button({
-  text = 'Button',
   type = 'button',
   onClick = () => { },
   className = '',

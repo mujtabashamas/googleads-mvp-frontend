@@ -10,7 +10,7 @@ import {
   // grantUserAccess,
   // resetUserPassword,
 } from '@/lib/api-clients/accounts';
-import { Card } from '@/components/ui/card';
+import { Card } from '@/components/ui/Card2';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';

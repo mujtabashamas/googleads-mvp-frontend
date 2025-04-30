@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { getServerStats, getAnalytics } from '@/lib/api-clients/admin';
-import { Card } from '@/components/ui/card';
+import { Card } from '@/components/ui/Card2';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import {

@@ -1,5 +1,5 @@
 import { publicAxios } from '../axios';
-import axios from 'axios';
+import { privateAxios } from '../axios';
 
 export const login = async (email, password) => {
   try {
@@ -79,4 +79,14 @@ export const googleOauthRedirect = async () => {
   } catch (error) {
     return error?.response?.data || "Something went wrong";
   }
-} 
+}
+
+export const getAccounts = async () => {
+  try {
+    const response = await privateAxios.get('/auth/accounts');
+    return response.data;
+  } catch (error) {
+    console.log(error);
+    return error?.response?.data || "Something went wrong";
+  }
+}

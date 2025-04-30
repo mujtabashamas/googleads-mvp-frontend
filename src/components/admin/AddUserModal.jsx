@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card } from '@/components/ui/card';
+import { Card } from '@/components/ui/Card2';
 
 export function AddUserModal({ onClose, onSave }) {
   const [formData, setFormData] = useState({

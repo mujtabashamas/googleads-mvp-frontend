@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getUserSubscriptions } from '@/lib/api-clients/billing';
-import { Card } from '@/components/ui/card';
+import { getAdminSubscriptions } from '@/lib/api-clients/admin';
+import { Card } from '@/components/ui/Card2';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -15,7 +15,7 @@ export default function SubscriptionsPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
-  console.log(subscriptions);
+  // console.log(subscriptions);
 
   const router = useRouter();
   const { user } = useAuth();
@@ -29,7 +29,7 @@ export default function SubscriptionsPage() {
   const fetchSubscriptions = async () => {
     try {
       setLoading(true);
-      const response = await getUserSubscriptions();
+      const response = await getAdminSubscriptions();
       setSubscriptions(response.data.subscriptions);
       setTotalPages(response.data.pagination.pages);
     } catch (error) {

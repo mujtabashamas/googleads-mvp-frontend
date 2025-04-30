@@ -22,28 +22,27 @@ const itemsData = [
     name: 'Placement Analyzer',
     icon: <FaChartLine size={20} />,
     subItems: [
-      'Websites',
+      'Campaigns',
       'YouTube Channels',
-      'Mobile Apps',
-      'Quality Analysis',
+      // 'Mobile Apps',
+      // 'Quality Analysis',
     ],
   },
-  {
-    name: 'Negative Lists',
-    icon: <FaListUl size={20} />,
-    subItems: [
-      'Create List',
-      'Manage Lists',
-      'Export to Google Ads',
-    ],
-  },
+  // {
+  //   name: 'Negative Lists',
+  //   icon: <FaListUl size={20} />,
+  //   subItems: [
+  //     'Create List',
+  //     'Manage Lists',
+  //     'Export to Google Ads',
+  //   ],
+  // },
   {
     name: 'Account',
     icon: <FaUserAltSlash size={20} />,
     subItems: [
-      'Google Ads Link',
-      'API Settings',
-      'Profile',
+      'Google Ads Managers',
+      'Profile'
     ],
   },
   {
@@ -94,9 +93,13 @@ export default function RootLayout({ children }) {
   // Update selected items based on URL path
   useEffect(() => {
     const path = pathname.split('/');
+    console.info('path', path);
+
     if (path.includes('billing')) {
       const billingItem = itemsData.find(item => item.name === 'Billing');
       setSelectedItem(billingItem);
+
+      console.info('billingItem', billingItem);
 
       // Find the corresponding submenu
       const subPath = path[path.length - 1];
@@ -105,6 +108,24 @@ export default function RootLayout({ children }) {
         .join(' ');
 
       if (billingItem.subItems.includes(formattedSubPath)) {
+        setSelectedMenu(formattedSubPath);
+      }
+    }
+
+    if (path.includes('account')) {
+      const accountItem = itemsData.find(item => item.name === 'Account');
+      setSelectedItem(accountItem);
+
+      console.info('accountItem', accountItem);
+      console.info('path', path);
+
+      // Find the corresponding submenu
+      const subPath = path[path.length - 1];
+      const formattedSubPath = subPath.split('-')
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(' ');
+
+      if (accountItem.subItems.includes(formattedSubPath)) {
         setSelectedMenu(formattedSubPath);
       }
     }
@@ -119,9 +140,16 @@ export default function RootLayout({ children }) {
     }
 
     if (selectedItem.name === 'Billing' && selectedMenu) {
-      const path = `/dashboard/billing/${selectedMenu.toLowerCase().replace(' ', '-')}`;
+      const path = `/dashboard/billing/${selectedMenu.toLowerCase().replace(/\s+/g, '-')}`;
       router.push(path);
     }
+
+    if (selectedItem.name === 'Account' && selectedMenu) {
+      console.log('selectedItem.name === "Account" && !selectedMenu');
+      const path = `/dashboard/account/${selectedMenu.toLowerCase().replace(/\s+/g, '-')}`;
+      router.push(path);
+    }
+
   }, [selectedItem, selectedMenu, router, pathname]);
 
   if (!auth) {

@@ -4,7 +4,7 @@ export async function POST(req) {
   // Parse request body if needed
   const body = await req.json();
   const { token } = body;
-  console.log(token);
+  // console.log(token);
   if (!token) {
     return NextResponse.json(
       {

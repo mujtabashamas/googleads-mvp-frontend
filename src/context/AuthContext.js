@@ -15,7 +15,7 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-  console.log('user', user)
+  // console.log('user', user)
 
   const checkToken = async () => {
     try {
@@ -90,7 +90,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     // if (user) {
-      validateToken();
+    validateToken();
     // }
   }, [clearUserSession]);
 

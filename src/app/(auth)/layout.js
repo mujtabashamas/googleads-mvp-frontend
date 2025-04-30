@@ -31,57 +31,53 @@ export default function RootLayout({ children }) {
   };
 
   if (!auth) {
-    return (<div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#334155]">
-      <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow-lg">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Coming Soon
-          </h2>
-          <p className="mt-2 text-center text-xl font-bold text-purple-600">
-            Acme Ads
-          </p>
-          <p className="mt-4 text-center text-sm text-gray-600">
-            Our website is under construction. Please enter the password to preview.
-          </p>
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-white">
+        <div className="max-w-md w-full space-y-8 p-8 bg-white rounded-lg border border-gray-200 shadow-md">
+          <div>
+            <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">Coming Soon</h2>
+            <p className="mt-2 text-center text-xl font-semibold text-gray-700">Acme Ads</p>
+            <p className="mt-4 text-center text-sm text-gray-500">
+              Our website is under construction. Please enter the password to preview.
+            </p>
+          </div>
+          <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+            <div>
+              <input
+                type="password"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#00B388] focus:border-[#00B388] focus:z-10 sm:text-sm transition-colors duration-150"
+                placeholder="Enter password"
+                required
+              />
+            </div>
+            {error && (
+              <p className="text-[#D92D20] text-sm text-center">{error}</p>
+            )}
+            <div>
+              <button
+                type="submit"
+                className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-bold rounded-md text-white bg-[#0072CE] hover:bg-[#0057D9] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00B388] transition-colors duration-200 shadow-sm hover:shadow-md"
+              >
+                Submit
+              </button>
+            </div>
+          </form>
         </div>
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div>
-            <input
-              type="password"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-              placeholder="Enter password"
-              required
-            />
-          </div>
-          {error && (
-            <p className="text-red-500 text-sm text-center">{error}</p>
-          )}
-          <div>
-            <button
-              type="submit"
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors duration-200"
-            >
-              Submit
-            </button>
-          </div>
-        </form>
       </div>
-    </div>
     );
-
   }
 
   return (
-    <div className={`h-screen flex flex-col ${roboto.className}`}>
+    <div className={`h-screen flex flex-col ${roboto.className} bg-gradient-to-br from-[#00B388] via-[#e8f0fe] to-[#0072CE]`}>
       <AuthProvider>
         <Toaster
           position="top-right"
           reverseOrder={false} />
         <Header />
-        <main className="flex-1">
-          <div className='bg-gradient-to-br from-white via-[#e8f0fe] to-[#4a90e2] h-full w-full flex items-center justify-center'>
+        <main className="flex-1 flex items-center justify-center">
+          <div className="w-full max-w-5xl mx-auto">
             {children}
           </div>
         </main>

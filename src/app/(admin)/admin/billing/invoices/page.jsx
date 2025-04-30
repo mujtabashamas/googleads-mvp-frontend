@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getUserInvoices } from '@/lib/api-clients/billing';
-import { Card } from '@/components/ui/card';
+import { getAdminInvoices } from '@/lib/api-clients/admin';
+import { Card } from '@/components/ui/Card2';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
@@ -28,7 +28,7 @@ export default function InvoicesPage() {
   const fetchInvoices = async () => {
     try {
       setLoading(true);
-      const response = await getUserInvoices({ page, limit: 10, search, status: filter });
+      const response = await getAdminInvoices({ page, limit: 10, search, status: filter });
       setInvoices(response.data.invoices);
       setTotalPages(response.data.pages);
     } catch (error) {
@@ -136,6 +136,8 @@ export default function InvoicesPage() {
                 <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Invoice Number</th>
                 <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Customer</th>
                 <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Amount</th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Amount Due</th>
+                <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Billing Reason</th>
                 <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Status</th>
                 <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Date</th>
                 {/* <th className="px-6 py-4 text-left text-xs font-bold text-[#0072CE] uppercase tracking-wider">Actions</th> */}
@@ -172,6 +174,16 @@ export default function InvoicesPage() {
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm font-bold text-gray-900">
+                      {formatCurrency(invoice.amountDue, invoice.currency)}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm font-bold text-gray-900">
+                      {invoice.billingReason}
+                    </div>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
                     <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full border transition-colors duration-150
                       ${getStatusBadgeClass(invoice.paymentStatus)}`}>
                       {invoice.paymentStatus}
@@ -179,10 +191,10 @@ export default function InvoicesPage() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="text-sm text-gray-900">
-                      {formatDate(invoice.createdAt)}
+                      {formatDate(invoice.created)}
                     </div>
                     <div className="text-xs text-gray-500">
-                      {new Date(invoice.createdAt * 1000).toLocaleTimeString()}
+                      {new Date(invoice.created * 1000).toLocaleTimeString()}
                     </div>
                   </td>
                   {/* <td className="px-6 py-4 whitespace-nowrap"> ... */}
